@@ -1,4 +1,4 @@
-/* Desain bersama rubrik asesmen: layar (ramah ponsel) dan cetak (dokumen mutu, A4 lanskap) */
+/* Desain bersama rubrik penilaian: layar (ramah ponsel) dan cetak (dokumen mutu, A4 lanskap) */
 :root{--red:#980101;--tint:#fdd5d5;--bg:#f4f4f9;--ink:#222;--ink2:#555;--rule:#d5d5da;--pink:#f0e8e8;--pink-muda:#fff8f8;--abu:#d9d9d9;--abu-muda:#ececec;--card:#fff;--text-kop:#000;--line-kop:#000;--field:#aaa;--btn-line:#bbb;--pink-line:#e3bcbc;--pink-line-2:#d9b8b8;--on-accent:#fff;--tip-bg:#222;--tip-fg:#fff;--focus:#1c5fb8}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}

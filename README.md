@@ -24,17 +24,17 @@ Mahasiswa belajar menelaah karya ilmiah secara sistematis, menyusun proposal ris
 | [`rps.html`](rps.html) | Rencana Pembelajaran Semester (RPS) |
 | [`rps-baku.html`](rps-baku.html) | RPS format baku untuk cetak PDF |
 | [`sap.html`](sap.html) | Satuan Acara Perkuliahan (SAP) pekan 1 sampai 16 |
-| [`lembar-kerja.html`](lembar-kerja.html) | Lembar kerja dan asesmen diri Tugas 1 sampai 5 |
+| [`lembar-kerja.html`](lembar-kerja.html) | Lembar kerja dan penilaian diri Tugas 1 sampai 5 |
 | [`rtm-poster.html`](rtm-poster.html) | Rencana Tugas Mahasiswa (RTM) Tugas 6: poster artikel ilmiah |
 | [`rtm-proposal.html`](rtm-proposal.html) | RTM Tugas 7: naskah dan presentasi proposal |
-| [`rubrik-poster.html`](rubrik-poster.html) | Rubrik asesmen poster artikel ilmiah dan rekap nilai |
-| [`rubrik-proposal.html`](rubrik-proposal.html) | Rubrik asesmen naskah dan presentasi proposal riset |
+| [`rubrik-poster.html`](rubrik-poster.html) | Rubrik penilaian poster artikel ilmiah dan rekap nilai |
+| [`rubrik-proposal.html`](rubrik-proposal.html) | Rubrik penilaian naskah dan presentasi proposal riset |
 | [`rubrik.css`](rubrik.css) | Desain bersama kedua rubrik (layar dan cetak) |
 | [`rubrik.js`](rubrik.js) | Fungsi bersama kedua rubrik (nilai, simpan, rekap, ekspor) |
 
 ## Alur tugas
 
-| Tugas | Judul | Pekan | Asesmen |
+| Tugas | Judul | Pekan | Penilaian |
 |---|---|---|---|
 | 1 | Calon topik riset | 3–5 | Formatif |
 | 2 | Topik final dan kesenjangan riset | 6 | Formatif |

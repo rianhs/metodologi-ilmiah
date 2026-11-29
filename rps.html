@@ -190,7 +190,7 @@ h3{font-size:1.15rem;margin:0 0 10px}
 .kv dd{margin:0}
 .week.is-now{border-color:var(--mark)}
 
-/* ── Asesmen ────────────────────────────── */
+/* ── Penilaian ────────────────────────────── */
 .stack{display:flex;height:44px;border-radius:6px;overflow:hidden;gap:2px;background:var(--paper)}
 .stack span{display:flex;align-items:center;justify-content:flex-end;padding:0 10px;color:#fff;font-weight:700;font-size:var(--fs-sm);min-width:0;font-variant-numeric:tabular-nums}
 .legend{display:flex;flex-wrap:wrap;gap:8px 24px;margin:12px 0 0;padding:0;list-style:none;font-size:var(--fs-sm)}
@@ -326,7 +326,7 @@ footer{margin-top:88px;padding-top:20px;border-top:1px solid var(--rule);font-si
   main{padding:0;max-width:none}
   section{padding-top:28px;break-inside:auto}
   .sec-head{break-after:avoid}
-  #rencana,#asesmen,#lampiran{break-before:page;padding-top:0}
+  #rencana,#penilaian,#lampiran{break-before:page;padding-top:0}
   .box,.week,.appx details{border-color:#bbb}
   .week,.week-gap,.cp,tr{break-inside:avoid}
   .week[hidden]{display:block !important}
@@ -423,7 +423,7 @@ footer{margin-top:88px;padding-top:20px;border-top:1px solid var(--rule);font-si
         <li><a href="#ringkasan">Ringkasan</a></li>
         <li><a href="#capaian">Capaian</a></li>
         <li><a href="#rencana">Jadwal per pekan</a></li>
-        <li><a href="#asesmen">Asesmen</a></li>
+        <li><a href="#penilaian">Penilaian</a></li>
         <li id="toc-penugasan" hidden><a href="#penugasan">Penugasan</a></li>
         <li><a href="#tim">Tim pengajar</a></li>
         <li><a href="#pustaka">Pustaka</a></li>
@@ -473,7 +473,7 @@ footer{margin-top:88px;padding-top:20px;border-top:1px solid var(--rule);font-si
     <section id="rencana" aria-labelledby="h-rencana">
       <div class="sec-head">
         <h2 id="h-rencana">Jadwal per pekan</h2>
-        <p>Buka satu pekan untuk melihat materi, bentuk asesmen, metode, dan alokasi waktunya. Pilih kode dosen untuk menampilkan pekan yang diampu. Jika hari kuliah jatuh pada hari libur, pertemuan dipindahkan ke hari lain dalam pekan yang sama.</p>
+        <p>Buka satu pekan untuk melihat materi, bentuk penilaian, metode, dan alokasi waktunya. Pilih kode dosen untuk menampilkan pekan yang diampu. Jika hari kuliah jatuh pada hari libur, pertemuan dipindahkan ke hari lain dalam pekan yang sama.</p>
       </div>
       <div class="sched-head">
         <div class="sched-when" id="sched-when"></div>
@@ -494,10 +494,10 @@ footer{margin-top:88px;padding-top:20px;border-top:1px solid var(--rule);font-si
       </details>
     </section>
 
-    <section id="asesmen" aria-labelledby="h-asesmen">
+    <section id="penilaian" aria-labelledby="h-penilaian">
       <div class="sec-head">
-        <h2 id="h-asesmen">Asesmen</h2>
-        <p id="asesmen-lede"></p>
+        <h2 id="h-penilaian">Penilaian</h2>
+        <p id="penilaian-lede"></p>
       </div>
       <div class="stack" id="stack" role="img"></div>
       <ul class="legend" id="legend"></ul>
@@ -505,12 +505,12 @@ footer{margin-top:88px;padding-top:20px;border-top:1px solid var(--rule);font-si
       <h3 style="margin-top:40px">Bobot per Sub-CPMK</h3>
       <div class="tbl-wrap"><table id="tbl-bobot"></table></div>
 
-      <h3 style="margin-top:40px">Matriks CPL, CPMK, dan bentuk asesmen</h3>
+      <h3 style="margin-top:40px">Matriks CPL, CPMK, dan bentuk penilaian</h3>
       <div class="tbl-wrap"><table class="matrix" id="tbl-matrix"></table></div>
     </section>
 
     <section id="penugasan" aria-labelledby="h-penugasan" hidden>
-      <div class="sec-head"><h2 id="h-penugasan">Rencana penugasan terstruktur</h2><p>Ringkasan tahapan proyek proposal riset. Tugas 1–5 dipandu lembar kerja asesmen diri, sedangkan instruksi, kriteria, dan rubrik Tugas 6 dan 7 dimuat dalam Rencana Tugas Mahasiswa (RTM).</p></div>
+      <div class="sec-head"><h2 id="h-penugasan">Rencana penugasan terstruktur</h2><p>Ringkasan tahapan proyek proposal riset. Tugas 1–5 dipandu lembar kerja penilaian diri, sedangkan instruksi, kriteria, dan rubrik Tugas 6 dan 7 dimuat dalam Rencana Tugas Mahasiswa (RTM).</p></div>
       <div class="toolbar">
         <span class="toolbar-note" id="tugas-note"></span>
         <div class="acc-ctl">
@@ -563,6 +563,7 @@ footer{margin-top:88px;padding-top:20px;border-top:1px solid var(--rule);font-si
 /* ── Referensi tetap ─────────────────────────────────────────────── */
 const REF53 = "Permendikbudristek No. 53 Tahun 2023";
 const REF3 = "Permendikbud No. 3 Tahun 2020";
+const REF39 = "Permendiktisaintek No. 39 Tahun 2025";
 const GLOSARIUM = {
   "CPL": { t: "Capaian Pembelajaran Lulusan: kemampuan setiap lulusan program studi, berupa internalisasi sikap, pengetahuan, keterampilan umum, dan keterampilan khusus sesuai jenjangnya." },
   "CPMK": { t: "Capaian Pembelajaran Mata Kuliah: kemampuan yang dijabarkan secara spesifik dari CPL yang dibebankan pada mata kuliah, sesuai bahan kajian mata kuliah tersebut." },
@@ -578,8 +579,8 @@ const GLOSARIUM = {
   "STROBE-Vet": { t: "Perluasan pedoman STROBE untuk pelaporan studi observasional di bidang kedokteran hewan." },
   "REFLECT": { t: "Pedoman pelaporan uji klinis teracak pada ternak dan keamanan pangan." },
   "dummy table": { t: "Kerangka tabel: tabel kosong yang kepala kolom dan barisnya berisi variabel serta kategorinya. Sel diisi setelah data terkumpul." },
-  "Formatif": { t: "Evaluasi berkelanjutan selama pembelajaran untuk memantau perkembangan belajar, memberi umpan balik, dan memperbaiki proses pembelajaran.", r: REF53 + " Pasal 27 ayat (2)" },
-  "Sumatif": { t: "Asesmen pencapaian hasil belajar sebagai dasar kelulusan mata kuliah, mengacu pada pemenuhan CPL.", r: REF53 + " Pasal 27 ayat (4) dan (5)" },
+  "Formatif": { t: "Evaluasi berkelanjutan selama pembelajaran untuk memantau perkembangan belajar, memberi umpan balik, dan memperbaiki proses pembelajaran.", r: REF39 + " Pasal 27 ayat (2)" },
+  "Sumatif": { t: "Penilaian pencapaian hasil belajar sebagai dasar kelulusan mata kuliah, mengacu pada pemenuhan CPL.", r: REF39 + " Pasal 27 ayat (3) dan (4)" },
   "Bentuk pembelajaran": { t: "Wadah kegiatan belajar, misalnya kuliah, seminar, praktikum, atau tutorial.", r: REF53 + " Pasal 16 ayat (1)" },
   "Metode pembelajaran": { t: "Cara memfasilitasi belajar di dalam bentuk pembelajaran, misalnya SGD, CBL, PjBL, atau PBL.", r: REF3 + " Pasal 14 ayat (3)" },
   "Belajar terbimbing": { t: "Kegiatan belajar bersama dosen, misalnya kuliah atau seminar.", r: REF53 + " Pasal 16" },
@@ -699,7 +700,7 @@ function spanPekan(p) {
   const daftar = pekanOf(p.sub).map(n => n === p.pekan ? `<b>${n}</b>` : String(n));
   const akhir = daftar.pop();
   const teks = !daftar.length ? akhir : daftar.join(", ") + (daftar.length > 1 ? "," : "") + " dan " + akhir;
-  return `<p class="wk-span">${esc(p.sub)} dan asesmennya berlaku untuk pekan ${teks}.</p>`;
+  return `<p class="wk-span">${esc(p.sub)} dan penilaiannya berlaku untuk pekan ${teks}.</p>`;
 }
 /* Formatif satu Sub-CPMK: jika berbeda antarpekan, tampilkan rincian per pekan. */
 function formatifSub(kode) {
@@ -740,7 +741,7 @@ function renderWeeks() {
         <div class="wk-sec">
         ${spanPekan(p)}
         <div><h4>Sub-CPMK (Kemampuan akhir)</h4><p style="margin:0"><b>${esc(p.sub)}:</b> ${esc(sub.teks || "")}</p></div>
-        <div><h4>Asesmen</h4>
+        <div><h4>Penilaian</h4>
           <dl class="kv">
             <dt>Indikator</dt><dd>${esc(sub.indikator || "")}</dd>
             <dt>${term("Formatif")}</dt><dd>${formatifSub(p.sub)}</dd>
@@ -785,19 +786,19 @@ function applyFilter() {
   store.set("rps-mi-dosen", filterDosen);
 }
 
-/* ── Render: asesmen ───────────────────────────────────────────── */
+/* ── Render: penilaian ───────────────────────────────────────────── */
 function renderAsesmen() {
   const total = RPS.subcpmk.reduce((a, s) => a + s.bobot, 0);
   const per = {};
   RPS.subcpmk.forEach(s => { per[s.asesmen] = (per[s.asesmen] || 0) + s.bobot; });
   const keys = Object.keys(JENIS_ASESMEN).filter(k => per[k]);
-  $("#asesmen-lede").innerHTML = `Nilai akhir berasal dari asesmen ${term("Sumatif", "sumatif")} setiap Sub-CPMK. Sumatif Sub-CPMK-1 sampai Sub-CPMK-6 berupa kuis di LMS Sikola, sedangkan poster artikel dan presentasi proposal dinilai dengan rubrik. Asesmen ${term("Formatif", "formatif")} berupa asesmen diri dengan lembar kerja, kuis interaktif di kelas, dan umpan balik tidak menambah bobot. Mahasiswa dapat berkonsultasi dengan dosen sesuai kebutuhan.`;
+  $("#penilaian-lede").innerHTML = `Nilai akhir berasal dari penilaian ${term("Sumatif", "sumatif")} setiap Sub-CPMK. Sumatif Sub-CPMK-1 sampai Sub-CPMK-6 berupa kuis di LMS Sikola, sedangkan poster artikel dan presentasi proposal dinilai dengan rubrik. Penilaian ${term("Formatif", "formatif")} berupa penilaian diri dengan lembar kerja, kuis interaktif di kelas, dan umpan balik tidak menambah bobot. Mahasiswa dapat berkonsultasi dengan dosen sesuai kebutuhan.`;
   $("#stack").setAttribute("aria-label", keys.map(k => `${JENIS_ASESMEN[k].id} ${per[k]}%`).join(", "));
   $("#stack").innerHTML = keys.map(k => `<span style="flex:${per[k]};background:${JENIS_ASESMEN[k].warna};color:${JENIS_ASESMEN[k].teks}">${per[k] >= 8 ? per[k] + "%" : ""}</span>`).join("");
   $("#legend").innerHTML = keys.map(k => `<li><i class="sw" style="background:${JENIS_ASESMEN[k].warna}"></i><span><b class="num">${per[k]}%</b> ${esc(JENIS_ASESMEN[k].id)}</span></li>`).join("");
 
   const max = Math.max(...RPS.subcpmk.map(s => s.bobot));
-  $("#tbl-bobot").innerHTML = `<thead><tr><th>Sub-CPMK</th><th>Pekan</th><th>Metode</th><th>Bentuk asesmen</th><th class="r">Bobot</th></tr></thead>
+  $("#tbl-bobot").innerHTML = `<thead><tr><th>Sub-CPMK</th><th>Pekan</th><th>Metode</th><th>Bentuk penilaian</th><th class="r">Bobot</th></tr></thead>
     <tbody>${RPS.subcpmk.map(s => `<tr>
       <td><span class="code term" tabindex="0" data-tip="${esc(s.teks)}">${esc(s.kode)}</span></td>
       <td class="num">${esc(fmtPekan(pekanOf(s.kode)).replace("Pekan ", ""))}</td>
@@ -888,16 +889,16 @@ function renderLampiran() {
     ["CPL prodi yang dibebankan pada mata kuliah", "Satu atau beberapa CPL prodi yang digunakan untuk pembentukan atau pengembangan sebuah mata kuliah dan penguasaannya dibebankan kepada mata kuliah tersebut.", ""],
     ["CPMK", "Kemampuan yang dijabarkan secara spesifik dari CPL prodi yang dibebankan pada mata kuliah dan bersifat spesifik terhadap bahan kajian atau materi pembelajaran mata kuliah tersebut.", ""],
     ["Sub-CPMK", "Kemampuan yang dijabarkan secara spesifik dari CPMK yang dapat diukur dan merupakan kemampuan akhir yang direncanakan pada setiap tahap pembelajaran, serta bersifat spesifik terhadap materi pembelajaran mata kuliah tersebut.", ""],
-    ["Asesmen formatif", "Proses evaluasi yang dilakukan secara berkelanjutan selama pembelajaran berlangsung dan bertujuan untuk memantau perkembangan belajar mahasiswa, memberikan umpan balik agar mahasiswa memenuhi capaian pembelajarannya, dan memperbaiki proses pembelajaran.", REF53 + " Pasal 27 ayat (2)"],
-    ["Asesmen sumatif", "Asesmen untuk menilai pencapaian hasil belajar mahasiswa sebagai dasar penentuan kelulusan mata kuliah dan kelulusan program studi, dengan mengacu pada pemenuhan CPL. Asesmen sumatif dilakukan dalam bentuk ujian tertulis, ujian lisan, asesmen proyek, asesmen tugas, uji kompetensi, dan/atau bentuk asesmen lain yang sejenis.", REF53 + " Pasal 27 ayat (4) dan (5)"],
-    ["Indikator asesmen", "Pernyataan spesifik dan terukur yang digunakan untuk mengidentifikasi kemampuan atau kinerja hasil belajar mahasiswa yang disertai bukti-bukti.", ""],
-    ["Kriteria asesmen", "Standar atau patokan untuk mengukur ketercapaian tujuan pembelajaran berdasarkan indikator yang telah ditetapkan. Kriteria menjadi pedoman agar asesmen konsisten dan tidak bias, dan dapat bersifat kuantitatif maupun kualitatif.", ""],
-    ["Teknik asesmen", "Terdiri atas partisipasi, observasi, unjuk kerja, tes tertulis, tes lisan, dan angket.", REF3 + " Pasal 23 ayat (1)"],
-    ["Instrumen asesmen", "Terdiri atas asesmen proses dalam bentuk rubrik dan/atau asesmen hasil dalam bentuk portofolio atau karya desain.", REF3 + " Pasal 23 ayat (2)"],
+    ["Penilaian formatif", "Proses evaluasi yang dilakukan secara berkelanjutan selama pembelajaran berlangsung dan bertujuan untuk memantau perkembangan belajar mahasiswa, memberikan umpan balik agar mahasiswa memenuhi capaian pembelajarannya, dan memperbaiki proses pembelajaran.", REF39 + " Pasal 27 ayat (2)"],
+    ["Penilaian sumatif", "Penilaian yang bertujuan untuk menilai pencapaian hasil belajar mahasiswa sebagai dasar penentuan kelulusan mata kuliah dan kelulusan program studi, dengan mengacu pada pemenuhan CPL. Penilaian sumatif dilakukan dalam bentuk ujian tertulis, ujian lisan, penilaian proyek, penilaian tugas, uji kompetensi, dan/atau bentuk penilaian lain yang sejenis.", REF39 + " Pasal 27 ayat (3) dan (4)"],
+    ["Indikator penilaian", "Pernyataan spesifik dan terukur yang digunakan untuk mengidentifikasi kemampuan atau kinerja hasil belajar mahasiswa yang disertai bukti-bukti.", ""],
+    ["Kriteria penilaian", "Standar atau patokan untuk mengukur ketercapaian tujuan pembelajaran berdasarkan indikator yang telah ditetapkan. Kriteria menjadi pedoman agar penilaian konsisten dan tidak bias, dan dapat bersifat kuantitatif maupun kualitatif.", ""],
+    ["Teknik penilaian", "Terdiri atas partisipasi, observasi, unjuk kerja, tes tertulis, tes lisan, dan angket.", REF3 + " Pasal 23 ayat (1)"],
+    ["Instrumen penilaian", "Terdiri atas penilaian proses dalam bentuk rubrik dan/atau penilaian hasil dalam bentuk portofolio atau karya desain.", REF3 + " Pasal 23 ayat (2)"],
     ["Bentuk pembelajaran", "Dapat berupa kuliah, responsi, tutorial, seminar, praktikum, praktik, studio, penelitian, perancangan, pengembangan, tugas akhir, pelatihan bela negara, pertukaran pelajar, magang, wirausaha, pengabdian kepada masyarakat, dan/atau bentuk pembelajaran lain, yang dilakukan melalui kegiatan belajar terbimbing, kegiatan penugasan terstruktur, dan/atau kegiatan mandiri.", REF53 + " Pasal 16 ayat (1) dan (2)"],
     ["Metode pembelajaran", "Dapat berupa diskusi kelompok kecil (small group discussion, SGD), simulasi, studi kasus atau pembelajaran berbasis kasus (case-based learning, CBL), pembelajaran kolaboratif, pembelajaran kooperatif, pembelajaran berbasis proyek (project-based learning, PjBL), pembelajaran berbasis masalah (problem-based learning, PBL), atau metode lain yang efektif memfasilitasi pemenuhan CPL.", REF3 + " Pasal 14 ayat (3)"],
     ["Materi pembelajaran", "Rincian atau uraian dari bahan kajian yang dapat disajikan dalam bentuk beberapa pokok dan subpokok bahasan.", ""],
-    ["Bobot asesmen", "Persentase asesmen terhadap setiap pencapaian Sub-CPMK yang besarnya proporsional dengan tingkat kesulitan pencapaian Sub-CPMK tersebut. Jumlah keseluruhan bobot asesmen adalah 100%.", ""]
+    ["Bobot penilaian", "Persentase penilaian terhadap setiap pencapaian Sub-CPMK yang besarnya proporsional dengan tingkat kesulitan pencapaian Sub-CPMK tersebut. Jumlah keseluruhan bobot penilaian adalah 100%.", ""]
   ];
   $("#appx").innerHTML = `
     <details><summary>Visi dan misi program studi</summary><div class="appx-body">

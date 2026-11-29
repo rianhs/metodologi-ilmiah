@@ -169,10 +169,10 @@ function peta() {
 /* Teknik sumatif tanpa keterangan dalam kurung, misalnya "Tes tertulis". */
 const teknikOf = s => s.teknik.replace(/\s*\(.*\)\s*$/, "");
 const daftarTeknik = () => unik(subs.map(teknikOf));
-/* Singkatan asesmen formatif. Bentuk lain ditulis lengkap. */
+/* Singkatan penilaian formatif. Bentuk lain ditulis lengkap. */
 const FORMATIF = [
   { kode: "UB", pola: /^umpan balik/i, arti: "umpan balik" },
-  { kode: "AD", pola: /^asesmen diri/i, arti: "asesmen diri" },
+  { kode: "PD", pola: /^penilaian diri/i, arti: "penilaian diri" },
   { kode: "KI", pola: /^kuis interaktif/i, arti: "kuis interaktif di kelas" }
 ];
 const singkat = f => FORMATIF.find(x => x.pola.test(f))?.kode || f;
@@ -192,7 +192,7 @@ function matriks() {
   const ket = FORMATIF.filter(f => dipakai.includes(f.kode)).map(f => `${f.kode} = ${f.arti}`).join("; ");
   const lebarTeknik = 32 / teknik.length;
   return `<table class="hub">${cols(11, 11, 14, 18, ...teknik.map(() => lebarTeknik), 14)}
-    <thead><tr><th rowspan="3">CPL</th><th rowspan="3">CPMK</th><th rowspan="3">Sub-CPMK</th><th colspan="${teknik.length + 1}">Bentuk asesmen</th><th rowspan="3">Bobot penilaian</th></tr>
+    <thead><tr><th rowspan="3">CPL</th><th rowspan="3">CPMK</th><th rowspan="3">Sub-CPMK</th><th colspan="${teknik.length + 1}">Penilaian</th><th rowspan="3">Bobot penilaian</th></tr>
       <tr><th rowspan="2">Formatif</th><th colspan="${teknik.length}">Sumatif</th></tr>
       <tr>${teknik.map(t => `<th>${esc(t)}</th>`).join("")}</tr></thead>
     <tbody>${baris}
@@ -304,9 +304,9 @@ function rpsB() {
   </section>`;
 }
 
-/* 6. Matriks CPL–CPMK dan rekap jenis asesmen */
-/* Jenis asesmen = teknik sumatif + basisnya, misalnya "Tes tertulis berbasis kasus". */
-const jenisOf = s => `${teknikOf(s)} ${(JENIS_ASESMEN[s.asesmen]?.pendek || s.asesmen).toLowerCase()}`;
+/* 6. Matriks CPL–CPMK dan rekap jenis penilaian */
+/* Bentuk penilaian diambil dari JENIS_ASESMEN, misalnya "Ujian tertulis berbasis kasus". */
+const jenisOf = s => JENIS_ASESMEN[s.asesmen]?.id || s.asesmen;
 const rekapJenis = arr => unik(arr.map(jenisOf)).map(j => [j, jumlah(arr.filter(s => jenisOf(s) === j))]);
 function rekap() {
   const lebar = 86 / RPS.cpmk.length;
@@ -314,14 +314,14 @@ function rekap() {
     if (![].concat(c.cpl).includes(l.kode)) return "-";
     return rekapJenis(subsOf(c.kode)).map(([j, b], i) => `${esc(i ? j.charAt(0).toLowerCase() + j.slice(1) : j)} (${b}%)`).join(", ");
   };
-  return `<section class="page lampiran-rekap"><div class="rekap"><h3>Matriks CPL, CPMK, dan bentuk asesmen</h3>
+  return `<section class="page lampiran-rekap"><div class="rekap"><h3>Matriks CPL, CPMK, dan bentuk penilaian</h3>
       <table>${cols(14, ...RPS.cpmk.map(() => lebar))}
         <thead><tr><th>CPL</th>${RPS.cpmk.map(c => `<th>${esc(c.kode)}</th>`).join("")}</tr></thead>
         <tbody>${RPS.cpl.map(l => `<tr><td class="c b">${esc(l.kode)}</td>${RPS.cpmk.map(c => `<td class="c">${sel(l, c)}</td>`).join("")}</tr>`).join("")}
         <tr class="grey"><td class="c">Jumlah</td>${RPS.cpmk.map(c => `<td class="c">${jumlah(subsOf(c.kode))}%</td>`).join("")}</tr></tbody></table></div>
-    <div class="rekap"><h3>Jenis Asesmen dan Bobot Penilaian</h3>
+    <div class="rekap"><h3>Bentuk dan Bobot Penilaian</h3>
       <table class="jenis">${cols(70, 30)}
-        <thead><tr><th>Jenis asesmen</th><th>Bobot penilaian</th></tr></thead>
+        <thead><tr><th>Bentuk penilaian</th><th>Bobot penilaian</th></tr></thead>
         <tbody>${rekapJenis(subs).map(([j, b]) => `<tr><td>${esc(j)}</td><td class="c">${b}%</td></tr>`).join("")}
         <tr class="grey"><td>Total</td><td class="c">${jumlah(subs)}%</td></tr></tbody></table></div></section>`;
 }

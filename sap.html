@@ -168,7 +168,7 @@ const RPS = {
       teknik: "Unjuk kerja" },
     { kode: "Sub-CPMK-8", cpmk: "CPMK-4", bobot: 70, asesmen: "proyek",  metode: ["PjBL"],
       teks: "Mahasiswa mampu mempertahankan proposal riset dalam presentasi lisan sesuai kaidah ilmiah.",
-      indikator: "Kualitas naskah proposal, kelengkapan dan ketepatan unsur proposal riset, penyampaian presentasi, dan ketepatan jawaban atas pertanyaan penguji sesuai rubrik asesmen naskah dan presentasi proposal riset.",
+      indikator: "Kualitas naskah proposal, kelengkapan dan ketepatan unsur proposal riset, penyampaian presentasi, dan ketepatan jawaban atas pertanyaan penguji sesuai rubrik penilaian naskah dan presentasi proposal riset.",
       teknik: "Unjuk kerja" }
   ],
 
@@ -176,13 +176,13 @@ const RPS = {
   bawaanPertemuan: {
     bentuk: "Kuliah",
     formatif: ["Umpan balik", "kuis interaktif di kelas"],
-    kriteria: "Skor kuis di LMS Sikola",
+    kriteria: "Ketepatan jawaban berdasarkan kunci jawaban",
     waktu: { terbimbing: "2 × 50 menit", terstruktur: "2 × 60 menit", mandiri: "2 × 60 menit" }
   },
 
   /* Jadwal per pekan. Urutan pekan 1–16. dosen: daftar kode, atau "semua".
      sepekan: true berarti kegiatan berlangsung sepanjang pekan (misalnya presentasi).
-     formatif: isi untuk menimpa bentuk asesmen formatif bawaan pada pekan tertentu.
+     formatif: isi untuk menimpa bentuk penilaian formatif bawaan pada pekan tertentu.
      tanggalPengganti: isi jika pertemuan jatuh pada hari libur dan sudah ada jadwal pengganti. */
   pertemuan: [
     { pekan: 1,  sub: "Sub-CPMK-1", dosen: ["RHS"], topik: "Pengantar metodologi ilmiah",
@@ -190,43 +190,43 @@ const RPS = {
     { pekan: 2,  sub: "Sub-CPMK-1", dosen: ["DKS"], topik: "Etika riset",
       materi: ["Prinsip dasar etika riset", "Integritas akademik dan plagiarisme", "Konflik kepentingan dalam riset", "Persetujuan etik (ethical clearance) dan etika riset yang menggunakan hewan"] },
     { pekan: 3,  sub: "Sub-CPMK-2", dosen: ["FYP"], topik: "Riset kedokteran hewan",
-      formatif: ["Asesmen diri Tugas 1 dengan lembar kerja", "kuis interaktif di kelas"],
+      formatif: ["Penilaian diri Tugas 1 dengan lembar kerja", "kuis interaktif di kelas"],
       materi: ["Kedokteran hewan berbasis bukti dan piramida bukti", "Jenis-jenis riset di bidang kedokteran hewan", "Tren riset terkini dalam ilmu kedokteran hewan", "Menu topik riset dari setiap bidang"] },
     { pekan: 4,  sub: "Sub-CPMK-2", dosen: ["FYP"], topik: "Penelusuran literatur",
-      formatif: ["Asesmen diri Tugas 1 dengan lembar kerja", "kuis interaktif di kelas"],
+      formatif: ["Penilaian diri Tugas 1 dengan lembar kerja", "kuis interaktif di kelas"],
       materi: ["Strategi penelusuran literatur ilmiah", "Pangkalan data ilmiah dan teknik penelusuran", "Identifikasi literatur yang relevan dan mutakhir", "Evaluasi kualitas penyedia sumber ilmiah"] },
     { pekan: 5,  sub: "Sub-CPMK-2", dosen: ["AWJ"], topik: "Manajemen sitasi dan deteksi kesamaan teks",
-      formatif: ["Asesmen diri Tugas 1 dengan lembar kerja", "kuis interaktif di kelas"],
+      formatif: ["Penilaian diri Tugas 1 dengan lembar kerja", "kuis interaktif di kelas"],
       materi: ["Penggunaan perangkat manajemen referensi", "Konsistensi gaya sitasi", "Perangkat deteksi kesamaan teks dan interpretasi laporan similarity index"] },
     { pekan: 6,  sub: "Sub-CPMK-3", dosen: ["KDK"], topik: "Telaah artikel dan kesenjangan riset",
-      formatif: ["Asesmen diri Tugas 2 dengan lembar kerja", "kuis interaktif di kelas"],
+      formatif: ["Penilaian diri Tugas 2 dengan lembar kerja", "kuis interaktif di kelas"],
       materi: ["Struktur artikel riset", "Telaah artikel riset dengan kerangka PICO/PECO dan daftar periksa CASP", "Pedoman pelaporan riset veteriner: ARRIVE 2.0, STROBE-Vet, dan REFLECT", "Identifikasi kesenjangan riset dan penetapan topik", "Teknik sitasi dan parafrase akademik"] },
     { pekan: 7,  sub: "Sub-CPMK-4", dosen: ["AWJ"], topik: "Pendahuluan",
-      formatif: ["Asesmen diri Tugas 3 dengan lembar kerja", "kuis interaktif di kelas"],
+      formatif: ["Penilaian diri Tugas 3 dengan lembar kerja", "kuis interaktif di kelas"],
       materi: ["Tema, topik, dan judul riset", "State-of-the-art dan relevansi riset", "Rumusan masalah dan pertanyaan riset", "Koherensi dan alur logis pendahuluan"] },
     { pekan: 8,  sub: "Sub-CPMK-5", dosen: ["BY"], topik: "Metode: desain dan variabel",
-      formatif: ["Asesmen diri Tugas 4 dengan lembar kerja", "kuis interaktif di kelas"],
+      formatif: ["Penilaian diri Tugas 4 dengan lembar kerja", "kuis interaktif di kelas"],
       materi: ["Jenis riset (deskriptif, observasional, eksperimental, kualitatif, dsb.)", "Desain riset (potong lintang, rancangan acak lengkap, uji acak terkendali, dsb.)", "Identifikasi dan definisi variabel", "Validitas dan reliabilitas pengukuran", "Pengendalian perancu"] },
     { pekan: 9,  sub: "Sub-CPMK-5", dosen: ["BY"], topik: "Metode: populasi, sampel, dan instrumen",
-      formatif: ["Asesmen diri Tugas 4 dengan lembar kerja", "kuis interaktif di kelas"],
+      formatif: ["Penilaian diri Tugas 4 dengan lembar kerja", "kuis interaktif di kelas"],
       materi: ["Populasi target dan sampel dalam riset veteriner", "Teknik penarikan sampel", "Instrumen pengumpulan data"] },
     { pekan: 10, sub: "Sub-CPMK-5", dosen: ["RHS"], topik: "Metode: analisis data",
-      formatif: ["Asesmen diri Tugas 4 dengan lembar kerja", "kuis interaktif di kelas"],
+      formatif: ["Penilaian diri Tugas 4 dengan lembar kerja", "kuis interaktif di kelas"],
       materi: ["Kesesuaian metode analisis dengan pertanyaan riset", "Kesesuaian uji statistik dengan jenis data", "Asumsi uji statistik dan interpretasi hasil", "Kesalahan umum dalam analisis data"] },
     { pekan: 11, sub: "Sub-CPMK-6", dosen: ["RHS"], topik: "Penyajian dan visualisasi data",
-      formatif: ["Asesmen diri Tugas 5 dengan lembar kerja", "kuis interaktif di kelas"],
+      formatif: ["Penilaian diri Tugas 5 dengan lembar kerja", "kuis interaktif di kelas"],
       materi: ["Prinsip penyajian data dalam tabel dan grafik", "Pemilihan bentuk visualisasi sesuai jenis data", "Kesalahan umum dalam visualisasi data ilmiah", "Kerangka tabel (dummy table) untuk proposal riset"] },
     { pekan: 12, sub: "Sub-CPMK-6", dosen: ["AMK"], topik: "Hasil, pembahasan, dan kesimpulan",
-      formatif: ["Asesmen diri Tugas 5 dengan lembar kerja", "kuis interaktif di kelas"],
+      formatif: ["Penilaian diri Tugas 5 dengan lembar kerja", "kuis interaktif di kelas"],
       materi: ["Perbedaan hasil dan pembahasan", "Struktur penulisan hasil", "Strategi pembahasan berbasis literatur", "Keselarasan tujuan dan kesimpulan riset", "Penarikan kesimpulan ilmiah"] },
-    { pekan: 13, sub: "Sub-CPMK-7", dosen: ["KDK"], topik: "Poster artikel ilmiah", kriteria: "Unjuk kerja dinilai dengan rubrik",
+    { pekan: 13, sub: "Sub-CPMK-7", dosen: ["KDK"], topik: "Poster artikel ilmiah", kriteria: "Kesesuaian kinerja dengan deskriptor rubrik",
       materi: ["Kriteria pemilihan artikel riset", "Struktur poster artikel riset", "Prinsip desain grafis akademik", "Penyajian metode dan hasil dalam diagram alur, tabel, dan grafik", "Sitasi sumber dan izin penggunaan gambar", "Standar presentasi poster ilmiah"] },
-    { pekan: 14, sub: "Sub-CPMK-7", dosen: "semua", topik: "Presentasi poster artikel ilmiah", bentuk: "Seminar", kriteria: "Unjuk kerja dinilai dengan rubrik",
+    { pekan: 14, sub: "Sub-CPMK-7", dosen: "semua", topik: "Presentasi poster artikel ilmiah", bentuk: "Seminar", kriteria: "Kesesuaian kinerja dengan deskriptor rubrik",
       formatif: ["Umpan balik dosen tim pengajar"],
-      materi: ["Presentasi poster artikel riset di hadapan dosen tim pengajar", "Asesmen poster oleh dosen tim pengajar", "Umpan balik tentang keterkaitan artikel dengan proposal"] },
-    { pekan: 15, sub: "Sub-CPMK-8", dosen: ["AMK"], topik: "Strategi presentasi ilmiah", kriteria: "Unjuk kerja dinilai dengan rubrik",
+      materi: ["Presentasi poster artikel riset di hadapan dosen tim pengajar", "Penilaian poster oleh dosen tim pengajar", "Umpan balik tentang keterkaitan artikel dengan proposal"] },
+    { pekan: 15, sub: "Sub-CPMK-8", dosen: ["AMK"], topik: "Strategi presentasi ilmiah", kriteria: "Kesesuaian kinerja dengan deskriptor rubrik",
       materi: ["Struktur presentasi proposal", "Teknik komunikasi akademik", "Manajemen waktu presentasi", "Teknik menjawab pertanyaan ilmiah"] },
-    { pekan: 16, sub: "Sub-CPMK-8", dosen: "semua", topik: "Presentasi proposal riset", bentuk: "Seminar", sepekan: true, kriteria: "Unjuk kerja dinilai dengan rubrik",
+    { pekan: 16, sub: "Sub-CPMK-8", dosen: "semua", topik: "Presentasi proposal riset", bentuk: "Seminar", sepekan: true, kriteria: "Kesesuaian kinerja dengan deskriptor rubrik",
       formatif: ["Umpan balik dosen penguji"],
       materi: ["Presentasi proposal riset di hadapan dosen penguji sesuai bidang topik", "Tanya jawab dengan dosen penguji", "Penilaian naskah dan presentasi proposal dengan rubrik"] }
   ],
@@ -257,7 +257,7 @@ const RPS = {
       deskripsi: "Mahasiswa memilih artikel riset asli dari jurnal nasional terakreditasi SINTA atau jurnal internasional bereputasi yang terindeks Scopus atau Web of Science. Artikel memuat gambar atau diagram dan relevan dengan topik proposalnya. Mahasiswa menyusun poster yang memuat isi utama artikel dan manfaatnya bagi proposal, lalu mempresentasikannya pada pekan 14. Poster mencantumkan sumber dan DOI artikel. Gambar asli digunakan sesuai lisensinya (misalnya CC BY) atau dengan izin penerbit." },
     { judul: "Naskah dan presentasi proposal", pekan: [15, 16], sub: "Sub-CPMK-8", sifat: "sumatif",
       luaran: "Naskah proposal riset final yang dikumpulkan sebelum presentasi.",
-      deskripsi: "Mahasiswa memperbaiki naskah proposal berdasarkan hasil asesmen diri dan konsultasi, lalu mempertahankannya dalam presentasi lisan yang dinilai dengan rubrik asesmen naskah dan presentasi proposal riset." }
+      deskripsi: "Mahasiswa memperbaiki naskah proposal berdasarkan hasil penilaian diri dan konsultasi, lalu mempertahankannya dalam presentasi lisan yang dinilai dengan rubrik penilaian naskah dan presentasi proposal riset." }
   ],
 
   /* Pustaka. Gaya Harvard (Cite Them Right): Nama belakang, Inisial. (Tahun) *Judul buku*.
@@ -303,7 +303,7 @@ const RPS = {
     "Peta analisis pembelajaran pada RPS 2026 berupa gambar dan perlu dibuat ulang mengikuti struktur Sub-CPMK yang baru.",
     "Bank soal kuis LMS Sikola (Sub-CPMK-1 sampai Sub-CPMK-6) belum tersedia.",
     "Tentukan mekanisme penilaian poster pekan 14: semua dosen menilai semua poster, atau setiap dosen menilai poster mahasiswa yang juga diujinya pada pekan 16.",
-    "Bagian penugasan di RPS memuat ringkasan. Tugas 1–5 dipandu lembar kerja asesmen diri (lembar-kerja.html); instruksi, kriteria, dan rubrik Tugas 6 dan 7 disusun di dokumen RTM.",
+    "Bagian penugasan di RPS memuat ringkasan. Tugas 1–5 dipandu lembar kerja penilaian diri (lembar-kerja.html); instruksi, kriteria, dan rubrik Tugas 6 dan 7 disusun di dokumen RTM.",
     "Teks CPL, visi, misi, dan profil lulusan sengaja tidak diubah karena mengikuti dokumen kurikulum prodi.",
     "Periksa kembali nama Ketua Prodi dan tanggal penyusunan sebelum RPS disahkan."
   ]
@@ -326,12 +326,12 @@ const SAP = {
       media: ["Slide presentasi", "LMS Sikola", "Contoh proposal riset mahasiswa tahun sebelumnya", "Contoh kasus penggunaan kecerdasan buatan generatif"],
       langkah: {
         pendahuluan: [
-          [10, "Memperkenalkan mata kuliah, RPS, tim pengajar, dan sistem asesmen (kuis Sikola, poster, presentasi proposal)", "Menyimak dan bertanya tentang RPS serta sistem asesmen"]
+          [10, "Memperkenalkan mata kuliah, RPS, tim pengajar, dan sistem penilaian (kuis Sikola, poster, presentasi proposal)", "Menyimak dan bertanya tentang RPS serta sistem penilaian"]
         ],
         inti: [
           [25, "Menjelaskan ilmu pengetahuan, riset, metodologi ilmiah, dan hakikat riset di bidang kedokteran hewan", "Menyimak, mencatat, dan menjawab pertanyaan pemantik"],
           [20, "Membagikan contoh proposal riset dan memandu diskusi kelompok kecil", "Mengidentifikasi bagian-bagian proposal riset dan alur logisnya"],
-          [15, "Menjelaskan proyek proposal riset sepanjang semester beserta tahapan Tugas 1 sampai Tugas 7: Tugas 1–5 formatif dengan asesmen diri, Tugas 6 dan 7 dinilai dosen", "Menyimak dan mencatat tenggat setiap tahapan"],
+          [15, "Menjelaskan proyek proposal riset sepanjang semester beserta tahapan Tugas 1 sampai Tugas 7: Tugas 1–5 formatif dengan penilaian diri, Tugas 6 dan 7 dinilai dosen", "Menyimak dan mencatat tenggat setiap tahapan"],
           [15, "Menyajikan kasus penggunaan kecerdasan buatan generatif dalam penulisan ilmiah", "Mendiskusikan batas penggunaan yang dapat diterima dan yang tidak"]
         ],
         penutup: [
@@ -375,7 +375,7 @@ const SAP = {
           [20, "Menjelaskan jenis-jenis riset di bidang kedokteran hewan (deskriptif, observasional analitis, eksperimental, kualitatif, dan lainnya) beserta posisinya pada piramida bukti", "Mengelompokkan contoh judul artikel menurut jenis riset dan tingkat buktinya"],
           [15, "Memaparkan tren riset terkini dalam ilmu kedokteran hewan", "Berdiskusi dalam kelompok untuk memetakan tren dari judul artikel terbaru per bidang"],
           [15, "Memaparkan menu topik riset dari setiap bidang", "Memilih dua atau tiga calon topik awal"],
-          [10, "Memperkenalkan lembar kerja proposal riset dan menjelaskan Tugas 1 (calon topik riset) beserta asesmen dirinya", "Membuka lembar kerja, mencatat instruksi, dan bertanya bila belum jelas"]
+          [10, "Memperkenalkan lembar kerja proposal riset dan menjelaskan Tugas 1 (calon topik riset) beserta penilaian dirinya", "Membuka lembar kerja, mencatat instruksi, dan bertanya bila belum jelas"]
         ],
         penutup: [
           [8, "Memandu kuis interaktif di kelas", "Mengerjakan kuis interaktif"],
@@ -397,7 +397,7 @@ const SAP = {
           [15, "Menjelaskan strategi penelusuran literatur: kata kunci, sinonim, operator Boolean, dan filter", "Menyimak dan mencatat"],
           [25, "Membimbing praktik penelusuran pada calon topik mahasiswa", "Menyusun string pencarian dan mencatat kata kunci serta pangkalan data di lembar kerja Tugas 1"],
           [10, "Menjelaskan kriteria relevansi, kemutakhiran, dan kualitas penyedia sumber ilmiah, termasuk ciri jurnal predator", "Menilai tiga sumber hasil penelusuran sendiri"],
-          [10, "Memandu asesmen diri hasil penelusuran dengan daftar periksa Tugas 1 dan menjawab pertanyaan konsultasi", "Menilai sendiri hasil penelusuran dengan daftar periksa Tugas 1"]
+          [10, "Memandu penilaian diri hasil penelusuran dengan daftar periksa Tugas 1 dan menjawab pertanyaan konsultasi", "Menilai sendiri hasil penelusuran dengan daftar periksa Tugas 1"]
         ],
         penutup: [
           [8, "Memandu kuis interaktif di kelas", "Mengerjakan kuis interaktif"],
@@ -505,7 +505,7 @@ const SAP = {
           [15, "Memperagakan perhitungan besar sampel sederhana", "Mengikuti dan mencoba perhitungan besar sampel"],
           [15, "Menjelaskan jenis instrumen pengumpulan data dan validasinya", "Menyimak dan mencatat"],
           [15, "Memandu diskusi kelompok kecil tentang sampel dan instrumen artikel contoh", "Menilai bagian sampel dan instrumen artikel contoh"],
-          [10, "Memandu asesmen diri bagian sampel dan instrumen dengan daftar periksa Tugas 4 serta menjawab pertanyaan konsultasi", "Menilai sendiri rancangan sampel dan instrumen dengan daftar periksa Tugas 4"]
+          [10, "Memandu penilaian diri bagian sampel dan instrumen dengan daftar periksa Tugas 4 serta menjawab pertanyaan konsultasi", "Menilai sendiri rancangan sampel dan instrumen dengan daftar periksa Tugas 4"]
         ],
         penutup: [
           [8, "Memandu kuis interaktif di kelas", "Mengerjakan kuis interaktif"],
@@ -602,7 +602,7 @@ const SAP = {
     },
 
     14: {
-      media: ["Poster cetak A3 mahasiswa", "Rubrik asesmen poster artikel ilmiah", "Papan atau dinding poster"],
+      media: ["Poster cetak A3 mahasiswa", "Rubrik penilaian poster artikel ilmiah", "Papan atau dinding poster"],
       langkah: {
         inti: [
           [100, "Dosen yang hadir mengunjungi poster sesuai pembagian, mengajukan dua pertanyaan baku, memberi umpan balik singkat, dan mengisi rubrik", "Mendampingi poster, menjelaskan isinya, menjawab pertanyaan, dan mencatat umpan balik"]
@@ -637,7 +637,7 @@ const SAP = {
 
     16: {
       perMahasiswa: true,
-      media: ["Slide presentasi mahasiswa", "Naskah proposal final (PDF di LMS Sikola)", "Rubrik asesmen naskah dan presentasi proposal riset", "Pengatur waktu"],
+      media: ["Slide presentasi mahasiswa", "Naskah proposal final (PDF di LMS Sikola)", "Rubrik penilaian naskah dan presentasi proposal riset", "Pengatur waktu"],
       langkah: {
         pendahuluan: [
           [2, "Penguji membuka sesi dan memeriksa naskah proposal final", "Menyiapkan slide presentasi"]
@@ -810,7 +810,7 @@ h3{font-size:1.15rem;margin:0 0 10px}
 .kv dd{margin:0}
 .week.is-now{border-color:var(--mark)}
 
-/* ── Asesmen ────────────────────────────── */
+/* ── Penilaian ────────────────────────────── */
 .stack{display:flex;height:44px;border-radius:6px;overflow:hidden;gap:2px;background:var(--paper)}
 .stack span{display:flex;align-items:center;justify-content:flex-end;padding:0 10px;color:#fff;font-weight:700;font-size:var(--fs-sm);min-width:0;font-variant-numeric:tabular-nums}
 .legend{display:flex;flex-wrap:wrap;gap:8px 24px;margin:12px 0 0;padding:0;list-style:none;font-size:var(--fs-sm)}
@@ -933,7 +933,7 @@ footer{margin-top:88px;padding-top:20px;border-top:1px solid var(--rule);font-si
   main{padding:0;max-width:none}
   section{padding-top:28px;break-inside:auto}
   .sec-head{break-after:avoid}
-  #rencana,#asesmen,#lampiran{break-before:page;padding-top:0}
+  #rencana,#penilaian,#lampiran{break-before:page;padding-top:0}
   .box,.week,.appx details{border-color:#bbb}
   .week,.week-gap,.cp,tr{break-inside:avoid}
   .week[hidden]{display:block !important}
@@ -1097,7 +1097,7 @@ footer{margin-top:88px;padding-top:20px;border-top:1px solid var(--rule);font-si
     <section id="pertemuan" aria-labelledby="h-pertemuan">
       <div class="sec-head">
         <h2 id="h-pertemuan">Pertemuan</h2>
-        <p>Buka satu pekan untuk melihat langkah pembelajaran, rincian pembelajaran, asesmen, dan tugasnya. Pilih kode dosen untuk menampilkan pekan yang diampu.</p>
+        <p>Buka satu pekan untuk melihat langkah pembelajaran, rincian pembelajaran, penilaian, dan tugasnya. Pilih kode dosen untuk menampilkan pekan yang diampu.</p>
       </div>
       <div class="sched-head"><div class="sched-when" id="sched-when"></div></div>
       <div class="toolbar">
@@ -1158,8 +1158,8 @@ const GLOSARIUM = {
   "STROBE-Vet": { t: "Perluasan pedoman STROBE untuk pelaporan studi observasional di bidang kedokteran hewan." },
   "REFLECT": { t: "Pedoman pelaporan uji klinis teracak pada ternak dan keamanan pangan." },
   "dummy table": { t: "Kerangka tabel: tabel kosong yang kepala kolom dan barisnya berisi variabel serta kategorinya. Sel diisi setelah data terkumpul." },
-  "Formatif": { t: "Evaluasi berkelanjutan selama pembelajaran untuk memantau perkembangan belajar, memberi umpan balik, dan memperbaiki proses pembelajaran.", r: REF53 + " Pasal 27 ayat (2)" },
-  "Sumatif": { t: "Asesmen pencapaian hasil belajar sebagai dasar kelulusan mata kuliah, mengacu pada pemenuhan CPL.", r: REF53 + " Pasal 27 ayat (4) dan (5)" },
+  "Formatif": { t: "Evaluasi berkelanjutan selama pembelajaran untuk memantau perkembangan belajar, memberi umpan balik, dan memperbaiki proses pembelajaran.", r: "Permendiktisaintek No. 39 Tahun 2025 Pasal 27 ayat (2)" },
+  "Sumatif": { t: "Penilaian pencapaian hasil belajar sebagai dasar kelulusan mata kuliah, mengacu pada pemenuhan CPL.", r: "Permendiktisaintek No. 39 Tahun 2025 Pasal 27 ayat (3) dan (4)" },
   "Bentuk pembelajaran": { t: "Wadah kegiatan belajar, misalnya kuliah, seminar, praktikum, atau tutorial.", r: REF53 + " Pasal 16 ayat (1)" },
   "Metode pembelajaran": { t: "Cara memfasilitasi belajar di dalam bentuk pembelajaran, misalnya SGD, CBL, PjBL, atau PBL.", r: REF3 + " Pasal 14 ayat (3)" },
   "Belajar terbimbing": { t: "Kegiatan belajar bersama dosen, misalnya kuliah atau seminar.", r: REF53 + " Pasal 16" },
@@ -1270,7 +1270,7 @@ const sessionDateLabel = (s, style = "long") => {
 function dosenNames(list) { return list.map(k => dosenByKode[k]?.nama || k).join("; "); }
 function dosenCodes(list) { return list.length === RPS.dosen.length ? "Semua dosen" : list.join(", "); }
 
-/* Sumatif satu Sub-CPMK: teknik, bobot, dan waktu asesmen dari data RPS */
+/* Sumatif satu Sub-CPMK: teknik, bobot, dan waktu penilaian dari data RPS */
 function sumatifSub(sub) {
   if (!sub.kode) return "";
   const akhir = Math.max(...pekanOf(sub.kode));
@@ -1373,7 +1373,7 @@ function spanPekan(p) {
   const daftar = pekanOf(p.sub).map(n => n === p.pekan ? `<b>${n}</b>` : String(n));
   const akhir = daftar.pop();
   const teks = !daftar.length ? akhir : daftar.join(", ") + (daftar.length > 1 ? "," : "") + " dan " + akhir;
-  return `<p class="wk-span">${esc(p.sub)} dan asesmennya berlaku untuk pekan ${teks}.</p>`;
+  return `<p class="wk-span">${esc(p.sub)} dan penilaiannya berlaku untuk pekan ${teks}.</p>`;
 }
 /* Formatif satu Sub-CPMK: jika berbeda antarpekan, tampilkan rincian per pekan. */
 function formatifSub(kode) {
@@ -1432,7 +1432,7 @@ function renderWeeks() {
         <div class="wk-sec">
         ${spanPekan(p)}
         <div><h4>Sub-CPMK (Kemampuan akhir)</h4><p style="margin:0"><b>${esc(p.sub)}:</b> ${esc(sub.teks || "")}</p></div>
-        <div><h4>Asesmen</h4>
+        <div><h4>Penilaian</h4>
           <dl class="kv">
             <dt>Indikator</dt><dd>${withTerms(sub.indikator || "")}</dd>
             <dt>${term("Formatif")}</dt><dd>${formatifSub(p.sub)}</dd>
@@ -1499,10 +1499,10 @@ function renderPustaka() {
 function renderLampiran() {
   const O = M.otorisasi;
   const defs = [
-    ["Satuan Acara Perkuliahan (SAP)", "Rancangan pelaksanaan satu pertemuan yang menjabarkan kemampuan akhir, materi, langkah pembelajaran, media, alokasi waktu, dan asesmen berdasarkan RPS."],
+    ["Satuan Acara Perkuliahan (SAP)", "Rancangan pelaksanaan satu pertemuan yang menjabarkan kemampuan akhir, materi, langkah pembelajaran, media, alokasi waktu, dan penilaian berdasarkan RPS."],
     ["Pendahuluan", "Bagian awal pertemuan untuk membuka kuliah, menyampaikan kemampuan akhir, dan mengaitkan materi dengan pengetahuan atau pengalaman mahasiswa."],
     ["Kegiatan inti", "Bagian utama pertemuan berisi penyajian materi, diskusi, latihan, atau praktik yang mengarah pada pencapaian Sub-CPMK."],
-    ["Penutup", "Bagian akhir pertemuan untuk asesmen formatif, rangkuman, dan persiapan pertemuan berikutnya."],
+    ["Penutup", "Bagian akhir pertemuan untuk penilaian formatif, rangkuman, dan persiapan pertemuan berikutnya."],
     ["Media pembelajaran", "Sarana yang dipakai untuk menyampaikan materi dan mendukung kegiatan belajar, misalnya slide, artikel contoh, lembar kerja, atau LMS."]
   ];
   $("#appx").innerHTML = `

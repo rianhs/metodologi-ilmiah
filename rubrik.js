@@ -1,4 +1,4 @@
-/* Mesin bersama rubrik asesmen. Isi tiap rubrik didefinisikan di window.RUBRIK pada berkas HTML. */
+/* Mesin bersama rubrik penilaian. Isi tiap rubrik didefinisikan di window.RUBRIK pada berkas HTML. */
 (() => {
 const R = window.RUBRIK;
 const ASPEK = R.bagian.flatMap((b, bi) => b.aspek.map((a, ai) =>
@@ -73,7 +73,7 @@ function bangun() {
   const kelompok = R.bagian.map((b, bi) => {
     const isi = `<div class="daftar-aspek">${ASPEK.map((a, i) => a.bi === bi ? htmlAspek(a, i) : "").join("")}</div>`;
     return b.judul ? `<details class="bagian" data-b="${bi}"><summary>${esc(b.kode)}. ${esc(b.judul)}<span></span></summary>${isi}</details>`
-      : `<div class="label-bagian">Aspek asesmen<span>Bobot total 100%</span></div>${isi}`;
+      : `<div class="label-bagian">Aspek penilaian<span>Bobot total 100%</span></div>${isi}`;
   }).join("");
   const langkah = [
     "Isi identitas. Nama dan NIM bisa dipilih dari daftar mahasiswa.",
@@ -337,7 +337,7 @@ function lembar(r) {
     <table class="data"><tr><th>Nama mahasiswa</th><td>${isi(r.nama)}</td><th>NIM</th><td>${isi(r.nim)}</td></tr>
       <tr><th>${esc(R.labelJudul)}</th><td colspan="3">${isi(r.judul)}</td></tr></table>
     <table><colgroup><col style="width:4%"><col style="width:16%"><col style="width:6%"><col span="4" style="width:17%"><col style="width:6%"></colgroup>
-      <thead><tr><th rowspan="2">No</th><th rowspan="2">Aspek asesmen</th><th rowspan="2">Bobot (%)</th><th colspan="4">Kriteria skor</th><th rowspan="2">Skor</th></tr>
+      <thead><tr><th rowspan="2">No</th><th rowspan="2">Aspek penilaian</th><th rowspan="2">Bobot (%)</th><th colspan="4">Kriteria skor</th><th rowspan="2">Skor</th></tr>
         <tr><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead>
       ${baris}<tbody>
         <tr class="total"><td colspan="7">Total skor</td><td class="tengah">${penuh ? total : ""}</td></tr>

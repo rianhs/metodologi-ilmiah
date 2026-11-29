@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Lembar Kerja Tugas 1–5 · Metodologi Ilmiah · Prodi Kedokteran Hewan Unhas</title>
-<meta name="description" content="Lembar kerja asesmen diri Tugas 1–5 (formatif) mata kuliah Metodologi Ilmiah, Program Studi Kedokteran Hewan Unhas.">
+<meta name="description" content="Lembar kerja penilaian diri Tugas 1–5 (formatif) mata kuliah Metodologi Ilmiah, Program Studi Kedokteran Hewan Unhas.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23059669'/%3E%3Ctext x='16' y='22' font-family='Inter,Arial,sans-serif' font-weight='700' font-size='17' fill='%23fff' text-anchor='middle'%3EMI%3C/text%3E%3C/svg%3E">
 <script>
 /* Tema: dibaca sebelum halaman digambar agar tidak berkedip. Kunci sama dengan index.html dan rps.html. */
@@ -26,7 +26,7 @@
 ║  - sikolaUrl: tautan kelas di Sikola. Kosong = tautan tidak       ║
 ║    ditampilkan, pengingatnya tetap muncul.                        ║
 ║  - bidang: daftar bidang topik riset (dasar pembagian penguji).   ║
-║  - Setiap tugas: langkah (panduan) dan asesmen (daftar periksa).  ║
+║  - Setiap tugas: langkah (panduan) dan penilaian (daftar periksa).  ║
 ║  Mengubah teks aman. Jangan mengubah "no" tugas, karena data      ║
 ║  mahasiswa yang tersimpan memakai nomor itu.                      ║
 ╚══════════════════════════════════════════════════════════════════╝
@@ -302,7 +302,7 @@ textarea{resize:vertical;min-height:72px}
 .art-foot{grid-column:2 / -1;display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center}
 .add{margin-top:12px}
 
-/* Asesmen diri */
+/* Penilaian diri */
 .as-list{display:flex;flex-direction:column}
 .as-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;padding:11px 0;border-top:1px solid var(--rule);font-size:.9rem}
 .as-row:first-child{border-top:0}
@@ -442,7 +442,7 @@ footer{border-top:1px solid var(--rule);padding:28px 0;text-align:center;font-si
       <div class="grid grid-3" id="identitas"></div>
       <ol class="cara">
         <li>Kerjakan tugas sesuai pekannya. Pilih tugas pada deretan kartu di bawah.</li>
-        <li>Setelah mengisi, nilai sendiri hasil kerja Anda di bagian asesmen diri.</li>
+        <li>Setelah mengisi, nilai sendiri hasil kerja Anda di bagian penilaian diri.</li>
         <li>Unduh file simpanan setiap selesai bekerja, lalu muat file itu bila berganti perangkat.</li>
       </ol>
     </section>
@@ -701,7 +701,7 @@ function bagianAsesmen(t) {
     return `<div class="as-row"><span>${esc(teks)}</span><span class="seg" role="radiogroup" aria-label="${esc(teks)}">${opsi}</span></div>`;
   }).join("");
   return `<section class="box sec">
-      <h3><i data-lucide="list-checks"></i>Asesmen diri</h3>
+      <h3><i data-lucide="list-checks"></i>Penilaian diri</h3>
       <p class="hint">Nilai sendiri hasil kerja Anda dengan jujur. Hasil ini tidak dinilai dan tidak dikirim ke dosen.</p>
       <div class="as-sum" data-live="as-sum">${ringkasAsesmen(t.no)}</div>
       <div class="as-list">${rows}</div>
@@ -1179,7 +1179,7 @@ function buatDokumen() {
   });
   h += `<h2>Lampiran C · Telaah artikel kunci (Tugas 2)</h2>` + tabelHtml(["Sitasi", "Desain", "Temuan utama", "Keterbatasan"], t2.artikel.map(a => [a.sitasi, a.desain, a.temuan, a.keterbatasan])) + p("Alasan memilih topik final", t2.alasan);
 
-  h += `<h2>Lampiran D · Asesmen diri dan catatan konsultasi</h2>`;
+  h += `<h2>Lampiran D · Penilaian diri dan catatan konsultasi</h2>`;
   const LB = { belum: "Belum", sebagian: "Sebagian", sudah: "Sudah" };
   LK.tugas.forEach(t => {
     const a = S.asesmen["t" + t.no] || {}, r = S.refleksi["t" + t.no] || {};
