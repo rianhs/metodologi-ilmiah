@@ -36,6 +36,8 @@ const RPS = {
   meta: {
     namaMK: "Metodologi Ilmiah",
     kode: "23C03112802",
+    kodeDokumen: "",
+    rumpunMK: "Mata kuliah wajib prodi",
     sksTeori: 2,
     sksPraktik: 0,
     semester: "IV",
@@ -53,7 +55,7 @@ const RPS = {
     otorisasi: {
       pengembang: "drh. Rian Hari Suharto, M.Sc.",
       koordinator: "drh. Rian Hari Suharto, M.Sc.",
-      ketuaProdi: "Prof. Dr. drh. Dwi Kesuma Sari, APVet."
+      ketuaProdi: "drh. M. Fadhlullah Mursalim, M.Kes., Ph.D."
     }
   },
 
@@ -138,9 +140,9 @@ const RPS = {
   /* asesmen: "kasus" | "masalah" | "proyek" (lihat JENIS_ASESMEN di bawah)
      Urutan Sub-CPMK mengikuti urutan pekan; tidak ada Sub-CPMK yang lompat pekan. */
   subcpmk: [
-    { kode: "Sub-CPMK-1", cpmk: "CPMK-1", bobot: 3,  asesmen: "kasus",   metode: ["SGD", "CBL"],
+    { kode: "Sub-CPMK-1", cpmk: "CPMK-1", bobot: 2,  asesmen: "kasus",   metode: ["SGD", "CBL"],
       teks: "Mahasiswa mampu menerapkan prinsip etika riset dan integritas akademik dalam penyusunan proposal riset.",
-      indikator: "Ketepatan menjawab soal kasus tentang prinsip etika riset, integritas akademik, persetujuan etik riset yang menggunakan hewan, dan penggunaan kecerdasan buatan generatif secara bertanggung jawab.",
+      indikator: "Ketepatan menjawab soal kasus tentang prinsip etika riset, integritas akademik, kelayakan etik riset yang menggunakan hewan, dan penggunaan kecerdasan buatan generatif secara bertanggung jawab.",
       teknik: "Tes tertulis (kuis di LMS Sikola)" },
     { kode: "Sub-CPMK-2", cpmk: "CPMK-2", bobot: 3,  asesmen: "kasus",   metode: ["SGD", "CBL", "PjBL"],
       teks: "Mahasiswa mampu menganalisis tren riset kedokteran hewan melalui penelusuran dan pengelolaan literatur ilmiah yang relevan dan mutakhir.",
@@ -158,7 +160,7 @@ const RPS = {
       teks: "Mahasiswa mampu mengevaluasi metode riset yang mencakup desain, variabel, penarikan sampel, instrumen, dan analisis data sebagai dasar penyusunan metode proposal riset.",
       indikator: "Ketepatan menilai desain, variabel, perancu, teknik penarikan sampel, instrumen, dan kesesuaian uji statistik pada soal kasus artikel riset.",
       teknik: "Tes tertulis (kuis di LMS Sikola)" },
-    { kode: "Sub-CPMK-6", cpmk: "CPMK-3", bobot: 2,  asesmen: "kasus",   metode: ["SGD", "CBL", "PjBL"],
+    { kode: "Sub-CPMK-6", cpmk: "CPMK-3", bobot: 3,  asesmen: "kasus",   metode: ["SGD", "CBL", "PjBL"],
       teks: "Mahasiswa mampu mengevaluasi penyajian data, hasil, pembahasan, dan kesimpulan artikel riset sebagai dasar perencanaan penyajian data proposal riset.",
       indikator: "Ketepatan menilai penyajian tabel dan grafik, hasil, pembahasan, dan keselarasan kesimpulan dengan tujuan pada soal kasus artikel riset.",
       teknik: "Tes tertulis (kuis di LMS Sikola)" },
@@ -188,7 +190,7 @@ const RPS = {
     { pekan: 1,  sub: "Sub-CPMK-1", dosen: ["RHS"], topik: "Pengantar metodologi ilmiah",
       materi: ["Ilmu pengetahuan, riset, dan metodologi ilmiah", "Hakikat riset ilmiah di bidang kedokteran hewan", "Struktur umum proposal riset", "Proposal riset sebagai proyek semester", "Prinsip penggunaan kecerdasan buatan generatif dalam penulisan ilmiah"] },
     { pekan: 2,  sub: "Sub-CPMK-1", dosen: ["DKS"], topik: "Etika riset",
-      materi: ["Prinsip dasar etika riset", "Integritas akademik dan plagiarisme", "Konflik kepentingan dalam riset", "Persetujuan etik (ethical clearance) dan etika riset yang menggunakan hewan"] },
+      materi: ["Prinsip dasar etika riset", "Integritas akademik dan plagiarisme", "Konflik kepentingan dalam riset", "Kelayakan etik (ethical clearance) dan etika riset yang menggunakan hewan"] },
     { pekan: 3,  sub: "Sub-CPMK-2", dosen: ["FYP"], topik: "Riset kedokteran hewan",
       formatif: ["Penilaian diri Tugas 1 dengan lembar kerja", "kuis interaktif di kelas"],
       materi: ["Kedokteran hewan berbasis bukti dan piramida bukti", "Jenis-jenis riset di bidang kedokteran hewan", "Tren riset terkini dalam ilmu kedokteran hewan", "Menu topik riset dari setiap bidang"] },
@@ -247,7 +249,7 @@ const RPS = {
       luaran: "Draf pendahuluan berisi state-of-the-art, rumusan masalah, pertanyaan riset, tujuan, dan manfaat riset.",
       deskripsi: "Mahasiswa menerapkan hasil telaah pendahuluan artikel pada topiknya sendiri." },
     { judul: "Draf metode proposal", pekan: [8, 9, 10], sub: "Sub-CPMK-5", sifat: "formatif",
-      luaran: "Draf metode berisi desain, variabel, populasi dan sampel, instrumen, rencana analisis data, dan rencana persetujuan etik.",
+      luaran: "Draf metode berisi desain, variabel, populasi dan sampel, instrumen, rencana analisis data, dan rencana kelayakan etik.",
       deskripsi: "Mahasiswa menyusun draf metode secara bertahap mengikuti materi pekan 8–10." },
     { judul: "Rencana penyajian data", pekan: [11, 12], sub: "Sub-CPMK-6", sifat: "formatif",
       luaran: "Kerangka tabel dan rancangan grafik untuk data yang akan dikumpulkan.",
@@ -300,12 +302,10 @@ const RPS = {
 
   /* Catatan untuk penyusun. Tampil di panel ?periksa, tidak terlihat oleh pembaca biasa. */
   catatanPenyusun: [
-    "Peta analisis pembelajaran pada RPS 2026 berupa gambar dan perlu dibuat ulang mengikuti struktur Sub-CPMK yang baru.",
     "Bank soal kuis LMS Sikola (Sub-CPMK-1 sampai Sub-CPMK-6) belum tersedia.",
     "Tentukan mekanisme penilaian poster pekan 14: semua dosen menilai semua poster, atau setiap dosen menilai poster mahasiswa yang juga diujinya pada pekan 16.",
     "Bagian penugasan di RPS memuat ringkasan. Tugas 1–5 dipandu lembar kerja penilaian diri (lembar-kerja.html); instruksi, kriteria, dan rubrik Tugas 6 dan 7 disusun di dokumen RTM.",
-    "Teks CPL, visi, misi, dan profil lulusan sengaja tidak diubah karena mengikuti dokumen kurikulum prodi.",
-    "Periksa kembali nama Ketua Prodi dan tanggal penyusunan sebelum RPS disahkan."
+    "Teks CPL, visi, misi, dan profil lulusan sengaja tidak diubah karena mengikuti dokumen kurikulum prodi."
   ]
 };
 </script>
@@ -344,7 +344,7 @@ const SAP = {
     },
 
     2: {
-      media: ["Slide presentasi", "Kumpulan kasus pelanggaran etika riset", "Contoh formulir pengajuan persetujuan etik riset yang menggunakan hewan"],
+      media: ["Slide presentasi", "Kumpulan kasus pelanggaran etika riset", "Contoh formulir pengajuan kelayakan etik riset yang menggunakan hewan"],
       langkah: {
         pendahuluan: [
           [10, "Membuka kuliah dan menanyakan pemahaman mahasiswa tentang plagiarisme", "Berbagi pendapat dan pengalaman tentang plagiarisme"]
@@ -352,7 +352,7 @@ const SAP = {
         inti: [
           [25, "Menjelaskan prinsip dasar etika riset, integritas akademik, dan konflik kepentingan", "Menyimak dan mencatat"],
           [20, "Membagikan kasus plagiarisme, fabrikasi, falsifikasi, dan konflik kepentingan", "Berdiskusi dalam kelompok untuk menentukan jenis pelanggaran dan usulan perbaikannya"],
-          [20, "Menjelaskan persetujuan etik riset yang menggunakan hewan, prinsip 3R, dan alur pengajuan ke komite etik", "Menelaah contoh formulir pengajuan persetujuan etik"],
+          [20, "Menjelaskan kelayakan etik riset yang menggunakan hewan, prinsip 3R, dan alur pengajuan ke komite etik", "Menelaah contoh formulir pengajuan kelayakan etik"],
           [10, "Memberi umpan balik atas hasil diskusi kelompok", "Memaparkan hasil diskusi kelompok"]
         ],
         penutup: [
@@ -534,7 +534,7 @@ const SAP = {
           [7, "Merangkum materi", "Mengajukan pertanyaan penutup"]
         ]
       },
-      mandiri: "Melengkapi rencana analisis data dan rencana persetujuan etik pada draf metode (Tugas 4), menilai sendiri Tugas 4 di lembar kerja, lalu mengerjakan kuis Sub-CPMK-5 di Sikola.",
+      mandiri: "Melengkapi rencana analisis data dan rencana kelayakan etik pada draf metode (Tugas 4), menilai sendiri Tugas 4 di lembar kerja, lalu mengerjakan kuis Sub-CPMK-5 di Sikola.",
       bacaan: ["Petrie dan Watson (2013)"]
     },
 

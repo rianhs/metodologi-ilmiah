@@ -123,7 +123,7 @@ const RPS = {
   /* asesmen: "kasus" | "masalah" | "proyek" (lihat JENIS_ASESMEN di bawah)
      Urutan Sub-CPMK mengikuti urutan pekan; tidak ada Sub-CPMK yang lompat pekan. */
   subcpmk: [
-    { kode: "Sub-CPMK-1", cpmk: "CPMK-1", bobot: 3,  asesmen: "kasus",   metode: ["SGD", "CBL"],
+    { kode: "Sub-CPMK-1", cpmk: "CPMK-1", bobot: 2,  asesmen: "kasus",   metode: ["SGD", "CBL"],
       teks: "Mahasiswa mampu menerapkan prinsip etika riset dan integritas akademik dalam penyusunan proposal riset.",
       indikator: "Ketepatan menjawab soal kasus tentang prinsip etika riset, integritas akademik, kelayakan etik riset yang menggunakan hewan, dan penggunaan kecerdasan buatan generatif secara bertanggung jawab.",
       teknik: "Tes tertulis (kuis di LMS Sikola)" },
@@ -143,7 +143,7 @@ const RPS = {
       teks: "Mahasiswa mampu mengevaluasi metode riset yang mencakup desain, variabel, penarikan sampel, instrumen, dan analisis data sebagai dasar penyusunan metode proposal riset.",
       indikator: "Ketepatan menilai desain, variabel, perancu, teknik penarikan sampel, instrumen, dan kesesuaian uji statistik pada soal kasus artikel riset.",
       teknik: "Tes tertulis (kuis di LMS Sikola)" },
-    { kode: "Sub-CPMK-6", cpmk: "CPMK-3", bobot: 2,  asesmen: "kasus",   metode: ["SGD", "CBL", "PjBL"],
+    { kode: "Sub-CPMK-6", cpmk: "CPMK-3", bobot: 3,  asesmen: "kasus",   metode: ["SGD", "CBL", "PjBL"],
       teks: "Mahasiswa mampu mengevaluasi penyajian data, hasil, pembahasan, dan kesimpulan artikel riset sebagai dasar perencanaan penyajian data proposal riset.",
       indikator: "Ketepatan menilai penyajian tabel dan grafik, hasil, pembahasan, dan keselarasan kesimpulan dengan tujuan pada soal kasus artikel riset.",
       teknik: "Tes tertulis (kuis di LMS Sikola)" },

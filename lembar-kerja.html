@@ -120,12 +120,12 @@ const LK = {
 
     { no: 4, judul: "Draf metode proposal", pekan: "Pekan 8–10", sub: "Sub-CPMK-5",
       capaian: "Mahasiswa mampu mengevaluasi metode riset yang mencakup desain, variabel, penarikan sampel, instrumen, dan analisis data sebagai dasar penyusunan metode proposal riset.",
-      luaran: "Draf metode berisi desain, variabel, populasi dan sampel, instrumen, rencana analisis data, dan rencana persetujuan etik.",
+      luaran: "Draf metode berisi desain, variabel, populasi dan sampel, instrumen, rencana analisis data, dan rencana kelayakan etik.",
       langkah: [
         "Pekan 8: tentukan jenis dan desain riset, serta variabel beserta definisi operasionalnya.",
         "Pekan 9: tentukan populasi, sampel, teknik penarikan sampel, dan instrumen.",
         "Pekan 10: susun rencana analisis untuk setiap pertanyaan riset.",
-        "Lengkapi rencana persetujuan etik. Riset yang memakai hewan memerlukan persetujuan komisi etik sebelum data dikumpulkan."
+        "Lengkapi rencana kelayakan etik. Riset yang memakai hewan memerlukan keterangan kelayakan etik dari komisi etik sebelum data dikumpulkan."
       ],
       catatan: "Cocokkan metode Anda dengan pedoman pelaporan yang sesuai: ARRIVE 2.0, STROBE-Vet, atau REFLECT.",
       asesmen: [
@@ -137,7 +137,7 @@ const LK = {
         "Besar sampel punya dasar perhitungan atau rujukan.",
         "Teknik penarikan sampel sesuai dengan desain dan populasi.",
         "Uji statistik sesuai dengan jenis data dan pertanyaan riset, beserta asumsinya.",
-        "Rencana persetujuan etik sudah dijelaskan, termasuk prinsip 3R bila memakai hewan.",
+        "Rencana kelayakan etik sudah dijelaskan, termasuk prinsip 3R bila memakai hewan.",
         "Metode cukup rinci sehingga orang lain bisa mengulang riset ini."
       ] },
 
@@ -986,7 +986,7 @@ function panel4(t) {
       <div class="grid">
         ${F.select("t4.subjekEtik", "Subjek riset", ["Hewan percobaan", "Hewan milik klien atau peternak", "Manusia, misalnya responden survei", "Hewan dan manusia", "Tidak melibatkan hewan atau manusia secara langsung"])}
         <div></div>
-        ${F.area("t4.etik", "Rencana persetujuan etik", { rows: 3, cls: "span-all", ph: "Komisi etik yang dituju, penerapan prinsip 3R, persetujuan pemilik hewan atau responden", tip: "Prinsip 3R: replacement (mengganti hewan bila mungkin), reduction (memakai jumlah hewan seminimal mungkin), refinement (mengurangi rasa sakit dan stres hewan)." })}
+        ${F.area("t4.etik", "Rencana kelayakan etik", { rows: 3, cls: "span-all", ph: "Komisi etik yang dituju, penerapan prinsip 3R, persetujuan pemilik hewan atau responden", tip: "Prinsip 3R: replacement (mengganti hewan bila mungkin), reduction (memakai jumlah hewan seminimal mungkin), refinement (mengurangi rasa sakit dan stres hewan)." })}
       </div>
     </section>
     ${bagianAsesmen(t)}${navBawah(4)}`;
@@ -1152,7 +1152,7 @@ function buatDokumen() {
     ${p("Perangkat lunak", t4.software)}
     <h3>2.4 Pelaksanaan Penelitian</h3>
     ${p("Instrumen dan prosedur pengumpulan data", t4.instrumen)}
-    ${p("Subjek riset", t4.subjekEtik)}${p("Rencana persetujuan etik", t4.etik)}
+    ${p("Subjek riset", t4.subjekEtik)}${p("Rencana kelayakan etik", t4.etik)}
     <h3>2.5 Pengamatan dan Pengukuran</h3>
     ${tabelHtml(["Variabel", "Peran", "Definisi operasional", "Cara atau alat ukur", "Skala"], t4.variabel.map(v => [v.nama, v.peran, v.definisi, v.alat, v.skala]))}
     ${p("Validitas dan reliabilitas", t4.validitas)}
