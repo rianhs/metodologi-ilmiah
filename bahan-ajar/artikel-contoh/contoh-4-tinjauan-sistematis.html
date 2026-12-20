@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Penyegel puting internal dan kejadian infeksi intramamari baru pada sapi perah masa kering: tinjauan sistematis dan meta-analisis · Jurnal Contoh Riset Indonesia</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================================================
+       1. TOKEN DESAIN
+       Satu keluarga huruf sans (Source Sans 3). Font mono hanya untuk DOI/URL,
+       surel, dan nomor identitas (sertifikat etik, repositori data).
+       ========================================================================= */
+    :root {
+      --font-sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+
+      --ink: #1E293B;
+      --ink-2: #475569;
+      --ink-3: #64748B;
+      --accent: #0F4C81;
+      --tint: #F1F5F9;
+      --rule: #CBD5E1;
+      --rule-soft: #E2E8F0;
+      --desk: #E8ECF1;
+
+      /* Grid: area cetak A4 = 210 - 16 - 17 = 177 mm */
+      --rail-width: 40mm;
+      --rail-gap: 7mm;
+      --main-offset: 47mm;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      background: var(--desk);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 9.5pt;
+      line-height: 1.46;
+      font-variant-numeric: lining-nums;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      letter-spacing: 0;
+    }
+
+    /* =========================================================================
+       2. BILAH ALAT (LAYAR SAJA)
+       ========================================================================= */
+    .screen-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--rule);
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .toolbar-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-badge {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--tint);
+      border-radius: 4px;
+      padding: 3px 8px;
+    }
+
+    .toolbar-hint {
+      font-size: 12.5px;
+      color: var(--ink-2);
+    }
+
+    .btn-print {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+      background: var(--accent);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 16px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+    .btn-print:hover { background: #0A3761; }
+    .btn-print:focus-visible { outline: 3px solid #93B4D6; outline-offset: 2px; }
+
+    /* =========================================================================
+       3. KANVAS A4 DI LAYAR
+       ========================================================================= */
+    .paper-sheet {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 24px auto 48px auto;
+      padding: 15mm 17mm 20mm 16mm;
+      background: #FFFFFF;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.10), 0 2px 6px rgba(15, 23, 42, 0.06);
+      border-radius: 2px;
+    }
+
+    /* =========================================================================
+       4. MASTHEAD, LABEL JENIS ARTIKEL, JUDUL
+       ========================================================================= */
+    .top-bar {
+      height: 2.5pt;
+      background: var(--accent);
+      margin-bottom: 9pt;
+    }
+
+    .masthead {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12pt;
+      padding-bottom: 9pt;
+      border-bottom: 0.75pt solid var(--rule);
+    }
+
+    .journal-brand { display: flex; align-items: center; gap: 9pt; }
+    .journal-mark { width: 28pt; height: 28pt; flex-shrink: 0; }
+    .journal-name { font-size: 10.5pt; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
+    .journal-sub { font-size: 7.8pt; color: var(--ink-2); margin-top: 2pt; }
+
+    .masthead-meta {
+      text-align: right;
+      font-size: 7.8pt;
+      color: var(--ink-2);
+      line-height: 1.45;
+    }
+    .masthead-meta .mono { font-size: 7.2pt; color: var(--accent); }
+
+    /* Label jenis artikel: teks, bukan pil */
+    .kicker-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 12pt 0 5pt 0;
+    }
+
+    .article-type {
+      font-size: 8.4pt;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .oa-flag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4pt;
+      font-size: 7.8pt;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+    .oa-flag svg { width: 9pt; height: 9pt; }
+
+    .title-block { margin-bottom: 13pt; }
+
+    .article-title {
+      font-size: 17.5pt;
+      font-weight: 700;
+      line-height: 1.24;
+      letter-spacing: -0.015em;
+      margin: 0 0 8pt 0;
+    }
+
+    .authors-list {
+      font-size: 9.8pt;
+      font-weight: 600;
+      line-height: 1.45;
+      margin: 0 0 5pt 0;
+    }
+    .author-item { display: inline; white-space: nowrap; }
+    .author-item sup { font-size: 6.8pt; font-weight: 600; color: var(--accent); margin-left: 1pt; }
+
+    .affiliations {
+      font-size: 7.9pt;
+      line-height: 1.42;
+      color: var(--ink-2);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .affiliations li { margin-bottom: 1.5pt; }
+    .affiliations sup { font-weight: 600; color: var(--accent); margin-right: 2.5pt; }
+
+    /* =========================================================================
+       5. BLOK PEMBUKA: METADATA KIRI + ABSTRAK KANAN
+       ========================================================================= */
+    .opening-grid {
+      display: grid;
+      grid-template-columns: var(--rail-width) 1fr;
+      column-gap: var(--rail-gap);
+      padding-top: 11pt;
+      padding-bottom: 12pt;
+      border-top: 1pt solid var(--ink);
+      margin-bottom: 4pt;
+      break-inside: avoid;
+    }
+
+    .meta-sidebar {
+      font-size: 7.6pt;
+      line-height: 1.42;
+      color: var(--ink-2);
+      display: flex;
+      flex-direction: column;
+      gap: 9pt;
+    }
+
+    .meta-group-title {
+      font-size: 6.9pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent);
+      margin: 0 0 2.5pt 0;
+    }
+
+    .meta-history { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 1.5pt 6pt; }
+    .meta-history dt { color: var(--ink-3); }
+    .meta-history dd { margin: 0; font-weight: 500; color: var(--ink); }
+    .meta-text { margin: 0; }
+    .meta-email { font-family: var(--font-mono); font-size: 6.6pt; color: var(--accent); word-break: break-all; }
+
+    .license-note { padding-top: 6pt; border-top: 0.5pt solid var(--rule-soft); }
+    .license-note strong { color: var(--ink); }
+    .fiction-note { color: var(--ink); font-weight: 500; }
+
+    /* Kotak abstrak: dua bahasa dalam satu kotak */
+    .abstract-box, .declarations-grid {
+      background: var(--tint);
+      border-radius: 4px;
+    }
+
+    .abstract-box {
+      padding: 10pt 12pt;
+      display: flex;
+      flex-direction: column;
+      gap: 9pt;
+    }
+    .abstract-box .abs-en { border-top: 0.75pt solid var(--rule); padding-top: 9pt; }
+
+    .abstract-label {
+      font-size: 7.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin: 0 0 4pt 0;
+    }
+
+    .abstract-box p.abs {
+      font-size: 8.4pt;
+      line-height: 1.48;
+      margin: 0 0 5pt 0;
+    }
+    .abstract-box .ri { font-weight: 700; color: var(--ink); }
+
+    .keywords-line { font-size: 7.8pt; line-height: 1.4; color: var(--ink-2); margin: 0; }
+    .keywords-line strong { color: var(--ink); font-weight: 600; }
+
+    /* =========================================================================
+       6. ALUR ISI: KOLOM TEPI 40 mm + KOLOM ISI 130 mm
+       ========================================================================= */
+    .article-body { position: relative; }
+    .prose-col { margin-left: var(--main-offset); }
+
+    .article-body p { margin: 0 0 5.5pt 0; text-align: left; orphans: 3; widows: 3; text-wrap: pretty; }
+
+    a.cite, a.xref { color: var(--accent); text-decoration: none; font-weight: 500; }
+    a.cite:hover, a.xref:hover { text-decoration: underline; }
+
+    /* Heading 1: nomor menggantung di kolom tepi, tanpa garis dan label */
+    h2.sec-h1 {
+      position: relative;
+      margin: 13pt 0 4.5pt var(--main-offset);
+      font-size: 11.8pt;
+      font-weight: 700;
+      line-height: 1.3;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    .sec-num {
+      position: absolute;
+      left: calc(-1 * var(--main-offset));
+      width: var(--rail-width);
+      text-align: right;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    h3.sec-h2 {
+      position: relative;
+      margin: 10pt 0 3.5pt var(--main-offset);
+      font-size: 10.2pt;
+      font-weight: 600;
+      line-height: 1.35;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    h3.sec-h2 .sec-num { color: var(--ink-3); font-weight: 600; }
+
+    h4.sec-h3 {
+      position: relative;
+      margin: 8pt 0 3pt var(--main-offset);
+      font-size: 9.5pt;
+      font-weight: 600;
+      font-style: italic;
+      line-height: 1.35;
+      color: var(--ink-2);
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    h4.sec-h3 .sec-num { color: var(--ink-3); font-weight: 500; font-style: normal; }
+
+    /* =========================================================================
+       7. PERSAMAAN DAN KOTAK INFORMASI
+       ========================================================================= */
+    .equation-block {
+      margin: 8pt 0 8pt var(--main-offset);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10pt;
+      break-inside: avoid;
+    }
+    .equation-block math { font-size: 11pt; margin: 0 auto; }
+    .equation-num { font-size: 9pt; font-weight: 600; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+
+    /* =========================================================================
+       8. TABEL (BOOKTABS) DAN GAMBAR, LEBAR PENUH 177 mm
+       ========================================================================= */
+    .full-span-block { margin: 9pt 0 10pt 0; break-inside: avoid; }
+
+    .table-caption { font-size: 8.4pt; line-height: 1.4; margin: 0 0 5pt 0; }
+    .table-caption strong, figure.sci-figure figcaption strong { color: var(--accent); font-weight: 700; }
+
+    table.booktabs {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8.2pt;
+      line-height: 1.35;
+      font-variant-numeric: tabular-nums lining-nums;
+      border-top: 1.2pt solid var(--ink);
+      border-bottom: 1.2pt solid var(--ink);
+    }
+    table.booktabs thead th {
+      font-weight: 600;
+      text-align: left;
+      padding: 4.5pt 6pt;
+      border-bottom: 0.7pt solid var(--ink);
+      vertical-align: bottom;
+    }
+    table.booktabs th.num, table.booktabs td.num { text-align: right; }
+    table.booktabs tbody td { padding: 3.3pt 6pt; border-bottom: 0.4pt solid var(--rule-soft); }
+    table.booktabs tbody tr:last-child td { border-bottom: none; }
+    table.booktabs tfoot td {
+      padding: 4.5pt 6pt;
+      font-weight: 600;
+      border-top: 0.7pt solid var(--ink);
+    }
+    table.booktabs th.ctr, table.booktabs td.ctr { text-align: center; }
+    table.booktabs td:first-child, table.booktabs td.num { white-space: nowrap; }
+    table.booktabs sup { font-size: 0.75em; font-weight: 600; margin-left: 1pt; display: inline-block; min-width: 1.5em; text-align: left; }
+
+    .table-footnote { font-size: 7.6pt; line-height: 1.4; color: var(--ink-2); margin: 4.5pt 0 0 0 !important; }
+
+    figure.sci-figure { margin: 9pt 0 10pt 0; padding: 8pt 10pt 6pt 10pt; background: #FFFFFF; border: 0.6pt solid var(--rule-soft); border-radius: 3pt; break-inside: avoid; }
+    figure.sci-figure svg { width: 100%; height: auto; display: block; }
+    figure.sci-figure figcaption {
+      font-size: 8.2pt;
+      line-height: 1.42;
+      color: var(--ink-2);
+      margin-top: 5pt;
+      padding-top: 5pt;
+      border-top: 0.5pt solid var(--rule);
+    }
+
+    /* =========================================================================
+       9. PERNYATAAN DAN DAFTAR PUSTAKA
+       ========================================================================= */
+    h2.sec-h1.unnumbered { margin-top: 13pt; }
+
+    .declarations-grid {
+      margin: 5pt 0 10pt var(--main-offset);
+      padding: 8pt 12pt;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7pt 14pt;
+      font-size: 7.9pt;
+      line-height: 1.42;
+      break-inside: avoid;
+    }
+    .decl-item h4 {
+      font-size: 7.1pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin: 0 0 2pt 0;
+    }
+    .decl-item p { margin: 0 !important; color: var(--ink-2); }
+    .decl-item p strong { color: var(--ink); font-weight: 600; }
+    .decl-item.full { grid-column: 1 / -1; }
+
+    .references-list {
+      margin: 6pt 0 8pt var(--main-offset);
+      padding: 0;
+      list-style: none;
+      font-size: 8.2pt;
+      line-height: 1.42;
+    }
+    .references-list li { padding-left: 16pt; text-indent: -16pt; margin-bottom: 2.8pt; break-inside: avoid; }
+    .references-list .mono { font-size: 7.4pt; color: var(--accent); }
+
+    .screen-footer-note {
+      margin-top: 18pt;
+      padding-top: 8pt;
+      border-top: 0.5pt solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      gap: 12pt;
+      font-size: 7.5pt;
+      color: var(--ink-3);
+    }
+
+    /* =========================================================================
+       10. LAYAR KECIL
+       ========================================================================= */
+    @media screen and (max-width: 840px) {
+      .screen-toolbar { padding: 10px 14px; flex-direction: column; align-items: stretch; }
+      .btn-print { justify-content: center; }
+      .paper-sheet { width: auto; min-height: auto; margin: 12px; padding: 20px 18px; }
+      .masthead { flex-direction: column; }
+      .masthead-meta { text-align: left; }
+      .opening-grid { grid-template-columns: 1fr; row-gap: 14pt; }
+      .meta-sidebar { order: 2; padding-top: 10pt; border-top: 0.5pt solid var(--rule-soft); }
+
+      .prose-col, h2.sec-h1, h3.sec-h2, h4.sec-h3, .equation-block,
+      .declarations-grid, .references-list { margin-left: 0; }
+
+      .sec-num { position: static; display: inline-block; width: auto; margin-right: 6pt; text-align: left; }
+      .declarations-grid { grid-template-columns: 1fr; }
+      .table-scroll { overflow-x: auto; }
+      .table-scroll table { min-width: 560px; }
+      .screen-footer-note { flex-direction: column; }
+    }
+
+    /* =========================================================================
+       11. CETAK PDF A4 (kepala dan kaki halaman lewat margin box, Chrome 131+)
+       ========================================================================= */
+    @page {
+      size: A4 portrait;
+      margin: 21mm 17mm 20mm 16mm;
+
+      @top-left {
+        content: "Jurnal Contoh Riset Indonesia  ·  Vol. 14, No. 2 (2026)";
+        font-family: 'Source Sans 3', -apple-system, 'Segoe UI', Arial, sans-serif;
+        font-size: 7.4pt;
+        color: #64748B;
+        vertical-align: bottom;
+        padding-bottom: 8.5mm;
+        background: linear-gradient(#CBD5E1, #CBD5E1) left bottom 5mm / 100% 0.5pt no-repeat;
+      }
+      @top-center {
+        content: "";
+        padding-bottom: 8.5mm;
+        background: linear-gradient(#CBD5E1, #CBD5E1) left bottom 5mm / 100% 0.5pt no-repeat;
+      }
+      @top-right {
+        content: "Anggara dkk.";
+        font-family: 'Source Sans 3', -apple-system, 'Segoe UI', Arial, sans-serif;
+        font-size: 7.4pt;
+        font-style: italic;
+        color: #64748B;
+        vertical-align: bottom;
+        padding-bottom: 8.5mm;
+        background: linear-gradient(#CBD5E1, #CBD5E1) left bottom 5mm / 100% 0.5pt no-repeat;
+      }
+      @bottom-left {
+        content: "DOI: 10.00000/jcri.2026.14.2.004  ·  e-ISSN 0000-0001";
+        font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+        font-size: 6.8pt;
+        color: #64748B;
+        vertical-align: top;
+        padding-top: 8.5mm;
+        background: linear-gradient(#CBD5E1, #CBD5E1) left top 5mm / 100% 0.5pt no-repeat;
+      }
+      @bottom-center {
+        content: "";
+        padding-top: 8.5mm;
+        background: linear-gradient(#CBD5E1, #CBD5E1) left top 5mm / 100% 0.5pt no-repeat;
+      }
+      @bottom-right {
+        content: counter(page);
+        font-family: 'Source Sans 3', -apple-system, 'Segoe UI', Arial, sans-serif;
+        font-size: 7.4pt;
+        font-weight: 600;
+        color: #1E293B;
+        vertical-align: top;
+        padding-top: 8.5mm;
+        background: linear-gradient(#CBD5E1, #CBD5E1) left top 5mm / 100% 0.5pt no-repeat;
+      }
+    }
+
+    @page :first {
+      margin-top: 15mm;
+      @top-left { content: none; background: none; }
+      @top-center { content: none; background: none; }
+      @top-right { content: none; background: none; }
+    }
+
+    /* Penomoran halaman bersambung antarartikel dalam satu nomor: artikel ini mulai di halaman 24 */
+    html { counter-reset: page 23; }
+
+    /* Superskrip dan subskrip tidak mengubah tinggi baris sehingga jarak antarbaris tetap seragam */
+    sup, sub { font-size: 0.75em; line-height: 0; position: relative; vertical-align: baseline; }
+    sup { top: -0.42em; }
+    sub { top: 0.22em; }
+
+    @media print {
+      body { background: #FFFFFF !important; }
+      .screen-toolbar, .screen-footer-note { display: none !important; }
+      .paper-sheet { width: 100%; min-height: auto; margin: 0; padding: 0; box-shadow: none; border-radius: 0; }
+      a.cite, a.xref { color: var(--accent) !important; text-decoration: none !important; }
+    }
+
+    /* =========================================================================
+       12. TOOLTIP RUJUKAN (LAYAR SAJA)
+       Arahkan tetikus atau fokus papan ketik ke sitasi untuk melihat rujukan lengkap.
+       ========================================================================= */
+    .ref-tip {
+      position: absolute;
+      z-index: 200;
+      max-width: 380px;
+      padding: 8px 11px;
+      background: #FFFFFF;
+      color: var(--ink);
+      border: 1px solid var(--rule);
+      border-radius: 5px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      line-height: 1.45;
+      text-align: left;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.12s ease, visibility 0.12s ease;
+    }
+    .ref-tip.show { opacity: 1; visibility: visible; }
+    .ref-tip .mono { display: inline-block; margin-top: 2px; font-size: 11px; color: var(--accent); word-break: break-all; }
+    @media print { .ref-tip { display: none !important; } }
+
+  </style>
+</head>
+<body>
+
+  <!-- Bilah alat pratinjau -->
+  <header class="screen-toolbar" role="banner">
+    <div class="toolbar-info">
+      <span class="toolbar-badge">Pratinjau A4 · 210 × 297 mm</span>
+      <span class="toolbar-hint">Untuk PDF terbaik di Chrome: Margins <strong>Default</strong>, aktifkan <strong>Background graphics</strong>, matikan <strong>Headers and footers</strong> bawaan peramban.</span>
+    </div>
+    <button type="button" class="btn-print" id="printButton">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="6 9 6 2 18 2 18 9"></polyline>
+        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+        <rect x="6" y="14" width="12" height="8"></rect>
+      </svg>
+      Cetak / Simpan PDF
+    </button>
+  </header>
+
+  <main class="paper-sheet" role="main">
+
+    <div class="top-bar" aria-hidden="true"></div>
+
+    <!-- Masthead -->
+    <header class="masthead">
+      <div class="journal-brand">
+        <svg class="journal-mark" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Jurnal Contoh Riset Indonesia">
+          <rect width="40" height="40" rx="6" fill="#0F4C81"/>
+          <text x="20" y="25" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" letter-spacing="0.5">JCRI</text>
+        </svg>
+        <div>
+          <div class="journal-name">Jurnal Contoh Riset Indonesia</div>
+          <div class="journal-sub">e-ISSN 0000-0001 · p-ISSN 0000-0002 · Terbit Berkala Daring</div>
+        </div>
+      </div>
+      <div class="masthead-meta">
+        <div>Volume 14, Nomor 2, Desember 2026</div>
+        <div class="mono">https://doi.org/10.00000/jcri.2026.14.2.004</div>
+      </div>
+    </header>
+
+    <!-- Label jenis artikel di atas judul -->
+    <div class="kicker-row">
+      <span class="article-type">Tinjauan Sistematis</span>
+      <span class="oa-flag">
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="5.5" width="7" height="5.5" rx="1"/><path d="M6.5 5.5V3.6a2.1 2.1 0 0 1 4.2 0V4.5"/></svg>
+        Akses Terbuka
+      </span>
+    </div>
+
+    <!-- Judul, penulis, afiliasi -->
+    <section class="title-block">
+      <h1 class="article-title">Penyegel puting internal dan kejadian infeksi intramamari baru pada sapi perah masa kering: tinjauan sistematis dan meta-analisis</h1>
+
+      <p class="authors-list">
+        <span class="author-item">Fajar Anggara<sup>1</sup></span>,
+        <span class="author-item">Melati Purnamasari<sup>2</sup></span>, dan
+        <span class="author-item">Gilang Prakoso<sup>1,2,*</sup></span>
+      </p>
+
+      <ol class="affiliations">
+        <li><sup>1</sup>Departemen Kesehatan Ternak, Fakultas Kedokteran Hewan, Universitas Contoh, Kota A, Indonesia</li>
+        <li><sup>2</sup>Pusat Kajian Kesehatan Ternak Perah, Kota B, Indonesia</li>
+      </ol>
+    </section>
+
+    <!-- Metadata kiri + abstrak kanan -->
+    <section class="opening-grid">
+      <aside class="meta-sidebar" aria-label="Metadata artikel">
+        <div>
+          <div class="meta-group-title">Riwayat Naskah</div>
+          <dl class="meta-history">
+            <dt>Diterima</dt><dd>03 Sep 2026</dd>
+            <dt>Direvisi</dt><dd>29 Okt 2026</dd>
+            <dt>Disetujui</dt><dd>16 Nov 2026</dd>
+            <dt>Terbit</dt><dd>15 Des 2026</dd>
+          </dl>
+        </div>
+
+        <div>
+          <div class="meta-group-title">Korespondensi</div>
+          <p class="meta-text">
+            <strong>*Gilang Prakoso</strong><br>
+            Universitas Contoh<br>
+            <span class="meta-email">g.prakoso@contoh.ac.id</span>
+          </p>
+        </div>
+
+        <div>
+          <div class="meta-group-title">Cara Mengutip</div>
+          <p class="meta-text">
+            Anggara, F., Purnamasari, M., &amp; Prakoso, G. (2026). Penyegel puting internal dan kejadian infeksi intramamari baru pada sapi perah masa kering: tinjauan sistematis dan meta-analisis. <i>Jurnal Contoh Riset Indonesia</i>, 14(2), 24–33. <span class="meta-email">https://doi.org/10.00000/jcri.2026.14.2.004</span>
+          </p>
+        </div>
+
+        <div class="license-note">
+          <p class="meta-text"><strong>CC BY 4.0.</strong> Akses terbuka di bawah lisensi Creative Commons Atribusi 4.0 Internasional.</p>
+          <p class="meta-text fiction-note" style="margin-top:4pt">Naskah fiktif untuk contoh pembelajaran. Nama, data, lembaga, dan rujukan tidak nyata dan tidak untuk dikutip sebagai sumber ilmiah.</p>
+        </div>
+      </aside>
+
+      <div class="abstract-box">
+        <div>
+          <h2 class="abstract-label">Abstrak</h2>
+          <p class="abs">
+            <span class="ri">Latar belakang.</span> Penyegel puting internal dipakai untuk mencegah infeksi intramamari (IIM) baru pada sapi perah masa kering, baik sebagai tambahan pencegahan maupun sebagai pengganti antibiotik masa kering.
+            <span class="ri">Tujuan.</span> Tinjauan ini menilai efek penyegel puting internal terhadap IIM baru pada awal laktasi, dibandingkan dengan tanpa terapi dan dengan antibiotik masa kering secara terpisah.
+            <span class="ri">Metode.</span> Pencarian dilakukan pada PubMed, Scopus, CAB Abstracts, dan Garuda sampai 14 Maret 2026. Uji acak terkendali pada sapi perah masa kering yang bebas IIM saat pengeringan disertakan. Risiko bias dinilai dengan RoB 2, risiko relatif (RR) digabungkan dengan model efek acak untuk setiap pembanding, dan kepastian bukti dinilai dengan GRADE.
+            <span class="ri">Hasil.</span> Sepuluh studi dengan 5.254 sapi memenuhi kriteria. Dibandingkan tanpa terapi (lima studi; 2.970 sapi), penyegel puting menurunkan IIM baru (RR 0,55; IK 95% 0,47 hingga 0,65; <i>I</i>² = 8%; kepastian sedang). Dibandingkan antibiotik (lima studi; 2.284 sapi), RR gabungan adalah 0,93 (IK 95% 0,77 hingga 1,12; <i>I</i>² = 0%; kepastian rendah). Dua studi berisiko bias tinggi, dan pengeluarannya tidak mengubah kesimpulan.
+            <span class="ri">Kesimpulan.</span> Penyegel puting internal menurunkan IIM baru dibandingkan tanpa terapi. Dibandingkan antibiotik, efeknya tidak berbeda nyata, tetapi kepastian buktinya rendah sehingga kesetaraan belum dapat disimpulkan.
+            <span class="ri">Registrasi dan pendanaan.</span> PROSPERO CRD42026000000; tanpa pendanaan khusus.
+          </p>
+          <p class="keywords-line"><strong>Kata kunci:</strong> sapi perah; masa kering; penyegel puting; infeksi intramamari; meta-analisis.</p>
+        </div>
+
+        <div class="abs-en" lang="en">
+          <h2 class="abstract-label">Abstract</h2>
+          <p class="abs">
+            <span class="ri">Background.</span> Internal teat sealants are used to prevent new intramammary infection (IMI) in dry dairy cows, either as an added preventive measure or as an alternative to antibiotic dry cow therapy.
+            <span class="ri">Objective.</span> To assess the effect of internal teat sealants on new IMI in early lactation, compared separately with no treatment and with antibiotic dry cow therapy.
+            <span class="ri">Methods.</span> PubMed, Scopus, CAB Abstracts, and Garuda were searched up to 14 March 2026. Randomised controlled trials in dry dairy cows free of IMI at drying-off were included. Risk of bias was assessed with RoB 2, risk ratios (RR) were pooled with a random-effects model for each comparator, and the certainty of evidence was rated with GRADE.
+            <span class="ri">Results.</span> Ten studies with 5,254 cows were included. Compared with no treatment (five studies; 2,970 cows), teat sealants reduced new IMI (RR 0.55; 95% CI 0.47 to 0.65; <i>I</i>² = 8%; moderate certainty). Compared with antibiotics (five studies; 2,284 cows), the pooled RR was 0.93 (95% CI 0.77 to 1.12; <i>I</i>² = 0%; low certainty). Two studies were at high risk of bias, and excluding them did not change the conclusions.
+            <span class="ri">Conclusion.</span> Internal teat sealants reduce new IMI compared with no treatment. Compared with antibiotics the effect did not differ significantly, but the certainty of evidence is low and equivalence cannot yet be concluded.
+            <span class="ri">Registration and funding.</span> PROSPERO CRD42026000000; no specific funding.
+          </p>
+          <p class="keywords-line"><strong>Keywords:</strong> dairy cow; dry period; teat sealant; intramammary infection; meta-analysis.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Isi artikel -->
+    <article class="article-body">
+
+      <h2 class="sec-h1" id="sec-1"><span class="sec-num">1</span>Pendahuluan</h2>
+
+      <div class="prose-col">
+        <p>
+          Mastitis menimbulkan kerugian ekonomi yang besar pada peternakan sapi perah melalui penurunan produksi, pembuangan susu, biaya pengobatan, dan pengafkiran sapi (<a class="cite" href="#ref-25">Wijayanti dkk., 2021</a>). Pada peternakan rakyat, mastitis subklinis yang tidak terdeteksi memperbesar kerugian tersebut karena susu tampak normal sementara produksi dan mutunya menurun (<a class="cite" href="#ref-20">Sembiring &amp; Gultom, 2023</a>).
+        </p>
+        <p>
+          Masa kering merupakan periode ketika ambing paling rentan terhadap infeksi intramamari (IIM) baru, terutama pada dua minggu pertama setelah pengeringan dan dua minggu menjelang partus, saat kanal puting belum atau tidak lagi tertutup sumbat keratin (<a class="cite" href="#ref-26">Yusuf dkk., 2019</a>). Penutupan oleh sumbat keratin berbeda antarsapi, dan sebagian kuartir tetap terbuka selama beberapa minggu setelah pengeringan (<a class="cite" href="#ref-15">Pardosi dkk., 2021</a>). Karena itu, manajemen masa kering menjadi bagian penting dari pencegahan mastitis (<a class="cite" href="#ref-21">Silaen, 2021</a>).
+        </p>
+        <p>
+          Antibiotik masa kering telah menjadi pendekatan standar untuk mencegah IIM baru, baik pada semua sapi maupun secara selektif pada sapi yang terinfeksi (<a class="cite" href="#ref-19">Saragih &amp; Nababan, 2022</a>). Namun, kekhawatiran terhadap resistansi antimikroba mendorong pembatasan penggunaan antibiotik profilaksis (<a class="cite" href="#ref-27">Zahra dkk., 2023</a>; <a class="cite" href="#ref-5">Direktorat Kesehatan Hewan Contoh, 2022</a>) sehingga alternatif nonantibiotik diperlukan.
+        </p>
+        <p>
+          Penyegel puting internal berbahan bismut subnitrat membentuk sumbat buatan di kanal puting yang menghalangi masuknya bakteri (<a class="cite" href="#ref-13">Kartika &amp; Lumbantobing, 2018</a>). Uji acak tentang penyegel ini memakai dua jenis pembanding, yaitu tanpa terapi dan antibiotik masa kering. Kedua pembanding menjawab pertanyaan klinis yang berbeda. Pembanding tanpa terapi menguji kemampuan penyegel mencegah IIM baru, sedangkan pembanding antibiotik menguji kelayakan penyegel sebagai pengganti antibiotik pada sapi yang bebas infeksi. Karena itu, hasil kedua kelompok uji perlu disintesis secara terpisah (<a class="cite" href="#ref-16">Pradipta dkk., 2022</a>).
+        </p>
+        <p>
+          Penelusuran awal penulis menemukan bahwa tinjauan sistematis terdahulu tentang penyegel puting umumnya menggabungkan kedua pembanding dalam satu estimasi, terbit sebelum beberapa uji terbaru, dan tidak menelusuri basis data nasional seperti Garuda. Akibatnya, uji dari Indonesia belum tercakup. Bukti yang dipisahkan menurut pembanding dan mencakup uji dari wilayah tropis diperlukan untuk mendukung kebijakan penggunaan antimikroba yang bijak pada peternakan sapi perah di Indonesia.
+        </p>
+        <p>
+          Tinjauan sistematis dan meta-analisis ini bertujuan menilai efek penyegel puting internal terhadap kejadian IIM baru pada awal laktasi pada sapi perah yang bebas IIM saat pengeringan, dibandingkan dengan tanpa terapi dan dengan antibiotik masa kering secara terpisah. Tinjauan disusun mengikuti pedoman PRISMA 2020 (<i>Preferred Reporting Items for Systematic reviews and Meta-Analyses</i>; <a class="cite" href="#ref-10">Hartono &amp; Maulana, 2022</a>).
+        </p>
+      </div>
+
+      <h2 class="sec-h1" id="sec-2"><span class="sec-num">2</span>Metode</h2>
+
+      <h3 class="sec-h2"><span class="sec-num">2.1</span>Protokol dan kriteria kelayakan</h3>
+      <div class="prose-col">
+        <p>
+          Protokol didaftarkan pada PROSPERO, register prospektif tinjauan sistematis (CRD42026000000), sebelum pencarian dilakukan. Kriteria kelayakan disusun dengan kerangka PICOS (populasi, intervensi, pembanding, luaran, dan desain studi). Populasi adalah sapi perah betina pada masa kering yang memiliki kuartir ambing bebas IIM saat pengeringan. Intervensi adalah penyegel puting internal tanpa antibiotik. Pembanding adalah tanpa terapi atau antibiotik masa kering. Luaran utama adalah proporsi sapi dengan IIM baru, yaitu sapi yang sedikitnya satu kuartirnya menghasilkan isolat patogen pada kultur susu, padahal kuartir tersebut bebas infeksi saat pengeringan. Kultur harus dilakukan paling lambat pada hari ke-14 pascapartus. Desain studi adalah uji acak terkendali dengan sapi sebagai unit pengacakan dan unit analisis, tanpa batasan bahasa atau tahun terbit. Tidak ada perubahan dari protokol yang didaftarkan.
+        </p>
+      </div>
+
+      <h3 class="sec-h2"><span class="sec-num">2.2</span>Pencarian dan seleksi studi</h3>
+      <div class="prose-col">
+        <p>
+          Pencarian dilakukan pada PubMed, Scopus, CAB Abstracts, dan Garuda dari awal basis data sampai 14 Maret 2026 dengan istilah untuk sapi perah, masa kering, penyegel puting, dan mastitis dalam bahasa Inggris dan bahasa Indonesia. Strategi pencarian pada PubMed ialah <span class="mono">("dairy cattle" OR "dairy cow*") AND ("dry period" OR "dry cow*" OR "drying off") AND ("teat seal*" OR "bismuth subnitrate") AND ("mastitis" OR "intramammary infection*")</span>. Strategi lengkap untuk keempat basis data disajikan pada Lampiran S1. Daftar pustaka studi yang disertakan ditelusuri secara manual. Dua penulis (FA dan MP) menapis judul, abstrak, dan teks lengkap secara independen tanpa alat otomatisasi, dan perbedaan penilaian diselesaikan bersama penulis ketiga (GP).
+        </p>
+      </div>
+
+      <h3 class="sec-h2"><span class="sec-num">2.3</span>Ekstraksi data dan penilaian kualitas</h3>
+      <div class="prose-col">
+        <p>
+          Dua penulis (FA dan MP) mengekstraksi data secara independen dengan formulir terstandar yang telah diujicobakan pada dua studi. Data yang diambil meliputi negara, sistem pemeliharaan, pembanding, jumlah sapi, batas waktu penilaian IIM, dan jumlah sapi dengan IIM baru. Bila suatu studi melaporkan IIM pada beberapa titik waktu, data yang diambil berasal dari titik waktu terakhir yang tidak melewati hari ke-14 pascapartus. Risiko bias dinilai oleh dua penulis yang sama secara independen dengan alat <i>Risk of Bias</i> versi 2 (RoB 2) edisi 22 Agustus 2019 pada lima domain: proses randomisasi, penyimpangan dari intervensi, data luaran yang hilang, pengukuran luaran, dan pemilihan hasil yang dilaporkan (<a class="cite" href="#ref-17">Rahayu dkk., 2021</a>; <a class="cite" href="#ref-16">Pradipta dkk., 2022</a>). Setiap domain dan penilaian keseluruhan dikategorikan rendah, ada kekhawatiran (<i>some concerns</i>), atau tinggi. Kepastian bukti untuk setiap pembanding dinilai oleh GP dan diperiksa FA dengan pendekatan GRADE (<a class="cite" href="#ref-23">Susilo &amp; Anwar, 2020</a>), yang menggolongkannya menjadi tinggi, sedang, rendah, atau sangat rendah.
+        </p>
+      </div>
+
+      <h3 class="sec-h2"><span class="sec-num">2.4</span>Analisis data</h3>
+      <div class="prose-col">
+        <p>
+          Ukuran efek adalah risiko relatif (RR), yaitu rasio proporsi sapi dengan IIM baru pada kelompok penyegel terhadap kelompok kontrol, dengan interval kepercayaan 95% (IK 95%). Sesuai protokol, studi dengan pembanding tanpa terapi dan studi dengan pembanding antibiotik disintesis secara terpisah dan tidak digabungkan dalam satu estimasi. Untuk setiap pembanding, estimasi gabungan dihitung pada skala logaritma RR dengan model efek acak DerSimonian-Laird, yang mengasumsikan efek sebenarnya berbeda antarstudi (<a class="cite" href="#ref-24">Tanuwijaya &amp; Marpaung, 2022</a>; <a class="cite" href="#ref-18">Sagala &amp; Tampubolon, 2020</a>). Heterogenitas dinilai dengan uji <i>Q</i> Cochran, <i>I</i>² (persentase variasi antarstudi yang melampaui variasi akibat kebetulan), dan <i>τ</i>² (varians efek antarstudi), serta dilengkapi interval prediksi 95%, yaitu rentang tempat efek pada suatu studi baru diperkirakan berada (<a class="cite" href="#ref-22">Simbolon &amp; Tarihoran, 2024</a>). Analisis sensitivitas mencakup pengeluaran satu studi bergiliran (<i>leave-one-out</i>) dan pengeluaran studi berisiko bias tinggi. Uji asimetri <i>funnel plot</i> untuk menilai bias publikasi direncanakan bila suatu sintesis memuat sedikitnya sepuluh studi; karena setiap sintesis memuat lima studi, bias publikasi tidak diuji secara formal. Varians logaritma RR tiap studi dihitung sebagai 1/<i>a</i> − 1/<i>n</i><sub>1</sub> + 1/<i>c</i> − 1/<i>n</i><sub>2</sub>, dengan <i>a</i> dan <i>c</i> sebagai jumlah sapi dengan IIM baru serta <i>n</i><sub>1</sub> dan <i>n</i><sub>2</sub> sebagai jumlah sapi pada kelompok penyegel dan kontrol. Koreksi kontinuitas 0,5 disiapkan untuk sel bernilai nol, tetapi tidak diperlukan. Interval prediksi dihitung dengan distribusi <i>t</i> berderajat bebas <i>k</i> − 2, dengan <i>k</i> sebagai jumlah studi. Seluruh analisis dilakukan dengan Python versi 3.13 (pustaka SciPy versi 1.16 dan modul <span class="mono">statsmodels.stats.meta_analysis</span> pada statsmodels versi 0.14) pada taraf nyata α = 0,05.
+        </p>
+      </div>
+
+      <h2 class="sec-h1" id="sec-3"><span class="sec-num">3</span>Hasil</h2>
+
+      <h3 class="sec-h2"><span class="sec-num">3.1</span>Seleksi studi</h3>
+      <div class="prose-col">
+        <p>
+          Pencarian menghasilkan 710 rekaman. Setelah 238 duplikat dihapus, 472 rekaman ditapis. Sebanyak 49 laporan teks lengkap dinilai kelayakannya, 39 laporan di antaranya dikeluarkan dengan alasan yang tercantum pada <a class="xref" href="#fig-1">Gambar 1</a>, dan 10 studi disertakan dalam tinjauan dan meta-analisis.
+        </p>
+      </div>
+
+      <!-- Gambar 1 -->
+      <figure class="sci-figure" id="fig-1">
+<svg viewBox="0 0 680 302" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Diagram alir seleksi studi PRISMA 2020">
+<defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#475569"/></marker><style>.b{font:400 10.5px 'Source Sans 3',sans-serif;fill:#1E293B}.bb{font:700 10.5px 'Source Sans 3',sans-serif;fill:#1E293B}.ph{font:700 10px 'Source Sans 3',sans-serif;fill:#334155}</style></defs>
+<rect x="8" y="6" width="26" height="50" rx="4" fill="#E2E8F0"/>
+<text x="21" y="31.0" text-anchor="middle" transform="rotate(-90 21 31.0)" class="ph">Identifikasi</text>
+<rect x="8" y="64" width="26" height="46" rx="4" fill="#E2E8F0"/>
+<text x="21" y="87.0" text-anchor="middle" transform="rotate(-90 21 87.0)" class="ph">Penapisan</text>
+<rect x="8" y="118" width="26" height="124" rx="4" fill="#E2E8F0"/>
+<text x="21" y="180.0" text-anchor="middle" transform="rotate(-90 21 180.0)" class="ph">Kelayakan</text>
+<rect x="8" y="250" width="26" height="46" rx="4" fill="#E2E8F0"/>
+<text x="21" y="273.0" text-anchor="middle" transform="rotate(-90 21 273.0)" class="ph">Disertakan</text>
+<rect x="46" y="8.0" width="290" height="46" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+<text x="55" y="21.5" class="bb">Rekaman dari basis data (<tspan font-style="italic">n</tspan> = 710)</text>
+<text x="55" y="34.5" class="b">PubMed 214; Scopus 268;</text>
+<text x="55" y="47.5" class="b">CAB Abstracts 187; Garuda 41</text>
+<line x1="191.0" y1="54.0" x2="191.0" y2="67.0" stroke="#475569" stroke-width="1.2" marker-end="url(#ar)"/>
+<rect x="46" y="67.0" width="290" height="40" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+<text x="55" y="90.5" class="bb">Rekaman yang ditapis (<tspan font-style="italic">n</tspan> = 472)</text>
+<line x1="191.0" y1="107.0" x2="191.0" y2="118.0" stroke="#475569" stroke-width="1.2" marker-end="url(#ar)"/>
+<rect x="46" y="118.0" width="290" height="34" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+<text x="55" y="138.5" class="bb">Laporan yang dicari teks lengkapnya (<tspan font-style="italic">n</tspan> = 51)</text>
+<line x1="191.0" y1="152.0" x2="191.0" y2="181.0" stroke="#475569" stroke-width="1.2" marker-end="url(#ar)"/>
+<rect x="46" y="181.0" width="290" height="40" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+<text x="55" y="204.5" class="bb">Laporan yang dinilai kelayakannya (<tspan font-style="italic">n</tspan> = 49)</text>
+<line x1="191.0" y1="221.0" x2="191.0" y2="253.0" stroke="#475569" stroke-width="1.2" marker-end="url(#ar)"/>
+<rect x="46" y="253.0" width="290" height="40" rx="4" fill="#FFFFFF" stroke="#0F4C81" stroke-width="1.4"/>
+<text x="55" y="270.0" class="bb">Studi yang disertakan dalam tinjauan</text>
+<text x="55" y="283.0" class="b">dan meta-analisis (<tspan font-style="italic">n</tspan> = 10)</text>
+<rect x="376" y="13.0" width="296" height="36" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+<text x="385" y="34.5" class="bb">Rekaman duplikat dihapus (<tspan font-style="italic">n</tspan> = 238)</text>
+<line x1="336" y1="31.0" x2="376" y2="31.0" stroke="#475569" stroke-width="1.2" marker-end="url(#ar)"/>
+<rect x="376" y="64.0" width="296" height="46" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+<text x="385" y="84.0" class="bb">Rekaman dikeluarkan setelah judul dan abstrak</text>
+<text x="385" y="97.0" class="b">dibaca (<tspan font-style="italic">n</tspan> = 421)</text>
+<line x1="336" y1="87.0" x2="376" y2="87.0" stroke="#475569" stroke-width="1.2" marker-end="url(#ar)"/>
+<rect x="376" y="118.0" width="296" height="34" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+<text x="385" y="138.5" class="bb">Laporan tidak dapat diperoleh (<tspan font-style="italic">n</tspan> = 2)</text>
+<line x1="336" y1="135.0" x2="376" y2="135.0" stroke="#475569" stroke-width="1.2" marker-end="url(#ar)"/>
+<rect x="376" y="160.0" width="296" height="82" rx="4" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+<text x="385" y="172.0" class="bb">Laporan dikeluarkan (<tspan font-style="italic">n</tspan> = 39)</text>
+<text x="385" y="185.0" class="b">Bukan uji acak terkendali (<tspan font-style="italic">n</tspan> = 11)</text>
+<text x="385" y="198.0" class="b">Populasi bukan sapi perah masa kering (<tspan font-style="italic">n</tspan> = 7)</text>
+<text x="385" y="211.0" class="b">Pembanding tidak sesuai (<tspan font-style="italic">n</tspan> = 8)</text>
+<text x="385" y="224.0" class="b">Luaran tidak sesuai (<tspan font-style="italic">n</tspan> = 9)</text>
+<text x="385" y="237.0" class="b">Data tidak lengkap (<tspan font-style="italic">n</tspan> = 4)</text>
+<line x1="336" y1="201.0" x2="376" y2="201.0" stroke="#475569" stroke-width="1.2" marker-end="url(#ar)"/>
+</svg>
+        <figcaption>
+          <strong>Gambar 1.</strong> Diagram alir seleksi studi menurut PRISMA 2020. Alasan pengeluaran laporan teks lengkap dicatat satu alasan utama untuk setiap laporan. Data fiktif.
+        </figcaption>
+      </figure>
+      <h3 class="sec-h2"><span class="sec-num">3.2</span>Karakteristik studi</h3>
+      <div class="prose-col">
+        <p>
+          Sepuluh studi diterbitkan pada tahun 2012 sampai 2023 dan berasal dari tujuh negara, dengan empat studi dari Indonesia (<a class="xref" href="#tab-1">Tabel 1</a>). Jumlah sapi per studi berkisar antara 221 dan 746, dengan total 5.254 sapi. Lima studi membandingkan penyegel puting dengan tanpa terapi dan lima studi dengan antibiotik masa kering. Proporsi IIM baru pada kelompok kontrol adalah 24,3% pada studi dengan pembanding tanpa terapi dan 16,4% pada studi dengan pembanding antibiotik.
+        </p>
+      </div>
+
+      <!-- Tabel 1 -->
+      <div class="full-span-block" id="tab-1">
+        <p class="table-caption"><strong>Tabel 1.</strong> Karakteristik sepuluh uji acak terkendali yang disertakan.</p>
+        <div class="table-scroll">
+          <table class="booktabs">
+            <thead>
+              <tr><th>Studi</th><th>Negara</th><th>Sistem pemeliharaan</th><th>Pembanding</th><th class="num">Jumlah sapi</th><th class="num">Batas waktu penilaian IIM (hari pascapartus)</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><a class="cite" href="#ref-1">Arifin dkk. (2012)</a></td><td>Indonesia</td><td>Semiintensif</td><td>Tanpa terapi</td><td class="num">602</td><td class="num">14</td></tr>
+              <tr><td><a class="cite" href="#ref-2">Bakker dkk. (2014)</a></td><td>Belanda</td><td>Intensif</td><td>Antibiotik</td><td class="num">444</td><td class="num">7</td></tr>
+              <tr><td><a class="cite" href="#ref-3">Carvalho dkk. (2015)</a></td><td>Brasil</td><td>Semiintensif</td><td>Tanpa terapi</td><td class="num">684</td><td class="num">14</td></tr>
+              <tr><td><a class="cite" href="#ref-4">Dewi dkk. (2017)</a></td><td>Indonesia</td><td>Intensif</td><td>Antibiotik</td><td class="num">620</td><td class="num">14</td></tr>
+              <tr><td><a class="cite" href="#ref-6">Edwards dkk. (2013)</a></td><td>Selandia Baru</td><td>Pastura musiman</td><td>Tanpa terapi</td><td class="num">746</td><td class="num">10</td></tr>
+              <tr><td><a class="cite" href="#ref-7">Fitriani dkk. (2019)</a></td><td>Indonesia</td><td>Semiintensif</td><td>Tanpa terapi</td><td class="num">435</td><td class="num">14</td></tr>
+              <tr><td><a class="cite" href="#ref-8">Gunnarsson dkk. (2016)</a></td><td>Swedia</td><td>Intensif</td><td>Antibiotik</td><td class="num">221</td><td class="num">14</td></tr>
+              <tr><td><a class="cite" href="#ref-9">Harahap dkk. (2021)</a></td><td>Indonesia</td><td>Intensif</td><td>Antibiotik</td><td class="num">617</td><td class="num">7</td></tr>
+              <tr><td><a class="cite" href="#ref-11">Ismail dkk. (2020)</a></td><td>Malaysia</td><td>Intensif</td><td>Antibiotik</td><td class="num">382</td><td class="num">14</td></tr>
+              <tr><td><a class="cite" href="#ref-12">Johansen dkk. (2023)</a></td><td>Denmark</td><td>Intensif</td><td>Tanpa terapi</td><td class="num">503</td><td class="num">10</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-footnote">Intervensi pada semua studi adalah penyegel puting internal berbahan bismut subnitrat tanpa antibiotik. Penentuan IIM memakai kultur bakteri susu. Data fiktif.</p>
+      </div>
+      <h3 class="sec-h2"><span class="sec-num">3.3</span>Risiko bias</h3>
+      <div class="prose-col">
+        <p>
+          Empat studi berisiko bias rendah, empat studi menimbulkan beberapa kekhawatiran, dan dua studi berisiko tinggi (<a class="xref" href="#tab-2">Tabel 2</a>). Domain pengukuran luaran dan proses randomisasi paling sering dinilai menimbulkan kekhawatiran atau berisiko tinggi, masing-masing pada lima dan empat studi. Kekhawatiran pada domain pengukuran luaran umumnya berasal dari tidak dilaporkannya penyamaran petugas laboratorium. Domain data luaran yang hilang berisiko tinggi pada satu studi.
+        </p>
+      </div>
+
+      <!-- Tabel 2 -->
+      <div class="full-span-block" id="tab-2">
+        <p class="table-caption"><strong>Tabel 2.</strong> Penilaian risiko bias dengan RoB 2.</p>
+        <div class="table-scroll">
+          <table class="booktabs">
+            <thead>
+              <tr><th>Studi</th><th class="ctr">D1 Randomisasi</th><th class="ctr">D2 Penyimpangan intervensi</th><th class="ctr">D3 Data luaran hilang</th><th class="ctr">D4 Pengukuran luaran</th><th class="ctr">D5 Pemilihan hasil</th><th class="ctr">Keseluruhan</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><a class="cite" href="#ref-1">Arifin dkk. (2012)</a></td><td class="ctr">Ada kekhawatiran</td><td class="ctr">Rendah</td><td class="ctr">Rendah</td><td class="ctr">Ada kekhawatiran</td><td class="ctr">Ada kekhawatiran</td><td class="ctr">Ada kekhawatiran</td></tr>
+              <tr><td><a class="cite" href="#ref-2">Bakker dkk. (2014)</a></td><td class="ctr">Rendah</td><td class="ctr">Rendah</td><td class="ctr">Rendah</td><td class="ctr">Rendah</td><td class="ctr">Rendah</td><td class="ctr">Rendah</td></tr>
+              <tr><td><a class="cite" href="#ref-3">Carvalho dkk. (2015)</a></td><td class="ctr">Rendah</td><td class="ctr">Ada kekhawatiran</td><td class="ctr">Rendah</td><td class="ctr">Rendah</td><td class="ctr">Rendah</td><td class="ctr">Ada kekhawatiran</td></tr>
+              <tr><td><a class="cite" href="#ref-4">Dewi dkk. (2017)</a></td><td class="ctr">Ada kekhawatiran</td><td class="ctr">Ada kekhawatiran</td><td class="ctr">Rendah</td><td class="ctr">Ada kekhawatiran</td><td class="ctr">Rendah</td><td class="ctr">Ada kekhawatiran</td></tr>
+              <tr><td><a class="cite" href="#ref-6">Edwards dkk. (2013)</a></td><td class="ctr">Rendah</td><td class="ctr">Rendah</td><td class="ctr">Rendah</td><td class="ctr">Rendah</td><td class="ctr">Rendah</td><td class="ctr">Rendah</td></tr>
+              <tr><td><a class="cite" href="#ref-7">Fitriani dkk. (2019)</a></td><td class="ctr"><strong>Tinggi</strong></td><td class="ctr">Ada kekhawatiran</td><td class="ctr">Rendah</td><td class="ctr">Ada kekhawatiran</td><td class="ctr">Ada kekhawatiran</td><td class="ctr"><strong>Tinggi</strong></td></tr>
+              <tr><td><a class="cite" href="#ref-8">Gunnarsson dkk. (2016)</a></td><td class="ctr">Rendah</td><td class="ctr">Rendah</td><td class="ctr">Rendah</td><td class="ctr">Rendah</td><td class="ctr">Rendah</td><td class="ctr">Rendah</td></tr>
+              <tr><td><a class="cite" href="#ref-9">Harahap dkk. (2021)</a></td><td class="ctr">Ada kekhawatiran</td><td class="ctr">Rendah</td><td class="ctr"><strong>Tinggi</strong></td><td class="ctr">Ada kekhawatiran</td><td class="ctr">Ada kekhawatiran</td><td class="ctr"><strong>Tinggi</strong></td></tr>
+              <tr><td><a class="cite" href="#ref-11">Ismail dkk. (2020)</a></td><td class="ctr">Rendah</td><td class="ctr">Rendah</td><td class="ctr">Rendah</td><td class="ctr">Ada kekhawatiran</td><td class="ctr">Rendah</td><td class="ctr">Ada kekhawatiran</td></tr>
+              <tr><td><a class="cite" href="#ref-12">Johansen dkk. (2023)</a></td><td class="ctr">Rendah</td><td class="ctr">Rendah</td><td class="ctr">Rendah</td><td class="ctr">Rendah</td><td class="ctr">Rendah</td><td class="ctr">Rendah</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-footnote">Tingkat risiko bias: rendah, ada kekhawatiran (<i>some concerns</i> pada RoB 2), atau tinggi. Penilaian keseluruhan mengikuti domain dengan nilai terburuk. Data fiktif.</p>
+      </div>
+      <h3 class="sec-h2"><span class="sec-num">3.4</span>Hasil sintesis menurut pembanding</h3>
+      <div class="prose-col">
+        <p>
+          Dibandingkan tanpa terapi, penyegel puting menurunkan risiko IIM baru (RR gabungan 0,55; IK 95% 0,47 hingga 0,65; <a class="xref" href="#fig-2">Gambar 2</a>). Heterogenitas antarstudi rendah (<i>Q</i> = 4,37; derajat bebas = 4; <i>p</i> = 0,358; <i>I</i>² = 8%; <i>τ</i>² = 0,003), dan interval prediksi 95% adalah 0,40 sampai 0,76.
+        </p>
+        <p>
+          Dibandingkan antibiotik masa kering, RR gabungan adalah 0,93 (IK 95% 0,77 hingga 1,12). Tidak terdapat heterogenitas yang terdeteksi (<i>Q</i> = 2,55; derajat bebas = 4; <i>p</i> = 0,636; <i>I</i>² = 0%; <i>τ</i>² = 0), dan interval prediksi 95% adalah 0,68 sampai 1,26.
+        </p>
+      </div>
+
+      <!-- Gambar 2 -->
+      <figure class="sci-figure" id="fig-2">
+<svg viewBox="0 0 680 336" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Forest plot risiko relatif infeksi intramamari baru pada sepuluh studi, disintesis terpisah menurut pembanding">
+<defs><style>.hd{font:700 10.5px 'Source Sans 3',sans-serif;fill:#1E293B}.t{font:400 10.5px 'Source Sans 3',sans-serif;fill:#1E293B}.tb{font:700 10.5px 'Source Sans 3',sans-serif;fill:#1E293B}.tk{font:400 10px 'Source Sans 3',sans-serif;fill:#475569}.al{font:600 10.5px 'Source Sans 3',sans-serif;fill:#475569}</style></defs>
+<text x="8" y="18" class="hd">Studi</text>
+<text x="214" y="18" text-anchor="end" class="hd">Penyegel</text>
+<text x="270" y="18" text-anchor="end" class="hd">Kontrol</text>
+<text x="330" y="18" text-anchor="end" class="hd">Bobot (%)</text>
+<text x="548" y="18" class="hd">RR (IK 95%)</text>
+<line x1="8" y1="26" x2="672" y2="26" stroke="#CBD5E1" stroke-width="0.8"/>
+<line x1="477.3" y1="30" x2="477.3" y2="282.9" stroke="#64748B" stroke-width="1"/>
+<text x="8" y="42.0" class="tb">Pembanding: tanpa terapi masa kering</text>
+<text x="16" y="56.6" class="t">Arifin dkk. (2012)</text>
+<text x="214" y="56.6" text-anchor="end" class="t">26/302</text>
+<text x="270" y="56.6" text-anchor="end" class="t">60/300</text>
+<text x="330" y="56.6" text-anchor="end" class="t">13,9</text>
+<line x1="380.6" y1="53.1" x2="446.1" y2="53.1" stroke="#0072B2" stroke-width="1.4"/>
+<rect x="410.2" y="49.9" width="6.4" height="6.4" fill="#0072B2"/>
+<text x="548" y="56.6" class="t">0,43 (0,28–0,66)</text>
+<text x="16" y="71.2" class="t">Edwards dkk. (2013)</text>
+<text x="214" y="71.2" text-anchor="end" class="t">54/376</text>
+<text x="270" y="71.2" text-anchor="end" class="t">106/370</text>
+<text x="330" y="71.2" text-anchor="end" class="t">27,9</text>
+<line x1="402.5" y1="67.7" x2="447.3" y2="67.7" stroke="#0072B2" stroke-width="1.4"/>
+<rect x="420.5" y="63.3" width="8.7" height="8.7" fill="#0072B2"/>
+<text x="548" y="71.2" class="t">0,50 (0,37–0,67)</text>
+<text x="16" y="85.8" class="t">Carvalho dkk. (2015)</text>
+<text x="214" y="85.8" text-anchor="end" class="t">62/344</text>
+<text x="270" y="85.8" text-anchor="end" class="t">93/340</text>
+<text x="330" y="85.8" text-anchor="end" class="t">29,7</text>
+<line x1="424.1" y1="82.3" x2="467.2" y2="82.3" stroke="#0072B2" stroke-width="1.4"/>
+<rect x="441.1" y="77.8" width="9.1" height="9.1" fill="#0072B2"/>
+<text x="548" y="85.8" class="t">0,66 (0,50–0,88)</text>
+<text x="16" y="100.4" class="t">Fitriani dkk. (2019)</text>
+<text x="214" y="100.4" text-anchor="end" class="t">27/215</text>
+<text x="270" y="100.4" text-anchor="end" class="t">58/220</text>
+<text x="330" y="100.4" text-anchor="end" class="t">14,9</text>
+<line x1="389.4" y1="96.9" x2="452.6" y2="96.9" stroke="#0072B2" stroke-width="1.4"/>
+<rect x="417.8" y="93.6" width="6.5" height="6.5" fill="#0072B2"/>
+<text x="548" y="100.4" class="t">0,48 (0,31–0,72)</text>
+<text x="16" y="115.0" class="t">Johansen dkk. (2023)</text>
+<text x="214" y="115.0" text-anchor="end" class="t">29/253</text>
+<text x="270" y="115.0" text-anchor="end" class="t">43/250</text>
+<text x="330" y="115.0" text-anchor="end" class="t">13,6</text>
+<line x1="413.3" y1="111.5" x2="479.7" y2="111.5" stroke="#0072B2" stroke-width="1.4"/>
+<rect x="443.4" y="108.3" width="6.3" height="6.3" fill="#0072B2"/>
+<text x="548" y="115.0" class="t">0,67 (0,43–1,03)</text>
+<text x="16" y="129.6" class="tb">Gabungan (<tspan font-style="italic">I</tspan>² = 8%)</text>
+<text x="330" y="129.6" text-anchor="end" class="tb">100,0</text>
+<polygon points="419.2,126.1 431.8,121.1 444.4,126.1 431.8,131.1" fill="#1E293B"/>
+<text x="548" y="129.6" class="tb">0,55 (0,47–0,65)</text>
+<text x="16" y="144.2" class="t">Interval prediksi</text>
+<line x1="407.3" y1="140.7" x2="456.3" y2="140.7" stroke="#64748B" stroke-width="1.4" stroke-dasharray="4 2"/><line x1="407.3" y1="137.2" x2="407.3" y2="144.2" stroke="#64748B" stroke-width="1.4"/><line x1="456.3" y1="137.2" x2="456.3" y2="144.2" stroke="#64748B" stroke-width="1.4"/>
+<text x="548" y="144.2" class="t">0,40–0,76</text>
+<text x="8" y="166.1" class="tb">Pembanding: antibiotik masa kering</text>
+<text x="16" y="180.7" class="t">Bakker dkk. (2014)</text>
+<text x="214" y="180.7" text-anchor="end" class="t">33/224</text>
+<text x="270" y="180.7" text-anchor="end" class="t">40/220</text>
+<text x="330" y="180.7" text-anchor="end" class="t">20,3</text>
+<line x1="429.3" y1="177.2" x2="493.3" y2="177.2" stroke="#0072B2" stroke-width="1.4"/>
+<rect x="457.6" y="173.5" width="7.4" height="7.4" fill="#0072B2"/>
+<text x="548" y="180.7" class="t">0,81 (0,53–1,24)</text>
+<text x="16" y="195.3" class="t">Gunnarsson dkk. (2016)</text>
+<text x="214" y="195.3" text-anchor="end" class="t">9/111</text>
+<text x="270" y="195.3" text-anchor="end" class="t">14/110</text>
+<text x="330" y="195.3" text-anchor="end" class="t">5,7</text>
+<line x1="382.8" y1="191.8" x2="503.4" y2="191.8" stroke="#0072B2" stroke-width="1.4"/>
+<rect x="440.6" y="189.3" width="5.0" height="5.0" fill="#0072B2"/>
+<text x="548" y="195.3" class="t">0,64 (0,29–1,41)</text>
+<text x="16" y="209.9" class="t">Dewi dkk. (2017)</text>
+<text x="214" y="209.9" text-anchor="end" class="t">49/310</text>
+<text x="270" y="209.9" text-anchor="end" class="t">56/310</text>
+<text x="330" y="209.9" text-anchor="end" class="t">29,5</text>
+<line x1="440.6" y1="206.4" x2="493.7" y2="206.4" stroke="#0072B2" stroke-width="1.4"/>
+<rect x="462.7" y="201.9" width="9.0" height="9.0" fill="#0072B2"/>
+<text x="548" y="209.9" class="t">0,88 (0,62–1,24)</text>
+<text x="16" y="224.5" class="t">Ismail dkk. (2020)</text>
+<text x="214" y="224.5" text-anchor="end" class="t">31/192</text>
+<text x="270" y="224.5" text-anchor="end" class="t">30/190</text>
+<text x="330" y="224.5" text-anchor="end" class="t">17,0</text>
+<line x1="444.1" y1="221.0" x2="513.9" y2="221.0" stroke="#0072B2" stroke-width="1.4"/>
+<rect x="475.5" y="217.6" width="6.9" height="6.9" fill="#0072B2"/>
+<text x="548" y="224.5" class="t">1,02 (0,65–1,62)</text>
+<text x="16" y="239.1" class="t">Harahap dkk. (2021)</text>
+<text x="214" y="239.1" text-anchor="end" class="t">52/307</text>
+<text x="270" y="239.1" text-anchor="end" class="t">47/310</text>
+<text x="330" y="239.1" text-anchor="end" class="t">27,6</text>
+<line x1="458.3" y1="235.6" x2="513.1" y2="235.6" stroke="#0072B2" stroke-width="1.4"/>
+<rect x="481.4" y="231.3" width="8.7" height="8.7" fill="#0072B2"/>
+<text x="548" y="239.1" class="t">1,12 (0,78–1,60)</text>
+<text x="16" y="253.7" class="tb">Gabungan (<tspan font-style="italic">I</tspan>² = 0%)</text>
+<text x="330" y="253.7" text-anchor="end" class="tb">100,0</text>
+<polygon points="457.3,250.2 471.7,245.2 486.1,250.2 471.7,255.2" fill="#1E293B"/>
+<text x="548" y="253.7" class="tb">0,93 (0,77–1,12)</text>
+<text x="16" y="268.3" class="t">Interval prediksi</text>
+<line x1="448.3" y1="264.8" x2="495.1" y2="264.8" stroke="#64748B" stroke-width="1.4" stroke-dasharray="4 2"/><line x1="448.3" y1="261.3" x2="448.3" y2="268.3" stroke="#64748B" stroke-width="1.4"/><line x1="495.1" y1="261.3" x2="495.1" y2="268.3" stroke="#64748B" stroke-width="1.4"/>
+<text x="548" y="268.3" class="t">0,68–1,26</text>
+<line x1="372" y1="284.9" x2="530" y2="284.9" stroke="#475569" stroke-width="1"/>
+<line x1="372.1" y1="284.9" x2="372.1" y2="288.9" stroke="#475569" stroke-width="1"/>
+<text x="372.1" y="300.9" text-anchor="middle" class="tk">0,25</text>
+<line x1="424.7" y1="284.9" x2="424.7" y2="288.9" stroke="#475569" stroke-width="1"/>
+<text x="424.7" y="300.9" text-anchor="middle" class="tk">0,5</text>
+<line x1="477.3" y1="284.9" x2="477.3" y2="288.9" stroke="#475569" stroke-width="1"/>
+<text x="477.3" y="300.9" text-anchor="middle" class="tk">1</text>
+<line x1="529.9" y1="284.9" x2="529.9" y2="288.9" stroke="#475569" stroke-width="1"/>
+<text x="529.9" y="300.9" text-anchor="middle" class="tk">2</text>
+<text x="451.0" y="315.9" text-anchor="middle" class="al">Risiko relatif (skala logaritmik)</text>
+<text x="471.3" y="330.9" text-anchor="end" class="tk">Risiko lebih rendah pada penyegel</text>
+<text x="483.3" y="330.9" text-anchor="start" class="tk">Risiko lebih rendah pada pembanding</text>
+</svg>
+        <figcaption>
+          <strong>Gambar 2.</strong> Forest plot risiko relatif (RR) IIM baru pada awal laktasi, disintesis terpisah menurut pembanding. Nilai pada kolom penyegel dan kontrol adalah jumlah sapi dengan IIM baru per jumlah sapi. Persegi menunjukkan estimasi studi (ukuran sebanding dengan bobot model efek acak dalam sintesisnya), garis menunjukkan IK 95%, belah ketupat menunjukkan estimasi gabungan, dan garis putus-putus menunjukkan interval prediksi 95%. Data fiktif.
+        </figcaption>
+      </figure>
+      <h3 class="sec-h2"><span class="sec-num">3.5</span>Analisis sensitivitas dan kepastian bukti</h3>
+      <div class="prose-col">
+        <p>
+          Setelah studi berisiko bias tinggi dikeluarkan, RR gabungan menjadi 0,56 (IK 95% 0,46 hingga 0,68) untuk pembanding tanpa terapi dan 0,87 (IK 95% 0,69 hingga 1,08) untuk pembanding antibiotik. Pengeluaran satu studi bergiliran menghasilkan RR gabungan antara 0,51 dan 0,57 untuk pembanding tanpa terapi dan antara 0,87 dan 0,96 untuk pembanding antibiotik. Tidak ada satu studi pun yang mengubah kesimpulan.
+        </p>
+        <p>
+          Menurut GRADE, kepastian bukti tergolong sedang untuk pembanding tanpa terapi dan rendah untuk pembanding antibiotik (<a class="xref" href="#tab-3">Tabel 3</a>). Pada pembanding tanpa terapi, penyegel puting diperkirakan menurunkan jumlah sapi dengan IIM baru dari 243 menjadi 134 per 1.000 sapi (IK 95% 113 hingga 158). Pada pembanding antibiotik, jumlahnya diperkirakan 152 per 1.000 sapi pada kelompok penyegel dibandingkan 164 per 1.000 sapi pada kelompok antibiotik (IK 95% 126 hingga 184).
+        </p>
+      </div>
+
+      <!-- Tabel 3 -->
+      <div class="full-span-block" id="tab-3">
+        <p class="table-caption"><strong>Tabel 3.</strong> Ringkasan temuan dan kepastian bukti menurut pembanding.</p>
+        <div class="table-scroll">
+          <table class="booktabs">
+            <thead>
+              <tr><th>Pembanding</th><th class="num">Jumlah studi (sapi)</th><th class="num">RR (IK 95%)</th><th class="num"><i>I</i>²</th><th class="num">IIM baru per 1.000 sapi, kontrol</th><th class="num">IIM baru per 1.000 sapi, penyegel (IK 95%)</th><th>Kepastian bukti</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Tanpa terapi masa kering</td><td class="num">5 (2.970)</td><td class="num">0,55 (0,47–0,65)</td><td class="num">8%</td><td class="num">243</td><td class="num">134 (113–158)</td><td>Sedang<sup>a</sup></td></tr>
+              <tr><td>Antibiotik masa kering</td><td class="num">5 (2.284)</td><td class="num">0,93 (0,77–1,12)</td><td class="num">0%</td><td class="num">164</td><td class="num">152 (126–184)</td><td>Rendah<sup>b</sup></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-footnote"><sup>a</sup>Diturunkan satu tingkat karena risiko bias: 59% bobot sintesis berasal dari studi yang menimbulkan kekhawatiran atau berisiko tinggi. <sup>b</sup>Diturunkan satu tingkat karena risiko bias (satu studi berisiko tinggi dan dua studi menimbulkan kekhawatiran) dan satu tingkat karena ketidaktepatan, sebab IK 95% mencakup penurunan maupun peningkatan risiko yang bermakna secara klinis. Angka kontrol adalah proporsi gabungan pada kelompok kontrol, dan angka penyegel adalah angka kontrol dikalikan RR gabungan (perkiraan). Penilaian GRADE dilakukan oleh para penulis. Data fiktif.</p>
+      </div>
+      <h2 class="sec-h1" id="sec-4"><span class="sec-num">4</span>Pembahasan</h2>
+
+      <div class="prose-col">
+        <p>
+          Tinjauan ini mencakup sepuluh uji acak terkendali pada 5.254 sapi perah masa kering, dengan lima studi untuk setiap pembanding. Dibandingkan tanpa terapi, penyegel puting menurunkan risiko IIM baru hampir separuhnya (RR 0,55) dengan inkonsistensi antarstudi yang rendah. Interval prediksi 95% (0,40 hingga 0,76) seluruhnya berada di bawah 1 sehingga manfaat penyegel diperkirakan tetap ada pada kawanan baru walaupun besarnya dapat berbeda (<a class="cite" href="#ref-22">Simbolon &amp; Tarihoran, 2024</a>). Konsistensi ini cukup menonjol mengingat studi berasal dari negara, sistem pemeliharaan, dan batas waktu penilaian IIM yang beragam (<a class="xref" href="#tab-1">Tabel 1</a>). Hasil ini sejalan dengan mekanisme penyegel sebagai sumbat fisik yang menggantikan sumbat keratin alami (<a class="cite" href="#ref-13">Kartika &amp; Lumbantobing, 2018</a>), terutama pada sapi dengan kanal puting yang lambat menutup (<a class="cite" href="#ref-15">Pardosi dkk., 2021</a>). Dalam angka mutlak, penyegel menurunkan IIM baru dari 243 menjadi 134 per 1.000 sapi, atau selisih 109 per 1.000. Dengan demikian, jumlah sapi yang perlu diberi penyegel untuk mencegah satu IIM baru (<i>number needed to treat</i>) sekitar 10 ekor (1.000 dibagi 109, dibulatkan ke atas).
+        </p>
+        <p>
+          Dibandingkan antibiotik, estimasi gabungan mendekati 1 (RR 0,93) dan IK 95% melewati 1. Estimasi ini tidak menunjukkan perbedaan, tetapi batas atas IK 95% (1,12) belum menyingkirkan kemungkinan risiko yang sekitar 12% lebih tinggi pada penyegel sehingga kesetaraan keduanya belum dapat disimpulkan. Proporsi IIM baru pada kelompok antibiotik (16,4%) lebih rendah daripada kelompok tanpa terapi (24,3%), sesuai dengan efek pencegahan antibiotik masa kering. Perbedaan risiko dasar ini juga menunjukkan bahwa efek kedua pembanding tidak dapat dibandingkan secara langsung antarsintesis. Pernyataan kesetaraan memerlukan batas kesetaraan yang ditetapkan sebelum analisis (<a class="cite" href="#ref-18">Sagala &amp; Tampubolon, 2020</a>; <a class="cite" href="#ref-16">Pradipta dkk., 2022</a>), dan tinjauan ini tidak menetapkannya. Kepastian bukti yang rendah menambah kehati-hatian dalam menafsirkan hasil ini.
+        </p>
+        <p>
+          Temuan ini relevan bagi upaya mengurangi penggunaan antibiotik profilaksis (<a class="cite" href="#ref-27">Zahra dkk., 2023</a>; <a class="cite" href="#ref-5">Direktorat Kesehatan Hewan Contoh, 2022</a>). Penyegel puting dapat dipertimbangkan sebagai pengganti antibiotik profilaksis pada sapi yang bebas IIM saat pengeringan, dengan catatan bahwa kepastian buktinya rendah. Keputusan sebaiknya mempertimbangkan hasil kultur dan penilaian dokter hewan kawanan. Penerapan di lapangan juga bergantung pada teknik aseptik saat infus (<a class="cite" href="#ref-14">Lingga dkk., 2020</a>), karena kontaminasi saat pemberian dapat meniadakan manfaat penyegel.
+        </p>
+        <p>
+          Tinjauan ini memiliki beberapa keterbatasan. Setiap sintesis terdiri atas lima studi sehingga estimasi heterogenitas kurang stabil dan bias publikasi tidak dapat diuji secara formal. Dua studi berisiko bias tinggi, walaupun analisis sensitivitas tidak mengubah kesimpulan. Luaran dibatasi pada IIM awal laktasi, sedangkan mastitis klinis, produksi susu, dan efek samping tidak dianalisis. Sapi yang terinfeksi saat pengeringan dikeluarkan dari studi yang disertakan sehingga hasil ini tidak berlaku bagi sapi tersebut. Pencarian terbatas pada empat basis data tanpa penelusuran literatur kelabu, seperti prosiding dan registri uji klinis. Penelitian berikutnya perlu membandingkan penyegel puting dengan antibiotik pada sapi dengan status infeksi yang beragam dan melaporkan mastitis klinis sebagai luaran (<a class="cite" href="#ref-28">Zendrato &amp; Gea, 2024</a>).
+        </p>
+      </div>
+
+      <h2 class="sec-h1" id="sec-5"><span class="sec-num">5</span>Kesimpulan</h2>
+      <div class="prose-col">
+        <p>
+          Penyegel puting internal menurunkan kejadian IIM baru pada awal laktasi dibandingkan tanpa terapi masa kering, dengan kepastian bukti sedang. Dibandingkan antibiotik masa kering, efeknya tidak berbeda nyata, tetapi kepastian buktinya rendah sehingga kesetaraan belum dapat disimpulkan. Dengan catatan tersebut, penyegel puting layak dipertimbangkan untuk mengurangi penggunaan antibiotik masa kering pada sapi yang bebas IIM saat pengeringan.
+        </p>
+      </div>
+
+      <h2 class="sec-h1 unnumbered" id="sec-decl">Pernyataan</h2>
+
+      <section class="declarations-grid" aria-label="Pernyataan penulis">
+        <div class="decl-item full">
+          <h4>Kontribusi penulis (CRediT)</h4>
+          <p><strong>FA:</strong> investigasi, kurasi data, analisis formal, penulisan draf awal. <strong>MP:</strong> investigasi, validasi, visualisasi. <strong>GP:</strong> konseptualisasi, metodologi, supervisi, penulisan (tinjauan dan penyuntingan).</p>
+        </div>
+        <div class="decl-item">
+          <h4>Pendanaan</h4>
+          <p>Tinjauan ini tidak menerima pendanaan khusus dari lembaga mana pun.</p>
+        </div>
+        <div class="decl-item">
+          <h4>Konflik kepentingan</h4>
+          <p>Para penulis menyatakan tidak memiliki konflik kepentingan finansial maupun nonfinansial, termasuk dengan produsen penyegel puting atau antibiotik.</p>
+        </div>
+        <div class="decl-item">
+          <h4>Registrasi dan etik</h4>
+          <p>Protokol didaftarkan pada PROSPERO (CRD42026000000). Persetujuan etik tidak diperlukan karena tinjauan ini memakai data dari publikasi.</p>
+        </div>
+        <div class="decl-item">
+          <h4>Ketersediaan data</h4>
+          <p>Strategi pencarian, formulir ekstraksi, data tiap studi, dan skrip analisis tersedia di repositori <span class="mono">doi.org/10.00000/jcri.data.2026.004</span>.</p>
+        </div>
+        <div class="decl-item">
+          <h4>Penggunaan kecerdasan buatan generatif</h4>
+          <p>Kecerdasan buatan generatif digunakan untuk merapikan tata bahasa. Seluruh isi naskah telah diperiksa dan menjadi tanggung jawab penulis.</p>
+        </div>
+        <div class="decl-item">
+          <h4>Ucapan terima kasih</h4>
+          <p>Penulis berterima kasih kepada pustakawan Universitas Contoh atas bantuan menyusun strategi pencarian.</p>
+        </div>
+      </section>
+
+      <h2 class="sec-h1 unnumbered" id="sec-ref">Daftar Pustaka</h2>
+
+      <ol class="references-list">
+        <li id="ref-1">Arifin, M., Nasution, L., &amp; Siregar, P. (2012). Penyegel puting internal pada sapi perah rakyat saat masa kering di dataran tinggi. <em>Jurnal Kesehatan Ternak Perah Contoh</em>, 4(1), 11–23. <span class="mono">https://doi.org/10.00000/jktp.2012.041.011</span></li>
+        <li id="ref-2">Bakker, J., de Vries, H., &amp; Smit, K. (2014). Internal teat sealant compared with antibiotic dry cow therapy in commercial dairy herds: a randomised trial. <em>Dairy Health Reports Contoh</em>, 12(3), 201–213. <span class="mono">https://doi.org/10.00000/dhrc.2014.123.201</span></li>
+        <li id="ref-3">Carvalho, R., Mendes, F., &amp; Oliveira, T. (2015). Teat sealant without antibiotics for dry cows in tropical herds. <em>Dairy Health Reports Contoh</em>, 13(1), 45–58. <span class="mono">https://doi.org/10.00000/dhrc.2015.131.045</span></li>
+        <li id="ref-4">Dewi, S., Hartono, A., &amp; Lubis, R. (2017). Penyegel puting internal dibandingkan antibiotik masa kering pada sapi perah Friesian Holstein. <em>Jurnal Ilmu Ternak Veteriner Contoh</em>, 6(2), 77–90. <span class="mono">https://doi.org/10.00000/jitv.2017.062.077</span></li>
+        <li id="ref-5">Direktorat Kesehatan Hewan Contoh. (2022). <em>Pedoman penggunaan antimikroba yang bijak pada hewan produksi</em>. Kementerian Pertanian Contoh.</li>
+        <li id="ref-6">Edwards, P., Clarke, J., &amp; Walker, S. (2013). Efficacy of an internal teat sealant in seasonal pasture-based dairy herds. <em>Dairy Health Reports Contoh</em>, 11(2), 120–131. <span class="mono">https://doi.org/10.00000/dhrc.2013.112.120</span></li>
+        <li id="ref-7">Fitriani, N., Saputra, D., &amp; Panjaitan, E. (2019). Efektivitas penyegel puting internal terhadap infeksi intramamari pada awal laktasi. <em>Jurnal Kesehatan Ternak Perah Contoh</em>, 6(2), 60–72. <span class="mono">https://doi.org/10.00000/jktp.2019.062.060</span></li>
+        <li id="ref-8">Gunnarsson, L., Berg, A., &amp; Lindqvist, M. (2016). Sealant alone versus antibiotic dry cow therapy in low-prevalence herds. <em>Dairy Health Reports Contoh</em>, 14(1), 15–27. <span class="mono">https://doi.org/10.00000/dhrc.2016.141.015</span></li>
+        <li id="ref-9">Harahap, I., Kusuma, B., &amp; Tanjung, F. (2021). Penyegel puting internal dan antibiotik masa kering pada peternakan skala menengah. <em>Jurnal Ilmu Ternak Veteriner Contoh</em>, 10(1), 33–46. <span class="mono">https://doi.org/10.00000/jitv.2021.101.033</span></li>
+        <li id="ref-10">Hartono, S., &amp; Maulana, I. (2022). Penerapan pedoman PRISMA 2020 pada tinjauan sistematis di bidang kedokteran hewan. <em>Jurnal Metodologi Penelitian Veteriner Contoh</em>, 4(1), 1–19. <span class="mono">https://doi.org/10.00000/jmpv.2022.041.001</span></li>
+        <li id="ref-11">Ismail, Z., Rahman, A., &amp; Lim, S. (2020). Teat sealant versus cloxacillin dry cow therapy in Malaysian dairy herds. <em>Dairy Health Reports Contoh</em>, 18(2), 90–102. <span class="mono">https://doi.org/10.00000/dhrc.2020.182.090</span></li>
+        <li id="ref-12">Johansen, K., Madsen, P., &amp; Nielsen, T. (2023). Internal teat sealant in dry cows without antibiotic treatment: a randomised trial. <em>Dairy Health Reports Contoh</em>, 21(1), 5–17. <span class="mono">https://doi.org/10.00000/dhrc.2023.211.005</span></li>
+        <li id="ref-13">Kartika, D., &amp; Lumbantobing, F. (2018). Mekanisme penyumbatan kanal puting oleh penyegel berbahan bismut subnitrat. <em>Jurnal Fisiologi Ternak Contoh</em>, 3(2), 48–59. <span class="mono">https://doi.org/10.00000/jftc.2018.032.048</span></li>
+        <li id="ref-14">Lingga, M., Sirait, P., &amp; Dachi, L. (2020). Kontaminasi dan teknik aseptik pada pemberian infus intramamari. <em>Jurnal Kesehatan Ternak Perah Contoh</em>, 8(2), 55–68. <span class="mono">https://doi.org/10.00000/jktp.2020.082.055</span></li>
+        <li id="ref-15">Pardosi, N., Hia, S., &amp; Zebua, A. (2021). Sumbat keratin dan kejadian infeksi intramamari pada masa kering sapi perah. <em>Jurnal Fisiologi Ternak Contoh</em>, 6(1), 12–25. <span class="mono">https://doi.org/10.00000/jftc.2021.061.012</span></li>
+        <li id="ref-16">Pradipta, A., Simatupang, R., &amp; Kwan, L. (Ed.). (2022). <em>Panduan penyusunan tinjauan sistematis dan meta-analisis intervensi veteriner</em> (edisi ke-2). Penerbit Contoh.</li>
+        <li id="ref-17">Rahayu, P., Kurnia, D., &amp; Sinaga, J. (2021). Penilaian risiko bias uji acak terkendali veteriner dengan alat RoB 2. <em>Jurnal Metodologi Penelitian Veteriner Contoh</em>, 3(2), 40–55. <span class="mono">https://doi.org/10.00000/jmpv.2021.032.040</span></li>
+        <li id="ref-18">Sagala, E., &amp; Tampubolon, M. (2020). <em>Pengantar meta-analisis untuk ilmu kesehatan hewan</em>. Penerbit Contoh.</li>
+        <li id="ref-19">Saragih, B., &amp; Nababan, T. (2022). Penggunaan antibiotik masa kering selektif dan menyeluruh pada peternakan sapi perah. <em>Jurnal Farmakologi Veteriner Contoh</em>, 5(1), 18–32. <span class="mono">https://doi.org/10.00000/jfvc.2022.051.018</span></li>
+        <li id="ref-20">Sembiring, K., &amp; Gultom, R. (2023). Epidemiologi mastitis subklinis pada sapi perah rakyat di dataran tinggi. <em>Jurnal Kesehatan Ternak Perah Contoh</em>, 10(1), 1–16. <span class="mono">https://doi.org/10.00000/jktp.2023.101.001</span></li>
+        <li id="ref-21">Silaen, D. (2021). Manajemen masa kering dan pencegahan mastitis. Dalam P. Hutauruk &amp; S. Barus (Ed.), <em>Kesehatan ambing dan kualitas susu</em> (hlm. 147–182). Penerbit Contoh.</li>
+        <li id="ref-22">Simbolon, F., &amp; Tarihoran, K. (2024). Heterogenitas pada meta-analisis intervensi veteriner: penafsiran interval prediksi. <em>Jurnal Biostatistika Veteriner Contoh</em>, 7(1), 1–19. <span class="mono">https://doi.org/10.00000/jbvc.2024.071.001</span></li>
+        <li id="ref-23">Susilo, B., &amp; Anwar, R. (2020). Penerapan pendekatan GRADE untuk menilai kepastian bukti intervensi kesehatan ternak. <em>Jurnal Metodologi Penelitian Veteriner Contoh</em>, 2(1), 12–27. <span class="mono">https://doi.org/10.00000/jmpv.2020.021.012</span></li>
+        <li id="ref-24">Tanuwijaya, E., &amp; Marpaung, G. (2022). Model efek acak, heterogenitas, dan bias publikasi pada meta-analisis veteriner. <em>Jurnal Biostatistika Veteriner Contoh</em>, 5(2), 101–118. <span class="mono">https://doi.org/10.00000/jbvc.2022.052.101</span></li>
+        <li id="ref-25">Wijayanti, S., Hakim, L., &amp; Nainggolan, R. (2021). Beban ekonomi mastitis pada peternakan sapi perah di Indonesia. <em>Jurnal Ekonomi Veteriner Contoh</em>, 5(1), 22–35. <span class="mono">https://doi.org/10.00000/jevc.2021.051.022</span></li>
+        <li id="ref-26">Yusuf, M., Pardede, T., &amp; Hasibuan, K. (2019). Infeksi intramamari pada masa kering dan awal laktasi sapi perah. <em>Jurnal Ilmu Ternak Veteriner Contoh</em>, 8(1), 1–14. <span class="mono">https://doi.org/10.00000/jitv.2019.081.001</span></li>
+        <li id="ref-27">Zahra, A., Prabowo, H., &amp; Sihombing, N. (2023). Resistansi antimikroba pada patogen mastitis sapi perah dan implikasinya bagi terapi masa kering. <em>Jurnal Farmakologi Veteriner Contoh</em>, 6(2), 70–84. <span class="mono">https://doi.org/10.00000/jfvc.2023.062.070</span></li>
+        <li id="ref-28">Zendrato, E., &amp; Gea, M. (2024). Mastitis klinis pada awal laktasi sebagai luaran uji klinis di sapi perah. <em>Jurnal Kesehatan Ternak Perah Contoh</em>, 12(1), 30–44. <span class="mono">https://doi.org/10.00000/jktp.2024.121.030</span></li>
+      </ol>
+
+      <footer class="screen-footer-note">
+        <span>Jurnal Contoh Riset Indonesia · Vol. 14, No. 2 (2026)</span>
+        <span>Nomor halaman dan kepala halaman muncul otomatis saat dicetak ke PDF. Penomoran bersambung antarartikel dalam nomor ini (artikel ini mulai di halaman 24).</span>
+      </footer>
+    </article>
+
+  </main>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('printButton');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var go = function () { window.print(); };
+        if (document.fonts && document.fonts.ready) { document.fonts.ready.then(go); } else { go(); }
+      });
+    })();
+  </script>
+  <script>
+    /* Tooltip rujukan: menampilkan entri daftar pustaka saat sitasi disorot. Tautan internal tetap berfungsi. */
+    (function () {
+      var tip = document.createElement('div');
+      tip.className = 'ref-tip';
+      tip.id = 'refTip';
+      tip.setAttribute('role', 'tooltip');
+      document.body.appendChild(tip);
+      var showTimer = null, hideTimer = null, current = null;
+
+      function place(el) {
+        var r = el.getBoundingClientRect();
+        var sx = window.pageXOffset, sy = window.pageYOffset;
+        var w = tip.offsetWidth, h = tip.offsetHeight, gap = 8;
+        var left = r.left + sx + r.width / 2 - w / 2;
+        left = Math.max(sx + 8, Math.min(left, sx + document.documentElement.clientWidth - w - 8));
+        var top = r.top + sy - h - gap;
+        if (r.top - h - gap < 60) { top = r.bottom + sy + gap; }
+        tip.style.left = left + 'px';
+        tip.style.top = top + 'px';
+      }
+      function show(el) {
+        var id = (el.getAttribute('href') || '').slice(1);
+        var ref = id && document.getElementById(id);
+        if (!ref) return;
+        clearTimeout(hideTimer);
+        tip.innerHTML = ref.innerHTML;
+        current = el;
+        el.setAttribute('aria-describedby', 'refTip');
+        place(el);
+        tip.classList.add('show');
+      }
+      function hide() {
+        tip.classList.remove('show');
+        if (current) { current.removeAttribute('aria-describedby'); current = null; }
+      }
+      function scheduleHide() { clearTimeout(showTimer); hideTimer = setTimeout(hide, 150); }
+
+      document.querySelectorAll('a.cite[href^="#ref-"]').forEach(function (el) {
+        el.addEventListener('mouseenter', function () { clearTimeout(hideTimer); showTimer = setTimeout(function () { show(el); }, 120); });
+        el.addEventListener('mouseleave', scheduleHide);
+        el.addEventListener('focus', function () { show(el); });
+        el.addEventListener('blur', scheduleHide);
+        el.addEventListener('click', hide);
+      });
+      tip.addEventListener('mouseenter', function () { clearTimeout(hideTimer); });
+      tip.addEventListener('mouseleave', scheduleHide);
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
+      window.addEventListener('scroll', function () { if (current) place(current); }, { passive: true });
+    })();
+  </script>
+</body>
+
+</html>

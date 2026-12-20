@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prevalensi dan faktor yang berasosiasi dengan infeksi nematoda saluran pencernaan pada sapi bali di Kecamatan Contoh · Jurnal Contoh Riset Indonesia</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================================================
+       1. TOKEN DESAIN
+       Satu keluarga huruf sans (Source Sans 3). Font mono hanya untuk DOI/URL,
+       surel, dan nomor identitas (sertifikat etik, repositori data).
+       ========================================================================= */
+    :root {
+      --font-sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+
+      --ink: #1E293B;
+      --ink-2: #475569;
+      --ink-3: #64748B;
+      --accent: #0F4C81;
+      --tint: #F1F5F9;
+      --rule: #CBD5E1;
+      --rule-soft: #E2E8F0;
+      --desk: #E8ECF1;
+
+      /* Grid: area cetak A4 = 210 - 16 - 17 = 177 mm */
+      --rail-width: 40mm;
+      --rail-gap: 7mm;
+      --main-offset: 47mm;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      background: var(--desk);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 9.5pt;
+      line-height: 1.46;
+      font-variant-numeric: lining-nums;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      letter-spacing: 0;
+    }
+
+    /* =========================================================================
+       2. BILAH ALAT (LAYAR SAJA)
+       ========================================================================= */
+    .screen-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--rule);
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .toolbar-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-badge {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--tint);
+      border-radius: 4px;
+      padding: 3px 8px;
+    }
+
+    .toolbar-hint {
+      font-size: 12.5px;
+      color: var(--ink-2);
+    }
+
+    .btn-print {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+      background: var(--accent);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 16px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+    .btn-print:hover { background: #0A3761; }
+    .btn-print:focus-visible { outline: 3px solid #93B4D6; outline-offset: 2px; }
+
+    /* =========================================================================
+       3. KANVAS A4 DI LAYAR
+       ========================================================================= */
+    .paper-sheet {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 24px auto 48px auto;
+      padding: 15mm 17mm 20mm 16mm;
+      background: #FFFFFF;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.10), 0 2px 6px rgba(15, 23, 42, 0.06);
+      border-radius: 2px;
+    }
+
+    /* =========================================================================
+       4. MASTHEAD, LABEL JENIS ARTIKEL, JUDUL
+       ========================================================================= */
+    .top-bar {
+      height: 2.5pt;
+      background: var(--accent);
+      margin-bottom: 9pt;
+    }
+
+    .masthead {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12pt;
+      padding-bottom: 9pt;
+      border-bottom: 0.75pt solid var(--rule);
+    }
+
+    .journal-brand { display: flex; align-items: center; gap: 9pt; }
+    .journal-mark { width: 28pt; height: 28pt; flex-shrink: 0; }
+    .journal-name { font-size: 10.5pt; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
+    .journal-sub { font-size: 7.8pt; color: var(--ink-2); margin-top: 2pt; }
+
+    .masthead-meta {
+      text-align: right;
+      font-size: 7.8pt;
+      color: var(--ink-2);
+      line-height: 1.45;
+    }
+    .masthead-meta .mono { font-size: 7.2pt; color: var(--accent); }
+
+    /* Label jenis artikel: teks, bukan pil */
+    .kicker-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 12pt 0 5pt 0;
+    }
+
+    .article-type {
+      font-size: 8.4pt;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .oa-flag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4pt;
+      font-size: 7.8pt;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+    .oa-flag svg { width: 9pt; height: 9pt; }
+
+    .title-block { margin-bottom: 13pt; }
+
+    .article-title {
+      font-size: 17.5pt;
+      font-weight: 700;
+      line-height: 1.24;
+      letter-spacing: -0.015em;
+      margin: 0 0 8pt 0;
+    }
+
+    .authors-list {
+      font-size: 9.8pt;
+      font-weight: 600;
+      line-height: 1.45;
+      margin: 0 0 5pt 0;
+    }
+    .author-item { display: inline; white-space: nowrap; }
+    .author-item sup { font-size: 6.8pt; font-weight: 600; color: var(--accent); margin-left: 1pt; }
+
+    .affiliations {
+      font-size: 7.9pt;
+      line-height: 1.42;
+      color: var(--ink-2);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .affiliations li { margin-bottom: 1.5pt; }
+    .affiliations sup { font-weight: 600; color: var(--accent); margin-right: 2.5pt; }
+
+    /* =========================================================================
+       5. BLOK PEMBUKA: METADATA KIRI + ABSTRAK KANAN
+       ========================================================================= */
+    .opening-grid {
+      display: grid;
+      grid-template-columns: var(--rail-width) 1fr;
+      column-gap: var(--rail-gap);
+      padding-top: 11pt;
+      padding-bottom: 12pt;
+      border-top: 1pt solid var(--ink);
+      margin-bottom: 4pt;
+      break-inside: avoid;
+    }
+
+    .meta-sidebar {
+      font-size: 7.6pt;
+      line-height: 1.42;
+      color: var(--ink-2);
+      display: flex;
+      flex-direction: column;
+      gap: 9pt;
+    }
+
+    .meta-group-title {
+      font-size: 6.9pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent);
+      margin: 0 0 2.5pt 0;
+    }
+
+    .meta-history { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 1.5pt 6pt; }
+    .meta-history dt { color: var(--ink-3); }
+    .meta-history dd { margin: 0; font-weight: 500; color: var(--ink); }
+    .meta-text { margin: 0; }
+    .meta-email { font-family: var(--font-mono); font-size: 6.6pt; color: var(--accent); word-break: break-all; }
+
+    .license-note { padding-top: 6pt; border-top: 0.5pt solid var(--rule-soft); }
+    .license-note strong { color: var(--ink); }
+    .fiction-note { color: var(--ink); font-weight: 500; }
+
+    /* Kotak abstrak: dua bahasa dalam satu kotak */
+    .abstract-box, .declarations-grid {
+      background: var(--tint);
+      border-radius: 4px;
+    }
+
+    .abstract-box {
+      padding: 10pt 12pt;
+      display: flex;
+      flex-direction: column;
+      gap: 9pt;
+    }
+    .abstract-box .abs-en { border-top: 0.75pt solid var(--rule); padding-top: 9pt; }
+
+    .abstract-label {
+      font-size: 7.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin: 0 0 4pt 0;
+    }
+
+    .abstract-box p.abs {
+      font-size: 8.4pt;
+      line-height: 1.48;
+      margin: 0 0 5pt 0;
+    }
+    .abstract-box .ri { font-weight: 700; color: var(--ink); }
+
+    .keywords-line { font-size: 7.8pt; line-height: 1.4; color: var(--ink-2); margin: 0; }
+    .keywords-line strong { color: var(--ink); font-weight: 600; }
+
+    /* =========================================================================
+       6. ALUR ISI: KOLOM TEPI 40 mm + KOLOM ISI 130 mm
+       ========================================================================= */
+    .article-body { position: relative; }
+    .prose-col { margin-left: var(--main-offset); }
+
+    .article-body p { margin: 0 0 5.5pt 0; text-align: left; orphans: 3; widows: 3; text-wrap: pretty; }
+
+    a.cite, a.xref { color: var(--accent); text-decoration: none; font-weight: 500; }
+    a.cite:hover, a.xref:hover { text-decoration: underline; }
+
+    /* Heading 1: nomor menggantung di kolom tepi, tanpa garis dan label */
+    h2.sec-h1 {
+      position: relative;
+      margin: 13pt 0 4.5pt var(--main-offset);
+      font-size: 11.8pt;
+      font-weight: 700;
+      line-height: 1.3;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    .sec-num {
+      position: absolute;
+      left: calc(-1 * var(--main-offset));
+      width: var(--rail-width);
+      text-align: right;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    h3.sec-h2 {
+      position: relative;
+      margin: 10pt 0 3.5pt var(--main-offset);
+      font-size: 10.2pt;
+      font-weight: 600;
+      line-height: 1.35;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    h3.sec-h2 .sec-num { color: var(--ink-3); font-weight: 600; }
+
+    h4.sec-h3 {
+      position: relative;
+      margin: 8pt 0 3pt var(--main-offset);
+      font-size: 9.5pt;
+      font-weight: 600;
+      font-style: italic;
+      line-height: 1.35;
+      color: var(--ink-2);
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    h4.sec-h3 .sec-num { color: var(--ink-3); font-weight: 500; font-style: normal; }
+
+    /* =========================================================================
+       7. PERSAMAAN DAN KOTAK INFORMASI
+       ========================================================================= */
+    .equation-block {
+      margin: 8pt 0 8pt var(--main-offset);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10pt;
+      break-inside: avoid;
+    }
+    .equation-block math { font-size: 11pt; margin: 0 auto; }
+    .equation-num { font-size: 9pt; font-weight: 600; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+
+    /* =========================================================================
+       8. TABEL (BOOKTABS) DAN GAMBAR, LEBAR PENUH 177 mm
+       ========================================================================= */
+    .full-span-block { margin: 9pt 0 10pt 0; break-inside: avoid; }
+
+    .table-caption { font-size: 8.4pt; line-height: 1.4; margin: 0 0 5pt 0; }
+    .table-caption strong, figure.sci-figure figcaption strong { color: var(--accent); font-weight: 700; }
+
+    table.booktabs {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8.2pt;
+      line-height: 1.35;
+      font-variant-numeric: tabular-nums lining-nums;
+      border-top: 1.2pt solid var(--ink);
+      border-bottom: 1.2pt solid var(--ink);
+    }
+    table.booktabs thead th {
+      font-weight: 600;
+      text-align: left;
+      padding: 4.5pt 6pt;
+      border-bottom: 0.7pt solid var(--ink);
+      vertical-align: bottom;
+    }
+    table.booktabs th.num, table.booktabs td.num { text-align: right; }
+    table.booktabs tbody td { padding: 3.3pt 6pt; border-bottom: 0.4pt solid var(--rule-soft); }
+    table.booktabs tbody tr:last-child td { border-bottom: none; }
+    table.booktabs tfoot td {
+      padding: 4.5pt 6pt;
+      font-weight: 600;
+      border-top: 0.7pt solid var(--ink);
+    }
+    table.booktabs tr.grp td { font-weight: 600; border-bottom: none; padding-top: 4.5pt; padding-bottom: 1pt; }
+    table.booktabs td.ind { padding-left: 14pt; }
+    table.booktabs tbody tr.grp + tr td, table.booktabs tbody tr.tot td { }
+    table.booktabs td.dash { color: var(--ink-2); }
+    table.booktabs sup { font-size: 0.75em; font-weight: 600; margin-left: 1pt; display: inline-block; min-width: 1.5em; text-align: left; }
+
+    .table-footnote { font-size: 7.6pt; line-height: 1.4; color: var(--ink-2); margin: 4.5pt 0 0 0 !important; }
+
+    figure.sci-figure { margin: 9pt 0 10pt 0; padding: 8pt 10pt 6pt 10pt; background: #FFFFFF; border: 0.6pt solid var(--rule-soft); border-radius: 3pt; break-inside: avoid; }
+    figure.sci-figure svg { width: 100%; height: auto; display: block; }
+    figure.sci-figure figcaption {
+      font-size: 8.2pt;
+      line-height: 1.42;
+      color: var(--ink-2);
+      margin-top: 5pt;
+      padding-top: 5pt;
+      border-top: 0.5pt solid var(--rule);
+    }
+
+    /* =========================================================================
+       9. PERNYATAAN DAN DAFTAR PUSTAKA
+       ========================================================================= */
+    h2.sec-h1.unnumbered { margin-top: 13pt; }
+
+    .declarations-grid {
+      margin: 5pt 0 10pt var(--main-offset);
+      padding: 8pt 12pt;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7pt 14pt;
+      font-size: 7.9pt;
+      line-height: 1.42;
+      break-inside: avoid;
+    }
+    .decl-item h4 {
+      font-size: 7.1pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin: 0 0 2pt 0;
+    }
+    .decl-item p { margin: 0 !important; color: var(--ink-2); }
+    .decl-item p strong { color: var(--ink); font-weight: 600; }
+    .decl-item.full { grid-column: 1 / -1; }
+
+    .references-list {
+      margin: 6pt 0 8pt var(--main-offset);
+      padding: 0;
+      list-style: none;
+      font-size: 8.2pt;
+      line-height: 1.42;
+    }
+    .references-list li { padding-left: 16pt; text-indent: -16pt; margin-bottom: 2.8pt; break-inside: avoid; }
+    .references-list .mono { font-size: 7.4pt; color: var(--accent); }
+
+    .screen-footer-note {
+      margin-top: 18pt;
+      padding-top: 8pt;
+      border-top: 0.5pt solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      gap: 12pt;
+      font-size: 7.5pt;
+      color: var(--ink-3);
+    }
+
+    /* =========================================================================
+       10. LAYAR KECIL
+       ========================================================================= */
+    @media screen and (max-width: 840px) {
+      .screen-toolbar { padding: 10px 14px; flex-direction: column; align-items: stretch; }
+      .btn-print { justify-content: center; }
+      .paper-sheet { width: auto; min-height: auto; margin: 12px; padding: 20px 18px; }
+      .masthead { flex-direction: column; }
+      .masthead-meta { text-align: left; }
+      .opening-grid { grid-template-columns: 1fr; row-gap: 14pt; }
+      .meta-sidebar { order: 2; padding-top: 10pt; border-top: 0.5pt solid var(--rule-soft); }
+
+      .prose-col, h2.sec-h1, h3.sec-h2, h4.sec-h3, .equation-block,
+      .declarations-grid, .references-list { margin-left: 0; }
+
+      .sec-num { position: static; display: inline-block; width: auto; margin-right: 6pt; text-align: left; }
+      .declarations-grid { grid-template-columns: 1fr; }
+      .table-scroll { overflow-x: auto; }
+      .table-scroll table { min-width: 560px; }
+      .screen-footer-note { flex-direction: column; }
+    }
+
+    /* =========================================================================
+       11. CETAK PDF A4 (kepala dan kaki halaman lewat margin box, Chrome 131+)
+       ========================================================================= */
+    @page {
+      size: A4 portrait;
+      margin: 21mm 17mm 20mm 16mm;
+
+      @top-left {
+        content: "Jurnal Contoh Riset Indonesia  ·  Vol. 14, No. 2 (2026)";
+        font-family: 'Source Sans 3', -apple-system, 'Segoe UI', Arial, sans-serif;
+        font-size: 7.4pt;
+        color: #64748B;
+        vertical-align: bottom;
+        padding-bottom: 8.5mm;
+        background: linear-gradient(#CBD5E1, #CBD5E1) left bottom 5mm / 100% 0.5pt no-repeat;
+      }
+      @top-center {
+        content: "";
+        padding-bottom: 8.5mm;
+        background: linear-gradient(#CBD5E1, #CBD5E1) left bottom 5mm / 100% 0.5pt no-repeat;
+      }
+      @top-right {
+        content: "Ananda dkk.";
+        font-family: 'Source Sans 3', -apple-system, 'Segoe UI', Arial, sans-serif;
+        font-size: 7.4pt;
+        font-style: italic;
+        color: #64748B;
+        vertical-align: bottom;
+        padding-bottom: 8.5mm;
+        background: linear-gradient(#CBD5E1, #CBD5E1) left bottom 5mm / 100% 0.5pt no-repeat;
+      }
+      @bottom-left {
+        content: "DOI: 10.00000/jcri.2026.14.2.002  ·  e-ISSN 0000-0001";
+        font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+        font-size: 6.8pt;
+        color: #64748B;
+        vertical-align: top;
+        padding-top: 8.5mm;
+        background: linear-gradient(#CBD5E1, #CBD5E1) left top 5mm / 100% 0.5pt no-repeat;
+      }
+      @bottom-center {
+        content: "";
+        padding-top: 8.5mm;
+        background: linear-gradient(#CBD5E1, #CBD5E1) left top 5mm / 100% 0.5pt no-repeat;
+      }
+      @bottom-right {
+        content: counter(page);
+        font-family: 'Source Sans 3', -apple-system, 'Segoe UI', Arial, sans-serif;
+        font-size: 7.4pt;
+        font-weight: 600;
+        color: #1E293B;
+        vertical-align: top;
+        padding-top: 8.5mm;
+        background: linear-gradient(#CBD5E1, #CBD5E1) left top 5mm / 100% 0.5pt no-repeat;
+      }
+    }
+
+    @page :first {
+      margin-top: 15mm;
+      @top-left { content: none; background: none; }
+      @top-center { content: none; background: none; }
+      @top-right { content: none; background: none; }
+    }
+
+    /* Penomoran halaman bersambung antarartikel dalam satu nomor: artikel ini mulai di halaman 9 */
+    html { counter-reset: page 8; }
+
+    /* Superskrip dan subskrip tidak mengubah tinggi baris sehingga jarak antarbaris tetap seragam */
+    sup, sub { font-size: 0.75em; line-height: 0; position: relative; vertical-align: baseline; }
+    sup { top: -0.42em; }
+    sub { top: 0.22em; }
+
+    @media print {
+      body { background: #FFFFFF !important; }
+      .screen-toolbar, .screen-footer-note { display: none !important; }
+      .paper-sheet { width: 100%; min-height: auto; margin: 0; padding: 0; box-shadow: none; border-radius: 0; }
+      a.cite, a.xref { color: var(--accent) !important; text-decoration: none !important; }
+    }
+
+    /* =========================================================================
+       12. TOOLTIP RUJUKAN (LAYAR SAJA)
+       Arahkan tetikus atau fokus papan ketik ke sitasi untuk melihat rujukan lengkap.
+       ========================================================================= */
+    .ref-tip {
+      position: absolute;
+      z-index: 200;
+      max-width: 380px;
+      padding: 8px 11px;
+      background: #FFFFFF;
+      color: var(--ink);
+      border: 1px solid var(--rule);
+      border-radius: 5px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      line-height: 1.45;
+      text-align: left;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.12s ease, visibility 0.12s ease;
+    }
+    .ref-tip.show { opacity: 1; visibility: visible; }
+    .ref-tip .mono { display: inline-block; margin-top: 2px; font-size: 11px; color: var(--accent); word-break: break-all; }
+    @media print { .ref-tip { display: none !important; } }
+
+  </style>
+</head>
+<body>
+
+  <!-- Bilah alat pratinjau -->
+  <header class="screen-toolbar" role="banner">
+    <div class="toolbar-info">
+      <span class="toolbar-badge">Pratinjau A4 · 210 × 297 mm</span>
+      <span class="toolbar-hint">Untuk PDF terbaik di Chrome: Margins <strong>Default</strong>, aktifkan <strong>Background graphics</strong>, matikan <strong>Headers and footers</strong> bawaan peramban.</span>
+    </div>
+    <button type="button" class="btn-print" id="printButton">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="6 9 6 2 18 2 18 9"></polyline>
+        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+        <rect x="6" y="14" width="12" height="8"></rect>
+      </svg>
+      Cetak / Simpan PDF
+    </button>
+  </header>
+
+  <main class="paper-sheet" role="main">
+
+    <div class="top-bar" aria-hidden="true"></div>
+
+    <!-- Masthead -->
+    <header class="masthead">
+      <div class="journal-brand">
+        <svg class="journal-mark" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Jurnal Contoh Riset Indonesia">
+          <rect width="40" height="40" rx="6" fill="#0F4C81"/>
+          <text x="20" y="25" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" letter-spacing="0.5">JCRI</text>
+        </svg>
+        <div>
+          <div class="journal-name">Jurnal Contoh Riset Indonesia</div>
+          <div class="journal-sub">e-ISSN 0000-0001 · p-ISSN 0000-0002 · Terbit Berkala Daring</div>
+        </div>
+      </div>
+      <div class="masthead-meta">
+        <div>Volume 14, Nomor 2, Desember 2026</div>
+        <div class="mono">https://doi.org/10.00000/jcri.2026.14.2.002</div>
+      </div>
+    </header>
+
+    <!-- Label jenis artikel di atas judul -->
+    <div class="kicker-row">
+      <span class="article-type">Artikel Penelitian</span>
+      <span class="oa-flag">
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="5.5" width="7" height="5.5" rx="1"/><path d="M6.5 5.5V3.6a2.1 2.1 0 0 1 4.2 0V4.5"/></svg>
+        Akses Terbuka
+      </span>
+    </div>
+
+    <!-- Judul, penulis, afiliasi -->
+    <section class="title-block">
+      <h1 class="article-title">Prevalensi dan faktor yang berasosiasi dengan infeksi nematoda saluran pencernaan pada sapi bali di Kecamatan Contoh</h1>
+
+      <p class="authors-list">
+        <span class="author-item">Rizki Ananda<sup>1</sup></span>,
+        <span class="author-item">Yusuf Maulana<sup>2</sup></span>, dan
+        <span class="author-item">Fitri Handayani<sup>1,*</sup></span>
+      </p>
+
+      <ol class="affiliations">
+        <li><sup>1</sup>Program Studi Kedokteran Hewan, Fakultas Kedokteran, Universitas Contoh, Kota A, Indonesia</li>
+        <li><sup>2</sup>Dinas Peternakan dan Kesehatan Hewan Kabupaten Contoh, Indonesia</li>
+      </ol>
+    </section>
+
+    <!-- Metadata kiri + abstrak kanan -->
+    <section class="opening-grid">
+      <aside class="meta-sidebar" aria-label="Metadata artikel">
+        <div>
+          <div class="meta-group-title">Riwayat Naskah</div>
+          <dl class="meta-history">
+            <dt>Diterima</dt><dd>03 Sep 2026</dd>
+            <dt>Direvisi</dt><dd>12 Nov 2026</dd>
+            <dt>Disetujui</dt><dd>28 Nov 2026</dd>
+            <dt>Terbit</dt><dd>15 Des 2026</dd>
+          </dl>
+        </div>
+
+        <div>
+          <div class="meta-group-title">Korespondensi</div>
+          <p class="meta-text">
+            <strong>*Fitri Handayani</strong><br>
+            Universitas Contoh<br>
+            <span class="meta-email">f.handayani@contoh.ac.id</span>
+          </p>
+        </div>
+
+        <div>
+          <div class="meta-group-title">Cara Mengutip</div>
+          <p class="meta-text">
+            Ananda, R., Maulana, Y., &amp; Handayani, F. (2026). Prevalensi dan faktor yang berasosiasi dengan infeksi nematoda saluran pencernaan pada sapi bali di Kecamatan Contoh. <i>Jurnal Contoh Riset Indonesia</i>, 14(2), 9–16. <span class="meta-email">https://doi.org/10.00000/jcri.2026.14.2.002</span>
+          </p>
+        </div>
+
+        <div class="license-note">
+          <p class="meta-text"><strong>CC BY 4.0.</strong> Akses terbuka di bawah lisensi Creative Commons Atribusi 4.0 Internasional.</p>
+          <p class="meta-text fiction-note" style="margin-top:4pt">Naskah fiktif untuk contoh pembelajaran. Nama, data, lembaga, dan rujukan tidak nyata dan tidak untuk dikutip sebagai sumber ilmiah.</p>
+        </div>
+      </aside>
+
+      <div class="abstract-box">
+        <div>
+          <h2 class="abstract-label">Abstrak</h2>
+          <p class="abs">
+            <span class="ri">Latar belakang.</span> Infeksi nematoda saluran pencernaan menurunkan produktivitas sapi bali, tetapi data prevalensi dan faktor yang berasosiasi dengannya di peternakan rakyat Kecamatan Contoh belum tersedia.
+            <span class="ri">Tujuan.</span> Penelitian ini menentukan prevalensi infeksi tersebut dan mengidentifikasi faktor yang berasosiasi dengannya.
+            <span class="ri">Metode.</span> Studi potong lintang dilakukan pada Januari hingga Maret 2026. Sebanyak 120 ekor sapi bali dari 38 peternak dipilih secara acak dari kerangka sampel 840 ekor. Telur cacing pada feses diperiksa dengan metode apung, dan data manajemen diperoleh melalui wawancara pemilik. Prevalensi dihitung beserta interval kepercayaan (IK) 95% metode Wilson. Faktor yang berasosiasi dianalisis dengan uji chi-kuadrat dan regresi logistik multivariabel dengan galat baku <i>robust</i> terhadap pengelompokan sapi dalam peternak.
+            <span class="ri">Hasil.</span> Sebanyak 63 dari 120 sapi positif (prevalensi 52,5%; IK 95% 43,6 hingga 61,2). Telur tipe strongil paling sering ditemukan (42,5%). Setelah disesuaikan dengan faktor lain, <i>odds</i> infeksi lebih tinggi pada sapi berumur kurang dari dua tahun (rasio <i>odds</i> [OR] 4,90; IK 95% 1,70 hingga 14,13), pemeliharaan semi-intensif (OR 3,93; IK 95% 1,39 hingga 11,11), tanpa antelmintik (OR 3,95; IK 95% 1,46 hingga 10,70), dan kandang kurang bersih (OR 3,61; IK 95% 1,28 hingga 10,16). Jenis kelamin tidak berasosiasi dengan infeksi (<i>p</i>&nbsp;=&nbsp;0,968).
+            <span class="ri">Kesimpulan.</span> Lebih dari separuh sapi bali terinfeksi nematoda saluran pencernaan. Pengendalian perlu memprioritaskan sapi muda, pemberian antelmintik berkala, dan sanitasi kandang.
+          </p>
+          <p class="keywords-line"><strong>Kata kunci:</strong> sapi bali; nematoda saluran pencernaan; prevalensi; faktor yang berasosiasi; studi potong lintang.</p>
+        </div>
+
+        <div class="abs-en" lang="en">
+          <h2 class="abstract-label">Abstract</h2>
+          <p class="abs">
+            <span class="ri">Background.</span> Gastrointestinal nematode infection reduces the productivity of Bali cattle, but data on its prevalence and associated factors in smallholder farms in Contoh District are not available.
+            <span class="ri">Objective.</span> To determine the prevalence of this infection and identify its associated factors.
+            <span class="ri">Methods.</span> A cross-sectional study was conducted from January to March 2026. A total of 120 Bali cattle from 38 farms were randomly selected from a sampling frame of 840 animals. Fecal samples were examined by flotation, and management data were collected through owner interviews. Prevalence was estimated with Wilson 95% confidence intervals (CI), and associated factors were analyzed using the chi-square test and multivariable logistic regression with standard errors robust to clustering within farms.
+            <span class="ri">Results.</span> Of 120 cattle, 63 were positive (prevalence 52.5%; 95% CI 43.6 to 61.2). Strongyle-type eggs were the most frequent (42.5%). After adjustment, the odds of infection were higher in cattle younger than two years (odds ratio [OR] 4.90; 95% CI 1.70 to 14.13), under semi-intensive management (OR 3.93; 95% CI 1.39 to 11.11), without anthelmintic treatment (OR 3.95; 95% CI 1.46 to 10.70), and in poorly cleaned pens (OR 3.61; 95% CI 1.28 to 10.16). Sex was not associated with infection (<i>p</i>&nbsp;=&nbsp;0.968).
+            <span class="ri">Conclusion.</span> More than half of the cattle were infected. Control should prioritize young cattle, regular anthelmintic treatment, and pen sanitation.
+          </p>
+          <p class="keywords-line"><strong>Keywords:</strong> Bali cattle; gastrointestinal nematodes; prevalence; associated factors; cross-sectional study.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Isi artikel -->
+    <article class="article-body">
+
+      <h2 class="sec-h1" id="sec-1"><span class="sec-num">1</span>Pendahuluan</h2>
+
+      <div class="prose-col">
+        <p>
+          Sapi bali (<i>Bos javanicus</i>) adalah sapi lokal yang menjadi sumber daging dan pendapatan bagi banyak peternak rakyat di Indonesia. Sistem pemeliharaannya beragam, mulai dari pengandangan sepanjang hari hingga penggembalaan pada sebagian waktu (<a class="cite" href="#ref-11">Pratiwi dkk., 2021</a>). Salah satu gangguan kesehatan yang menurunkan produktivitas sapi di peternakan rakyat ialah infeksi nematoda saluran pencernaan. Infeksi ini sering kali tidak menimbulkan tanda klinis yang jelas, tetapi menekan pertambahan bobot badan, efisiensi pakan, dan kesuburan (<a class="cite" href="#ref-14">Siregar dkk., 2022</a>). Kerugiannya tampak sebagai pertumbuhan yang terhambat, biaya obat, dan produktivitas yang menurun (<a class="cite" href="#ref-7">Hutapea dkk., 2022</a>).
+        </p>
+        <p>
+          Telur nematoda keluar bersama feses, berkembang menjadi larva infektif di lingkungan, lalu menulari sapi melalui pakan atau air minum yang tercemar (<a class="cite" href="#ref-15">Sitepu &amp; Anwar, 2020</a>). Karena siklus hidupnya melibatkan lingkungan, besar kecilnya infeksi dipengaruhi oleh ciri hewan dan cara pemeliharaannya. Prevalensi yang dilaporkan bervariasi antarwilayah (<a class="cite" href="#ref-10">Nasution &amp; Kurniawan, 2023</a>; <a class="cite" href="#ref-8">Lubis dkk., 2024</a>). Faktor yang sering dikaitkan dengan infeksi mencakup umur, jenis kelamin, sistem pemeliharaan, riwayat pemberian antelmintik, dan kebersihan kandang, tetapi kekuatan hubungannya berbeda antarpenelitian dan antarwilayah (<a class="cite" href="#ref-1">Damanik &amp; Saragih, 2023</a>; <a class="cite" href="#ref-8">Lubis dkk., 2024</a>).
+        </p>
+        <p>
+          Pengendalian di peternakan rakyat umumnya bertumpu pada antelmintik (<a class="cite" href="#ref-3">Direktorat Kesehatan Hewan Contoh, 2023</a>). Pemberian obat tanpa data setempat berisiko tidak tepat sasaran dan mempercepat resistansi antelmintik (<a class="cite" href="#ref-13">Sinaga &amp; Manurung, 2024</a>). Karena prevalensi dan faktor yang berasosiasi dapat berbeda antarwilayah, data dari daerah lain tidak dapat langsung dipakai untuk menyusun program di Kecamatan Contoh. Kecamatan ini memiliki populasi sapi bali yang cukup besar (<a class="cite" href="#ref-2">Dinas Peternakan dan Kesehatan Hewan Kabupaten Contoh, 2025</a>), tetapi data prevalensi dan faktor yang berasosiasi dengan infeksi cacing di wilayah ini belum tersedia.
+        </p>
+        <p>
+          Penelitian ini bertujuan menentukan prevalensi infeksi nematoda saluran pencernaan pada sapi bali di peternakan rakyat Kecamatan Contoh. Tujuan kedua adalah menilai asosiasi antara infeksi tersebut dan lima faktor hewan serta manajemen, yaitu umur, jenis kelamin, sistem pemeliharaan, pemberian antelmintik, dan kebersihan kandang. Hasilnya diharapkan menjadi dasar penyusunan program pengendalian yang tepat sasaran.
+        </p>
+      </div>
+
+      <h2 class="sec-h1" id="sec-2"><span class="sec-num">2</span>Materi dan Metode</h2>
+
+      <h3 class="sec-h2"><span class="sec-num">2.1</span>Rancangan dan etika penelitian</h3>
+      <div class="prose-col">
+        <p>
+          Penelitian ini merupakan studi observasional analitis dengan rancangan potong lintang (<a class="cite" href="#ref-6">Hasibuan &amp; Tarigan, 2018</a>) dan dilaporkan sesuai pedoman STROBE (<a class="cite" href="#ref-5">Hartono &amp; Lubis, 2020</a>). Pengambilan sampel dilakukan pada Januari hingga Maret 2026. Protokol penelitian disetujui oleh Komisi Etik Penelitian Universitas Contoh (nomor <span class="mono">000/KEP/2026</span>). Setiap pemilik ternak menerima penjelasan tentang tujuan penelitian dan memberikan persetujuan tertulis sebelum sampel diambil. Feses diambil langsung dari rektum dengan cara yang tidak melukai hewan.
+        </p>
+      </div>
+
+      <h3 class="sec-h2"><span class="sec-num">2.2</span>Lokasi, populasi, dan sampel</h3>
+      <div class="prose-col">
+        <p>
+          Penelitian dilaksanakan di Kecamatan Contoh, Kabupaten Contoh, tempat sapi bali dipelihara dalam sistem peternakan rakyat. Populasi target adalah seluruh sapi bali berumur lebih dari enam bulan di kecamatan tersebut. Kerangka sampel berupa daftar 840 ekor sapi yang bersumber dari pendataan Pusat Kesehatan Hewan (Puskeswan) per Desember 2025. Sapi yang sedang sakit berat atau tidak dapat ditangani dengan aman untuk pengambilan feses tidak diikutsertakan. Besar sampel minimum dihitung dengan rumus estimasi proporsi (Persamaan <a class="xref" href="#eq-1">1</a>; <a class="cite" href="#ref-12">Rahman &amp; Sari, 2022</a>).
+        </p>
+      </div>
+
+      <div class="equation-block" id="eq-1">
+        <math display="block" aria-label="Rumus besar sampel untuk estimasi proporsi">
+          <mrow>
+            <mi>n</mi><mo>=</mo>
+            <mfrac>
+              <mrow><msup><mi>Z</mi><mn>2</mn></msup><mi>P</mi><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>P</mi><mo stretchy="false">)</mo></mrow>
+              <msup><mi>d</mi><mn>2</mn></msup>
+            </mfrac>
+          </mrow>
+        </math>
+        <div class="equation-num">(1)</div>
+      </div>
+
+      <div class="prose-col">
+        <p>
+          Nilai <i>Z</i> = 1,96 untuk tingkat kepercayaan 95%, proporsi harapan <i>P</i> = 0,5 karena belum ada data awal, dan galat absolut <i>d</i> = 0,10 sehingga diperoleh <i>n</i> = 96,04 atau 97 ekor. Jumlah ini ditambah sekitar 20% untuk mengantisipasi sampel yang tidak dapat dianalisis sehingga sampel menjadi 120 ekor. Sapi dipilih dari kerangka sampel dengan pengacakan sederhana menggunakan bilangan acak yang dibangkitkan komputer. Jika sapi terpilih tidak memenuhi kriteria atau pemiliknya menolak, sapi diganti dengan nomor acak berikutnya dalam daftar.
+        </p>
+      </div>
+
+      <h3 class="sec-h2"><span class="sec-num">2.3</span>Pengumpulan data dan pemeriksaan laboratorium</h3>
+      <div class="prose-col">
+        <p>
+          Variabel luaran ialah status infeksi nematoda saluran pencernaan (positif atau negatif). Variabel paparan ialah lima faktor yang dipilih berdasarkan pustaka sebelum pengumpulan data, yaitu umur, jenis kelamin, sistem pemeliharaan, pemberian antelmintik dalam enam bulan terakhir, dan kebersihan kandang. Data paparan dikumpulkan melalui wawancara terstruktur dengan pemilik menggunakan kuesioner yang telah diujicobakan pada lima peternak di luar sampel. Kuesioner lengkap tersedia di repositori data.
+        </p>
+        <p>
+          Umur ditentukan dari catatan pemilik dan dikonfirmasi dengan pergantian gigi seri, lalu dikelompokkan menjadi kurang dari dua tahun dan dua tahun ke atas. Batas dua tahun dipakai karena kira-kira sesuai dengan pergantian gigi seri susu pertama sehingga dapat diperiksa di lapangan. Sistem pemeliharaan dikategorikan intensif bila sapi dikandangkan sepanjang hari dan semi-intensif bila sapi digembalakan pada sebagian waktu. Kebersihan kandang dinilai oleh satu peneliti (RA) saat kunjungan dengan dua kriteria, yaitu lantai kering dan feses dibersihkan setiap hari. Kandang dikategorikan baik bila kedua kriteria terpenuhi dan kurang bila salah satu atau kedua kriteria tidak terpenuhi.
+        </p>
+        <p>
+          Sekitar 10 g feses diambil dari rektum, disimpan dalam kantong plastik bersih pada suhu 4&nbsp;°C, dan diperiksa dalam 24 jam di Laboratorium Parasitologi. Telur cacing dideteksi dengan metode apung. Sebanyak 3 g feses dihomogenkan dengan 42 mL larutan gula jenuh (Sheather, berat jenis 1,27), disaring, lalu dimasukkan ke tabung 15 mL sampai permukaannya cembung dan ditutup gelas penutup selama 10 menit. Gelas penutup diperiksa di bawah mikroskop dengan perbesaran 100× dan 400×, dan telur diidentifikasi berdasarkan morfologinya (<a class="cite" href="#ref-17">Utomo dkk., 2025</a>) ke dalam empat kelompok: tipe strongil, <i>Strongyloides</i>, <i>Toxocara vitulorum</i>, dan <i>Trichuris</i>. Sapi dinyatakan positif bila ditemukan telur dari sedikitnya satu kelompok.
+        </p>
+        <p>
+          Beberapa langkah diambil untuk mengurangi bias. Sampel feses diberi kode sehingga pemeriksa laboratorium tidak mengetahui data manajemen setiap sapi. Wawancara dilakukan sebelum hasil laboratorium tersedia sehingga jawaban pemilik tidak dipengaruhi status infeksi. Riwayat pemberian antelmintik dicocokkan dengan catatan pengobatan Puskeswan bila catatan tersebut tersedia.
+        </p>
+      </div>
+
+      <h3 class="sec-h2"><span class="sec-num">2.4</span>Analisis data</h3>
+      <div class="prose-col">
+        <p>
+          Prevalensi dihitung sebagai proporsi sapi positif terhadap seluruh sapi yang diperiksa, dengan interval kepercayaan (IK) 95% metode Wilson (<a class="cite" href="#ref-6">Hasibuan &amp; Tarigan, 2018</a>). Sebagai analisis sensitivitas, IK prevalensi juga dihitung dengan galat baku yang dikoreksi dengan efek desain, yaitu 1 + (<i>m</i> − 1) × KKI, dengan <i>m</i> sebagai rerata jumlah sapi per peternak dan KKI sebagai koefisien korelasi intrakelas antarpeternak. Asosiasi setiap faktor dengan status infeksi diuji dengan uji chi-kuadrat (atau uji Fisher eksak bila ada nilai harapan kurang dari 5), dan kekuatan asosiasi dinyatakan sebagai rasio <i>odds</i> (<i>odds ratio</i>, OR) kasar. Faktor dengan <i>p</i>&nbsp;&lt;&nbsp;0,25 pada analisis bivariat dimasukkan ke model regresi logistik multivariabel untuk memperoleh OR yang disesuaikan (<a class="cite" href="#ref-9">Nasir &amp; Panjaitan, 2021</a>). Sapi dari peternak yang sama cenderung memiliki status infeksi yang mirip, sedangkan sistem pemeliharaan dan kebersihan kandang diukur pada tingkat peternak. Oleh karena itu, IK 95% pada model multivariabel dihitung dengan galat baku <i>robust</i> berkelompok (tipe <i>sandwich</i>) dengan peternak sebagai kelompok (<a class="cite" href="#ref-16">Tarigan &amp; Pasaribu, 2022</a>). Besarnya pengelompokan dinyatakan dengan KKI, yang diperkirakan dari model logistik efek campuran yang memuat keempat faktor yang sama dengan intersep acak untuk peternak, dengan memakai metode variabel laten (Persamaan <a class="xref" href="#eq-2">2</a>).
+        </p>
+      </div>
+
+      <div class="equation-block" id="eq-2">
+        <math display="block" aria-label="Rumus koefisien korelasi intrakelas metode variabel laten">
+          <mrow>
+            <mtext>KKI</mtext><mo>=</mo>
+            <mfrac>
+              <msubsup><mi>σ</mi><mi>u</mi><mn>2</mn></msubsup>
+              <mrow><msubsup><mi>σ</mi><mi>u</mi><mn>2</mn></msubsup><mo>+</mo><msup><mi>π</mi><mn>2</mn></msup><mo>/</mo><mn>3</mn></mrow>
+            </mfrac>
+          </mrow>
+        </math>
+        <div class="equation-num">(2)</div>
+      </div>
+
+      <div class="prose-col">
+        <p>
+          Dalam persamaan tersebut, <i>σ</i><sub><i>u</i></sub><sup>2</sup> ialah varians intersep acak antarpeternak, sedangkan <i>π</i><sup>2</sup>/3 (≈ 3,29) ialah varians galat pada skala logit. Kecocokan model dinilai dengan uji Hosmer-Lemeshow dengan sepuluh kelompok. Tidak ada data yang hilang pada variabel yang dianalisis. Taraf nyata ditetapkan α&nbsp;=&nbsp;0,05 (dua arah). Prevalensi, uji bivariat, dan regresi logistik dianalisis dengan Python versi 3.13 (pustaka SciPy versi 1.16 dan statsmodels versi 0.14), sedangkan model efek campuran dianalisis dengan R versi 4.5 (paket lme4 versi 1.1). Skrip analisis tersedia di repositori yang tercantum pada bagian Pernyataan.
+        </p>
+      </div>
+
+      <h2 class="sec-h1" id="sec-3"><span class="sec-num">3</span>Hasil</h2>
+
+      <h3 class="sec-h2"><span class="sec-num">3.1</span>Prevalensi dan karakteristik sampel</h3>
+      <div class="prose-col">
+        <p>
+          Untuk memperoleh 120 sapi, 124 nomor acak diambil dari kerangka sampel. Empat sapi diganti karena telah dijual sebelum kunjungan (dua ekor), pemiliknya menolak (satu ekor), atau tidak dapat ditangani dengan aman (satu ekor). Sebanyak 120 sapi dari 38 peternak (1 sampai 8 ekor per peternak; median 3) diperiksa, dan seluruh sampel feses dapat dianalisis. Sampel terdiri atas 45 sapi berumur kurang dari dua tahun (37,5%) dan 84 sapi betina (70,0%). Sebanyak 62 sapi (51,7%) dipelihara secara semi-intensif, 49 sapi (40,8%) diberi antelmintik dalam enam bulan terakhir, dan 64 sapi (53,3%) berada di kandang dengan kebersihan baik (<a class="xref" href="#tab-1">Tabel 1</a>).
+        </p>
+        <p>
+          Sebanyak 63 ekor positif sehingga prevalensi infeksi nematoda saluran pencernaan sebesar 52,5% (IK 95% 43,6 hingga 61,2). Rerata jumlah sapi per peternak adalah 3,2 ekor sehingga efek desain sebesar 1,30. Dengan koreksi tersebut, IK 95% prevalensi melebar menjadi 42,4 hingga 62,4%. Telur tipe strongil paling sering ditemukan (51 ekor; 42,5%), disusul <i>Strongyloides</i> (19 ekor; 15,8%), <i>T. vitulorum</i> (14 ekor; 11,7%), dan <i>Trichuris</i> (9 ekor; 7,5%) (<a class="xref" href="#fig-1">Gambar 1A</a>). Telur <i>T. vitulorum</i> ditemukan terutama pada sapi berumur kurang dari dua tahun (13 dari 14 ekor). Infeksi campuran oleh dua kelompok cacing atau lebih terdapat pada 25 ekor (39,7% dari sapi positif).
+        </p>
+</div>
+
+      <h3 class="sec-h2"><span class="sec-num">3.2</span>Faktor yang berasosiasi dengan infeksi</h3>
+      <div class="prose-col">
+        <p>
+          Pada analisis bivariat, umur (<i>p</i>&nbsp;&lt;&nbsp;0,001), sistem pemeliharaan (<i>p</i>&nbsp;=&nbsp;0,018), pemberian antelmintik (<i>p</i>&nbsp;&lt;&nbsp;0,001), dan kebersihan kandang (<i>p</i>&nbsp;=&nbsp;0,016) berasosiasi dengan status infeksi, sedangkan jenis kelamin tidak (<i>p</i>&nbsp;=&nbsp;0,968; <a class="xref" href="#tab-1">Tabel 1</a>). Jenis kelamin tidak dimasukkan ke model multivariabel karena <i>p</i>&nbsp;≥&nbsp;0,25.
+        </p>
+        <p>
+          Pada model multivariabel (uji Hosmer-Lemeshow, <i>p</i>&nbsp;=&nbsp;0,719), keempat faktor tetap berasosiasi dengan infeksi setelah pengelompokan dalam peternak diperhitungkan (KKI = 0,14; <i>σ</i><sub><i>u</i></sub><sup>2</sup> = 0,54; <a class="xref" href="#fig-1">Gambar 1B</a>). <i>Odds</i> infeksi tertinggi terdapat pada sapi berumur kurang dari dua tahun (OR yang disesuaikan 4,90; IK 95% 1,70 hingga 14,13), sedangkan OR yang disesuaikan untuk faktor lainnya berkisar antara 3,61 dan 3,95 (<a class="xref" href="#tab-1">Tabel 1</a>). Pada sistem pemeliharaan dan kebersihan kandang, OR yang disesuaikan lebih besar daripada OR kasarnya.
+        </p>
+      </div>
+
+      <!-- Gambar 1 -->
+      <figure class="sci-figure" id="fig-1">
+<svg viewBox="0 0 680 176" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Grafik dua panel: prevalensi menurut kelompok cacing dan rasio odds yang disesuaikan untuk faktor yang berasosiasi dengan infeksi pada sapi bali">
+<defs><style>.pt{font:700 11.5px 'Source Sans 3',sans-serif;fill:#1E293B}.al{font:600 10.5px 'Source Sans 3',sans-serif;fill:#475569}.tk{font:400 10px 'Source Sans 3',sans-serif;fill:#475569}.lb{font:400 10.5px 'Source Sans 3',sans-serif;fill:#1E293B}.vl{font:600 10.5px 'Source Sans 3',sans-serif;fill:#1E293B}.gr{stroke:#E2E8F0;stroke-width:.75}.ax{stroke:#94A3B8;stroke-width:1}</style></defs>
+<text x="12" y="16" class="pt">A. Prevalensi menurut kelompok cacing</text>
+<line x1="128.0" y1="28" x2="128.0" y2="142" class="gr"/><text x="128.0" y="155" text-anchor="middle" class="tk">0</text>
+<line x1="184.0" y1="28" x2="184.0" y2="142" class="gr"/><text x="184.0" y="155" text-anchor="middle" class="tk">20</text>
+<line x1="240.0" y1="28" x2="240.0" y2="142" class="gr"/><text x="240.0" y="155" text-anchor="middle" class="tk">40</text>
+<line x1="296.0" y1="28" x2="296.0" y2="142" class="gr"/><text x="296.0" y="155" text-anchor="middle" class="tk">60</text>
+<line x1="128" y1="28" x2="128" y2="142" class="ax"/><line x1="128" y1="142" x2="324" y2="142" class="ax"/>
+<text x="120" y="43.5" text-anchor="end" class="lb">Semua nematoda</text>
+<rect x="128" y="33" width="147.0" height="14" fill="#0072B2" fill-opacity="0.35" stroke="#0072B2" stroke-width="1.2"/>
+<g stroke="#0F172A" stroke-width="1.3"><line x1="250.2" y1="40" x2="299.4" y2="40"/><line x1="250.2" y1="36" x2="250.2" y2="44"/><line x1="299.4" y1="36" x2="299.4" y2="44"/></g>
+<text x="305.4" y="43.5" class="vl">52,5</text>
+<text x="120" y="65.5" text-anchor="end" class="lb">Tipe strongil</text>
+<rect x="128" y="55" width="119.0" height="14" fill="#0072B2" fill-opacity="0.2" stroke="#0072B2" stroke-width="1.2"/>
+<g stroke="#0F172A" stroke-width="1.3"><line x1="223.3" y1="62" x2="272.0" y2="62"/><line x1="223.3" y1="58" x2="223.3" y2="66"/><line x1="272.0" y1="58" x2="272.0" y2="66"/></g>
+<text x="278.0" y="65.5" class="vl">42,5</text>
+<text x="120" y="87.5" text-anchor="end" class="lb" font-style="italic">Strongyloides</text>
+<rect x="128" y="77" width="44.3" height="14" fill="#0072B2" fill-opacity="0.2" stroke="#0072B2" stroke-width="1.2"/>
+<g stroke="#0F172A" stroke-width="1.3"><line x1="157.1" y1="84" x2="193.5" y2="84"/><line x1="157.1" y1="80" x2="157.1" y2="88"/><line x1="193.5" y1="80" x2="193.5" y2="88"/></g>
+<text x="199.5" y="87.5" class="vl">15,8</text>
+<text x="120" y="109.5" text-anchor="end" class="lb" font-style="italic">T. vitulorum</text>
+<rect x="128" y="99" width="32.7" height="14" fill="#0072B2" fill-opacity="0.2" stroke="#0072B2" stroke-width="1.2"/>
+<g stroke="#0F172A" stroke-width="1.3"><line x1="147.8" y1="106" x2="180.2" y2="106"/><line x1="147.8" y1="102" x2="147.8" y2="110"/><line x1="180.2" y1="102" x2="180.2" y2="110"/></g>
+<text x="186.2" y="109.5" class="vl">11,7</text>
+<text x="120" y="131.5" text-anchor="end" class="lb" font-style="italic">Trichuris</text>
+<rect x="128" y="121" width="21.0" height="14" fill="#0072B2" fill-opacity="0.2" stroke="#0072B2" stroke-width="1.2"/>
+<g stroke="#0F172A" stroke-width="1.3"><line x1="139.2" y1="128" x2="166.2" y2="128"/><line x1="139.2" y1="124" x2="139.2" y2="132"/><line x1="166.2" y1="124" x2="166.2" y2="132"/></g>
+<text x="172.2" y="131.5" class="vl">7,5</text>
+<text x="226" y="172" text-anchor="middle" class="al">Prevalensi (%)</text>
+<text x="352" y="16" class="pt">B. OR yang disesuaikan (skala log)</text>
+<line x1="507.2" y1="28" x2="507.2" y2="142" class="gr"/><text x="507.2" y="155" text-anchor="middle" class="tk">1</text>
+<line x1="546.4" y1="28" x2="546.4" y2="142" class="gr"/><text x="546.4" y="155" text-anchor="middle" class="tk">2</text>
+<line x1="585.6" y1="28" x2="585.6" y2="142" class="gr"/><text x="585.6" y="155" text-anchor="middle" class="tk">4</text>
+<line x1="624.8" y1="28" x2="624.8" y2="142" class="gr"/><text x="624.8" y="155" text-anchor="middle" class="tk">8</text>
+<line x1="664.0" y1="28" x2="664.0" y2="142" class="gr"/><text x="664.0" y="155" text-anchor="middle" class="tk">16</text>
+<line x1="468" y1="142" x2="664" y2="142" class="ax"/>
+<line x1="507.2" y1="28" x2="507.2" y2="142" stroke="#475569" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="458" y="49.5" text-anchor="end" class="lb">Umur < 2 tahun</text>
+<g stroke="#0F172A" stroke-width="1.3"><line x1="537.2" y1="46" x2="657.0" y2="46"/><line x1="537.2" y1="42" x2="537.2" y2="50"/><line x1="657.0" y1="42" x2="657.0" y2="50"/></g>
+<circle cx="597.1" cy="46" r="4.2" fill="#0072B2" stroke="#FFFFFF" stroke-width="1"/>
+<text x="458" y="76.5" text-anchor="end" class="lb">Semi-intensif</text>
+<g stroke="#0F172A" stroke-width="1.3"><line x1="525.8" y1="73" x2="643.4" y2="73"/><line x1="525.8" y1="69" x2="525.8" y2="77"/><line x1="643.4" y1="69" x2="643.4" y2="77"/></g>
+<circle cx="584.6" cy="73" r="4.2" fill="#0072B2" stroke="#FFFFFF" stroke-width="1"/>
+<text x="458" y="103.5" text-anchor="end" class="lb">Tanpa antelmintik</text>
+<g stroke="#0F172A" stroke-width="1.3"><line x1="528.5" y1="100" x2="641.2" y2="100"/><line x1="528.5" y1="96" x2="528.5" y2="104"/><line x1="641.2" y1="96" x2="641.2" y2="104"/></g>
+<circle cx="584.9" cy="100" r="4.2" fill="#0072B2" stroke="#FFFFFF" stroke-width="1"/>
+<text x="458" y="130.5" text-anchor="end" class="lb">Kandang kurang bersih</text>
+<g stroke="#0F172A" stroke-width="1.3"><line x1="521.3" y1="127" x2="638.3" y2="127"/><line x1="521.3" y1="123" x2="521.3" y2="131"/><line x1="638.3" y1="123" x2="638.3" y2="131"/></g>
+<circle cx="579.8" cy="127" r="4.2" fill="#0072B2" stroke="#FFFFFF" stroke-width="1"/>
+<text x="566" y="172" text-anchor="middle" class="al">OR yang disesuaikan (rujukan = 1)</text>
+</svg>
+        <figcaption>
+          <strong>Gambar 1.</strong> Prevalensi menurut kelompok cacing dan faktor yang berasosiasi dengan infeksi nematoda saluran pencernaan pada sapi bali (<em>N</em> = 120). <strong>(A)</strong> Batang menunjukkan prevalensi dan garis horizontal menunjukkan IK 95% Wilson. Satu sapi dapat terinfeksi lebih dari satu kelompok. <strong>(B)</strong> Titik menunjukkan OR yang disesuaikan, garis horizontal IK 95% (galat baku <i>robust</i> terhadap pengelompokan dalam peternak), dan garis putus-putus OR = 1 (tanpa hubungan). Data fiktif.
+        </figcaption>
+      </figure>
+      <!-- Tabel 1 -->
+      <div class="full-span-block" id="tab-1">
+        <p class="table-caption"><strong>Tabel 1.</strong> Asosiasi antara faktor yang diteliti dan infeksi nematoda saluran pencernaan pada sapi bali (<em>N</em> = 120).</p>
+        <div class="table-scroll">
+          <table class="booktabs">
+            <thead>
+              <tr>
+                <th>Faktor</th>
+                <th class="num"><em>n</em></th>
+                <th class="num">Positif, <em>n</em> (%)</th>
+                <th class="num">Nilai <em>p</em></th>
+                <th class="num">OR kasar (IK 95%)</th>
+                <th class="num">OR yang disesuaikan (IK 95%)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="grp"><td>Umur</td><td></td><td></td><td class="num">&lt;0,001</td><td></td><td></td></tr>
+              <tr><td class="ind">≥ 2 tahun</td><td class="num">75</td><td class="num">30 (40,0)</td><td></td><td class="num">1 (rujukan)</td><td class="num">1 (rujukan)</td></tr>
+              <tr><td class="ind">< 2 tahun</td><td class="num">45</td><td class="num">33 (73,3)</td><td></td><td class="num">4,12 (1,84 hingga 9,24)</td><td class="num">4,90 (1,70 hingga 14,13)</td></tr>
+              <tr class="grp"><td>Jenis kelamin</td><td></td><td></td><td class="num">0,968</td><td></td><td></td></tr>
+              <tr><td class="ind">Jantan</td><td class="num">36</td><td class="num">19 (52,8)</td><td></td><td class="num">1 (rujukan)</td><td class="num">–</td></tr>
+              <tr><td class="ind">Betina</td><td class="num">84</td><td class="num">44 (52,4)</td><td></td><td class="num">0,98 (0,45 hingga 2,15)</td><td class="num">–</td></tr>
+              <tr class="grp"><td>Sistem pemeliharaan</td><td></td><td></td><td class="num">0,018</td><td></td><td></td></tr>
+              <tr><td class="ind">Intensif (dikandangkan)</td><td class="num">58</td><td class="num">24 (41,4)</td><td></td><td class="num">1 (rujukan)</td><td class="num">1 (rujukan)</td></tr>
+              <tr><td class="ind">Semi-intensif (digembalakan)</td><td class="num">62</td><td class="num">39 (62,9)</td><td></td><td class="num">2,40 (1,15 hingga 5,00)</td><td class="num">3,93 (1,39 hingga 11,11)</td></tr>
+              <tr class="grp"><td>Pemberian antelmintik 6 bulan terakhir</td><td></td><td></td><td class="num">&lt;0,001</td><td></td><td></td></tr>
+              <tr><td class="ind">Ya</td><td class="num">49</td><td class="num">16 (32,7)</td><td></td><td class="num">1 (rujukan)</td><td class="num">1 (rujukan)</td></tr>
+              <tr><td class="ind">Tidak</td><td class="num">71</td><td class="num">47 (66,2)</td><td></td><td class="num">4,04 (1,86 hingga 8,75)</td><td class="num">3,95 (1,46 hingga 10,70)</td></tr>
+              <tr class="grp"><td>Kebersihan kandang</td><td></td><td></td><td class="num">0,016</td><td></td><td></td></tr>
+              <tr><td class="ind">Baik</td><td class="num">64</td><td class="num">27 (42,2)</td><td></td><td class="num">1 (rujukan)</td><td class="num">1 (rujukan)</td></tr>
+              <tr><td class="ind">Kurang</td><td class="num">56</td><td class="num">36 (64,3)</td><td></td><td class="num">2,47 (1,18 hingga 5,16)</td><td class="num">3,61 (1,28 hingga 10,16)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-footnote">Singkatan: OR, rasio <i>odds</i>; IK, interval kepercayaan. Nilai <em>p</em> berasal dari uji chi-kuadrat. Rasio <i>odds</i> kasar berasal dari regresi logistik univariabel, dan rasio <i>odds</i> yang disesuaikan dari model multivariabel yang memuat umur, sistem pemeliharaan, pemberian antelmintik, dan kebersihan kandang, dengan IK 95% dari galat baku <i>robust</i> terhadap pengelompokan dalam 38 peternak (uji Hosmer-Lemeshow, <em>p</em> = 0,719). Jenis kelamin tidak dimasukkan ke model multivariabel (<em>p</em> ≥ 0,25). Data fiktif.</p>
+      </div>
+      <h2 class="sec-h1" id="sec-4"><span class="sec-num">4</span>Pembahasan</h2>
+
+      <div class="prose-col">
+        <p>
+          Lebih dari separuh sapi bali yang diperiksa terinfeksi nematoda saluran pencernaan. Temuan ini sejalan dengan laporan bahwa infeksi cacing umum ditemukan pada sapi di peternakan rakyat (<a class="cite" href="#ref-10">Nasution &amp; Kurniawan, 2023</a>; <a class="cite" href="#ref-8">Lubis dkk., 2024</a>). Interval kepercayaan 95% yang cukup lebar (43,6 hingga 61,2%) mencerminkan ukuran sampel 120 ekor sehingga prevalensi sebaiknya dibaca sebagai suatu kisaran. Kisaran tersebut melebar menjadi 42,4 hingga 62,4% setelah pengelompokan sapi dalam peternak diperhitungkan. Efek desain sebesar 1,30 berarti sampel 120 ekor dari 38 peternak memberi presisi yang setara dengan sekitar 92 ekor yang dipilih acak dari peternak yang berbeda-beda. Survei berikutnya dengan rancangan serupa perlu memperhitungkan efek desain ini saat menetapkan besar sampel (<a class="cite" href="#ref-16">Tarigan &amp; Pasaribu, 2022</a>). Angka ini juga dapat lebih rendah daripada keadaan sebenarnya, karena metode apung bersifat kualitatif dan dapat melewatkan sapi dengan jumlah telur sangat sedikit (<a class="cite" href="#ref-4">Harahap &amp; Rambe, 2020</a>).
+        </p>
+        <p>
+          Tipe strongil mendominasi (42,5%), diikuti <i>Strongyloides</i>, <i>T. vitulorum</i>, dan <i>Trichuris</i>. Hampir empat dari sepuluh sapi positif (39,7%) terinfeksi lebih dari satu kelompok cacing sehingga pengendalian perlu menyasar beberapa kelompok sekaligus dengan antelmintik yang spektrumnya sesuai (<a class="cite" href="#ref-3">Direktorat Kesehatan Hewan Contoh, 2023</a>). Telur tipe strongil tidak dapat dibedakan sampai tingkat genus dengan pemeriksaan telur sehingga kelompok ini dapat memuat beberapa genus (<a class="cite" href="#ref-15">Sitepu &amp; Anwar, 2020</a>).
+        </p>
+        <p>
+          Sapi berumur kurang dari dua tahun memiliki <i>odds</i> infeksi paling tinggi di antara faktor yang diteliti (OR yang disesuaikan 4,90). Kekebalan sapi muda terhadap cacing belum berkembang penuh, dan <i>T. vitulorum</i> dapat menular dari induk ke pedet melalui kolostrum dan susu (<a class="cite" href="#ref-14">Siregar dkk., 2022</a>; <a class="cite" href="#ref-18">Wahyuni dkk., 2021</a>). Hal ini sejalan dengan temuan bahwa telur <i>T. vitulorum</i> hampir seluruhnya (13 dari 14 ekor) berasal dari sapi muda. Karena itu, sapi muda sebaiknya menjadi sasaran pertama dalam program pengobatan.
+        </p>
+        <p>
+          <i>Odds</i> infeksi lebih tinggi pada pemeliharaan semi-intensif, kemungkinan karena sapi yang digembalakan lebih sering terpapar larva infektif di padang (<a class="cite" href="#ref-1">Damanik &amp; Saragih, 2023</a>). Kebersihan kandang yang kurang juga berasosiasi dengan infeksi, kemungkinan karena feses yang menumpuk dan lantai yang lembap memungkinkan telur berkembang menjadi larva infektif (<a class="cite" href="#ref-8">Lubis dkk., 2024</a>). Rasio <i>odds</i> yang disesuaikan untuk sistem pemeliharaan (3,93) dan kebersihan kandang (3,61) lebih besar daripada rasio <i>odds</i> kasarnya (2,40 dan 2,47). Pola ini dapat berasal dari faktor lain dalam model yang menutupi sebagian asosiasi keduanya, dan sebagian juga dari sifat rasio <i>odds</i> yang nilainya berubah ketika variabel ditambahkan ke model (<a class="cite" href="#ref-9">Nasir &amp; Panjaitan, 2021</a>). Perubahan ini menunjukkan alasan analisis multivariabel diperlukan, dan angka tersebut perlu ditafsirkan dengan hati-hati.
+        </p>
+        <p>
+          Sapi yang tidak diberi antelmintik dalam enam bulan terakhir memiliki <i>odds</i> infeksi yang lebih tinggi (OR yang disesuaikan 3,95). Antelmintik menurunkan pengeluaran telur dalam feses untuk sementara sehingga hasil ini sesuai dengan efek pengobatan. Rancangan potong lintang tidak dapat memastikan arah hubungan, dan data pemberian antelmintik berasal dari keterangan pemilik. Pemberian obat saja juga tidak mencukupi, karena sapi dapat terinfeksi ulang dari lingkungan yang tercemar dan penggunaan berulang tanpa pemantauan mempercepat resistansi (<a class="cite" href="#ref-13">Sinaga &amp; Manurung, 2024</a>).
+        </p>
+        <p>
+          Jenis kelamin tidak berasosiasi dengan infeksi. Paparan sapi jantan dan betina pada peternakan rakyat umumnya serupa. Jumlah sapi jantan yang sedikit (36 ekor) membatasi daya uji, dan IK 95% OR kasar (0,45 hingga 2,15) masih mencakup selisih yang cukup besar ke kedua arah. Dengan demikian, hasil ini belum cukup untuk menyimpulkan bahwa kedua jenis kelamin memiliki risiko yang sama.
+        </p>
+        <p>
+          Temuan ini mendukung program pengendalian yang memprioritaskan sapi muda, memberikan antelmintik secara berkala, dan memperbaiki sanitasi kandang, terutama pada peternakan semi-intensif. Dinas dapat memakai prevalensi dan faktor ini untuk menentukan sasaran penyuluhan dan jadwal pengobatan (<a class="cite" href="#ref-3">Direktorat Kesehatan Hewan Contoh, 2023</a>).
+        </p>
+        <p>
+          Penelitian ini memiliki beberapa keterbatasan. Rancangan potong lintang tidak dapat memastikan urutan waktu antara paparan dan infeksi sehingga asosiasi yang ditemukan tidak dapat dipandang sebagai bukti sebab-akibat. Metode apung yang dipakai bersifat kualitatif sehingga intensitas infeksi tidak dinilai dan prevalensi sebenarnya dapat lebih tinggi. Pengacakan dilakukan pada tingkat sapi sehingga jumlah sapi per peternak tidak seimbang. Galat baku <i>robust</i> dan koreksi efek desain telah memperhitungkan pengelompokan dalam peternak, tetapi 38 peternak masih tergolong sedikit untuk menilai faktor tingkat peternak, seperti sistem pemeliharaan dan kebersihan kandang, dengan presisi yang baik. Penelitian ini juga dilakukan di satu kecamatan, kerangka sampel berasal dari data Puskeswan yang mungkin belum mencakup seluruh sapi, penilaian kebersihan kandang masih bersifat subjektif, dan data umur serta pemberian antelmintik bergantung pada keterangan pemilik.
+        </p>
+      </div>
+
+      <h2 class="sec-h1" id="sec-5"><span class="sec-num">5</span>Kesimpulan</h2>
+      <div class="prose-col">
+        <p>
+          Prevalensi infeksi nematoda saluran pencernaan pada sapi bali di peternakan rakyat Kecamatan Contoh mencapai 52,5%. Umur kurang dari dua tahun, pemeliharaan semi-intensif, tidak diberi antelmintik, dan kebersihan kandang yang kurang berasosiasi dengan <i>odds</i> infeksi yang lebih tinggi. Hasil ini mendukung pemberian antelmintik berkala, perbaikan sanitasi kandang, dan perhatian khusus pada sapi muda. Penelitian lanjutan sebaiknya menghitung jumlah telur per gram feses, melibatkan lebih banyak peternak, dan memakai rancangan kohort untuk memastikan urutan waktu antara paparan dan infeksi.
+        </p>
+      </div>
+
+      <h2 class="sec-h1 unnumbered" id="sec-decl">Pernyataan</h2>
+
+      <section class="declarations-grid" aria-label="Pernyataan penulis">
+        <div class="decl-item full">
+          <h4>Kontribusi penulis (CRediT)</h4>
+          <p><strong>RA:</strong> investigasi, kurasi data, analisis formal, penulisan draf awal. <strong>YM:</strong> sumber daya, kurasi data, validasi, administrasi proyek. <strong>FH:</strong> konseptualisasi, metodologi, analisis formal, visualisasi, supervisi, penulisan (tinjauan dan penyuntingan).</p>
+        </div>
+        <div class="decl-item">
+          <h4>Pendanaan</h4>
+          <p>Penelitian ini tidak menerima pendanaan khusus dari lembaga mana pun.</p>
+        </div>
+        <div class="decl-item">
+          <h4>Konflik kepentingan</h4>
+          <p>Para penulis menyatakan tidak memiliki konflik kepentingan finansial maupun nonfinansial.</p>
+        </div>
+        <div class="decl-item">
+          <h4>Persetujuan etik</h4>
+          <p>Protokol disetujui oleh Komisi Etik Penelitian Universitas Contoh (nomor <span class="mono">000/KEP/2026</span>). Seluruh pemilik ternak memberikan persetujuan tertulis.</p>
+        </div>
+        <div class="decl-item">
+          <h4>Ketersediaan data</h4>
+          <p>Data individual, kuesioner, dan skrip analisis tersedia di repositori <span class="mono">doi.org/10.00000/jcri.data.2026.002</span>.</p>
+        </div>
+        <div class="decl-item">
+          <h4>Penggunaan kecerdasan buatan generatif</h4>
+          <p>Kecerdasan buatan generatif digunakan untuk merapikan tata bahasa. Seluruh isi naskah telah diperiksa dan menjadi tanggung jawab penulis.</p>
+        </div>
+        <div class="decl-item">
+          <h4>Ucapan terima kasih</h4>
+          <p>Penulis berterima kasih kepada para peternak, petugas Puskeswan, dan laboran Laboratorium Parasitologi atas bantuannya.</p>
+        </div>
+      </section>
+
+      <h2 class="sec-h1 unnumbered" id="sec-ref">Daftar Pustaka</h2>
+
+      <ol class="references-list">
+        <li id="ref-1">Damanik, F., &amp; Saragih, N. (2023). Pengaruh manajemen pemeliharaan terhadap infestasi cacing pada sapi di dataran rendah. <em>Jurnal Kesehatan Ternak Contoh</em>, 11(2), 77–92. <span class="mono">https://doi.org/10.00000/jktc.2023.112.077</span></li>
+        <li id="ref-2">Dinas Peternakan dan Kesehatan Hewan Kabupaten Contoh. (2025). <em>Laporan tahunan populasi ternak Kabupaten Contoh 2025</em>. Dinas Peternakan dan Kesehatan Hewan Kabupaten Contoh.</li>
+        <li id="ref-3">Direktorat Kesehatan Hewan Contoh. (2023). <em>Pedoman pengendalian cacing saluran pencernaan pada ruminansia</em>. Kementerian Pertanian Contoh.</li>
+        <li id="ref-4">Harahap, J., &amp; Rambe, S. (2020). Uji apung dan sensitivitasnya dibandingkan metode hitung telur pada feses sapi. <em>Jurnal Diagnostik Veteriner Contoh</em>, 1(1), 5–16. <span class="mono">https://doi.org/10.00000/jdvc.2020.011.005</span></li>
+        <li id="ref-5">Hartono, S., &amp; Lubis, A. (2020). Penerapan pedoman STROBE pada penelitian observasional veteriner di Indonesia. <em>Jurnal Epidemiologi Veteriner Contoh</em>, 5(1), 1–12. <span class="mono">https://doi.org/10.00000/jevc.2020.051.001</span></li>
+        <li id="ref-6">Hasibuan, R., &amp; Tarigan, J. (2018). <em>Epidemiologi veteriner: prinsip, rancangan studi, dan analisis data</em> (edisi ke-3). Penerbit Contoh.</li>
+        <li id="ref-7">Hutapea, M., Siagian, L., &amp; Purba, D. (2022). Kerugian ekonomi akibat infeksi nematoda saluran pencernaan pada sapi potong rakyat. <em>Jurnal Ekonomi Veteriner Contoh</em>, 6(1), 40–53. <span class="mono">https://doi.org/10.00000/jevc.2022.061.040</span></li>
+        <li id="ref-8">Lubis, R., Pane, S., &amp; Harahap, M. (2024). Faktor yang berasosiasi dengan infeksi cacing saluran pencernaan pada sapi potong di peternakan rakyat. <em>Jurnal Parasitologi Veteriner Contoh</em>, 9(2), 77–90. <span class="mono">https://doi.org/10.00000/jpvc.2024.092.077</span></li>
+        <li id="ref-9">Nasir, A., &amp; Panjaitan, T. (2021). <em>Regresi logistik terapan untuk ilmu kesehatan dan veteriner</em>. Penerbit Contoh.</li>
+        <li id="ref-10">Nasution, H., &amp; Kurniawan, D. (2023). Prevalensi nematoda saluran pencernaan pada sapi bali menurut umur dan sistem pemeliharaan. <em>Jurnal Parasitologi Veteriner Contoh</em>, 8(1), 15–28. <span class="mono">https://doi.org/10.00000/jpvc.2023.081.015</span></li>
+        <li id="ref-11">Pratiwi, N., Setiawan, A., &amp; Mahardika, B. (2021). Peran sapi bali dalam peternakan rakyat di Indonesia bagian timur. <em>Jurnal Ilmu Ternak Contoh</em>, 12(3), 201–214. <span class="mono">https://doi.org/10.00000/jitc.2021.123.201</span></li>
+        <li id="ref-12">Rahman, I., &amp; Sari, D. P. (2022). Penentuan besar sampel pada survei prevalensi penyakit hewan. <em>Metodologi Penelitian Veteriner Contoh</em>, 2(1), 20–33. <span class="mono">https://doi.org/10.00000/mpvc.2022.021.020</span></li>
+        <li id="ref-13">Sinaga, H., &amp; Manurung, E. (2024). Resistansi antelmintik pada nematoda sapi dan implikasinya bagi pengendalian. <em>Jurnal Farmakologi Veteriner Contoh</em>, 7(1), 30–45. <span class="mono">https://doi.org/10.00000/jfvc.2024.071.030</span></li>
+        <li id="ref-14">Siregar, T., Dewi, L., &amp; Hasibuan, F. (2022). Dampak infeksi cacing saluran pencernaan terhadap pertumbuhan pedet sapi potong. <em>Jurnal Kesehatan Ternak Contoh</em>, 10(2), 99–112. <span class="mono">https://doi.org/10.00000/jktc.2022.102.099</span></li>
+        <li id="ref-15">Sitepu, E., &amp; Anwar, B. (2020). Nematoda saluran pencernaan ruminansia. Dalam M. Pardede &amp; S. Lumban (Ed.), <em>Parasitologi veteriner</em> (hlm. 203–241). Penerbit Contoh.</li>
+        <li id="ref-16">Tarigan, M., &amp; Pasaribu, R. (2022). Efek pengelompokan dalam survei peternakan dan pengaruhnya pada interval kepercayaan. <em>Jurnal Biostatistika Veteriner Contoh</em>, 5(1), 15–29. <span class="mono">https://doi.org/10.00000/jbvc.2022.051.015</span></li>
+        <li id="ref-17">Utomo, B., Wahyuni, S., &amp; Fauzi, M. (2025). Teknik apung dan identifikasi telur nematoda pada feses ruminansia. <em>Jurnal Diagnostik Veteriner Contoh</em>, 6(1), 40–52. <span class="mono">https://doi.org/10.00000/jdvc.2025.061.040</span></li>
+        <li id="ref-18">Wahyuni, A., Nainggolan, P., &amp; Siahaan, D. (2021). Infeksi <i>Toxocara vitulorum</i> pada pedet sapi bali dan penularan melalui kolostrum. <em>Jurnal Parasitologi Veteriner Contoh</em>, 7(2), 55–68. <span class="mono">https://doi.org/10.00000/jpvc.2021.072.055</span></li>
+      </ol>
+
+      <footer class="screen-footer-note">
+        <span>Jurnal Contoh Riset Indonesia · Vol. 14, No. 2 (2026)</span>
+        <span>Nomor halaman dan kepala halaman muncul otomatis saat dicetak ke PDF. Penomoran bersambung antarartikel dalam nomor ini (artikel ini mulai di halaman 9).</span>
+      </footer>
+    </article>
+
+  </main>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('printButton');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var go = function () { window.print(); };
+        if (document.fonts && document.fonts.ready) { document.fonts.ready.then(go); } else { go(); }
+      });
+    })();
+  </script>
+  <script>
+    /* Tooltip rujukan: menampilkan entri daftar pustaka saat sitasi disorot. Tautan internal tetap berfungsi. */
+    (function () {
+      var tip = document.createElement('div');
+      tip.className = 'ref-tip';
+      tip.id = 'refTip';
+      tip.setAttribute('role', 'tooltip');
+      document.body.appendChild(tip);
+      var showTimer = null, hideTimer = null, current = null;
+
+      function place(el) {
+        var r = el.getBoundingClientRect();
+        var sx = window.pageXOffset, sy = window.pageYOffset;
+        var w = tip.offsetWidth, h = tip.offsetHeight, gap = 8;
+        var left = r.left + sx + r.width / 2 - w / 2;
+        left = Math.max(sx + 8, Math.min(left, sx + document.documentElement.clientWidth - w - 8));
+        var top = r.top + sy - h - gap;
+        if (r.top - h - gap < 60) { top = r.bottom + sy + gap; }
+        tip.style.left = left + 'px';
+        tip.style.top = top + 'px';
+      }
+      function show(el) {
+        var id = (el.getAttribute('href') || '').slice(1);
+        var ref = id && document.getElementById(id);
+        if (!ref) return;
+        clearTimeout(hideTimer);
+        tip.innerHTML = ref.innerHTML;
+        current = el;
+        el.setAttribute('aria-describedby', 'refTip');
+        place(el);
+        tip.classList.add('show');
+      }
+      function hide() {
+        tip.classList.remove('show');
+        if (current) { current.removeAttribute('aria-describedby'); current = null; }
+      }
+      function scheduleHide() { clearTimeout(showTimer); hideTimer = setTimeout(hide, 150); }
+
+      document.querySelectorAll('a.cite[href^="#ref-"]').forEach(function (el) {
+        el.addEventListener('mouseenter', function () { clearTimeout(hideTimer); showTimer = setTimeout(function () { show(el); }, 120); });
+        el.addEventListener('mouseleave', scheduleHide);
+        el.addEventListener('focus', function () { show(el); });
+        el.addEventListener('blur', scheduleHide);
+        el.addEventListener('click', hide);
+      });
+      tip.addEventListener('mouseenter', function () { clearTimeout(hideTimer); });
+      tip.addEventListener('mouseleave', scheduleHide);
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
+      window.addEventListener('scroll', function () { if (current) place(current); }, { passive: true });
+    })();
+  </script>
+</body>
+
+</html>

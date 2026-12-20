@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Otitis eksterna akibat infestasi Otodectes cynotis pada kucing domestik muda: laporan kasus · Jurnal Contoh Riset Indonesia</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================================================
+       1. TOKEN DESAIN
+       Satu keluarga huruf sans (Source Sans 3). Font mono hanya untuk DOI/URL,
+       surel, dan nomor identitas (sertifikat etik, repositori data).
+       ========================================================================= */
+    :root {
+      --font-sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+
+      --ink: #1E293B;
+      --ink-2: #475569;
+      --ink-3: #64748B;
+      --accent: #0F4C81;
+      --tint: #F1F5F9;
+      --rule: #CBD5E1;
+      --rule-soft: #E2E8F0;
+      --desk: #E8ECF1;
+
+      /* Grid: area cetak A4 = 210 - 16 - 17 = 177 mm */
+      --rail-width: 40mm;
+      --rail-gap: 7mm;
+      --main-offset: 47mm;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      background: var(--desk);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 9.5pt;
+      line-height: 1.46;
+      font-variant-numeric: lining-nums;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      letter-spacing: 0;
+    }
+
+    /* =========================================================================
+       2. BILAH ALAT (LAYAR SAJA)
+       ========================================================================= */
+    .screen-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--rule);
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .toolbar-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-badge {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--tint);
+      border-radius: 4px;
+      padding: 3px 8px;
+    }
+
+    .toolbar-hint {
+      font-size: 12.5px;
+      color: var(--ink-2);
+    }
+
+    .btn-print {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+      background: var(--accent);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 16px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+    .btn-print:hover { background: #0A3761; }
+    .btn-print:focus-visible { outline: 3px solid #93B4D6; outline-offset: 2px; }
+
+    /* =========================================================================
+       3. KANVAS A4 DI LAYAR
+       ========================================================================= */
+    .paper-sheet {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 24px auto 48px auto;
+      padding: 15mm 17mm 20mm 16mm;
+      background: #FFFFFF;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.10), 0 2px 6px rgba(15, 23, 42, 0.06);
+      border-radius: 2px;
+    }
+
+    /* =========================================================================
+       4. MASTHEAD, LABEL JENIS ARTIKEL, JUDUL
+       ========================================================================= */
+    .top-bar {
+      height: 2.5pt;
+      background: var(--accent);
+      margin-bottom: 9pt;
+    }
+
+    .masthead {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12pt;
+      padding-bottom: 9pt;
+      border-bottom: 0.75pt solid var(--rule);
+    }
+
+    .journal-brand { display: flex; align-items: center; gap: 9pt; }
+    .journal-mark { width: 28pt; height: 28pt; flex-shrink: 0; }
+    .journal-name { font-size: 10.5pt; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
+    .journal-sub { font-size: 7.8pt; color: var(--ink-2); margin-top: 2pt; }
+
+    .masthead-meta {
+      text-align: right;
+      font-size: 7.8pt;
+      color: var(--ink-2);
+      line-height: 1.45;
+    }
+    .masthead-meta .mono { font-size: 7.2pt; color: var(--accent); }
+
+    /* Label jenis artikel: teks, bukan pil */
+    .kicker-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 12pt 0 5pt 0;
+    }
+
+    .article-type {
+      font-size: 8.4pt;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .oa-flag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4pt;
+      font-size: 7.8pt;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+    .oa-flag svg { width: 9pt; height: 9pt; }
+
+    .title-block { margin-bottom: 13pt; }
+
+    .article-title {
+      font-size: 17.5pt;
+      font-weight: 700;
+      line-height: 1.24;
+      letter-spacing: -0.015em;
+      margin: 0 0 8pt 0;
+    }
+
+    .authors-list {
+      font-size: 9.8pt;
+      font-weight: 600;
+      line-height: 1.45;
+      margin: 0 0 5pt 0;
+    }
+    .author-item { display: inline; white-space: nowrap; }
+    .author-item sup { font-size: 6.8pt; font-weight: 600; color: var(--accent); margin-left: 1pt; }
+
+    .affiliations {
+      font-size: 7.9pt;
+      line-height: 1.42;
+      color: var(--ink-2);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .affiliations li { margin-bottom: 1.5pt; }
+    .affiliations sup { font-weight: 600; color: var(--accent); margin-right: 2.5pt; }
+
+    /* =========================================================================
+       5. BLOK PEMBUKA: METADATA KIRI + ABSTRAK KANAN
+       ========================================================================= */
+    .opening-grid {
+      display: grid;
+      grid-template-columns: var(--rail-width) 1fr;
+      column-gap: var(--rail-gap);
+      padding-top: 11pt;
+      padding-bottom: 12pt;
+      border-top: 1pt solid var(--ink);
+      margin-bottom: 4pt;
+      break-inside: avoid;
+    }
+
+    .meta-sidebar {
+      font-size: 7.6pt;
+      line-height: 1.42;
+      color: var(--ink-2);
+      display: flex;
+      flex-direction: column;
+      gap: 9pt;
+    }
+
+    .meta-group-title {
+      font-size: 6.9pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent);
+      margin: 0 0 2.5pt 0;
+    }
+
+    .meta-history { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 1.5pt 6pt; }
+    .meta-history dt { color: var(--ink-3); }
+    .meta-history dd { margin: 0; font-weight: 500; color: var(--ink); }
+    .meta-text { margin: 0; }
+    .meta-email { font-family: var(--font-mono); font-size: 6.6pt; color: var(--accent); word-break: break-all; }
+
+    .license-note { padding-top: 6pt; border-top: 0.5pt solid var(--rule-soft); }
+    .license-note strong { color: var(--ink); }
+    .fiction-note { color: var(--ink); font-weight: 500; }
+
+    /* Kotak abstrak: dua bahasa dalam satu kotak */
+    .abstract-box, .declarations-grid {
+      background: var(--tint);
+      border-radius: 4px;
+    }
+
+    .abstract-box {
+      padding: 10pt 12pt;
+      display: flex;
+      flex-direction: column;
+      gap: 9pt;
+    }
+    .abstract-box .abs-en { border-top: 0.75pt solid var(--rule); padding-top: 9pt; }
+
+    .abstract-label {
+      font-size: 7.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin: 0 0 4pt 0;
+    }
+
+    .abstract-box p.abs {
+      font-size: 8.4pt;
+      line-height: 1.48;
+      margin: 0 0 5pt 0;
+    }
+    .abstract-box .ri { font-weight: 700; color: var(--ink); }
+
+    .keywords-line { font-size: 7.8pt; line-height: 1.4; color: var(--ink-2); margin: 0; }
+    .keywords-line strong { color: var(--ink); font-weight: 600; }
+
+    /* =========================================================================
+       6. ALUR ISI: KOLOM TEPI 40 mm + KOLOM ISI 130 mm
+       ========================================================================= */
+    .article-body { position: relative; }
+    .prose-col { margin-left: var(--main-offset); }
+
+    .article-body p { margin: 0 0 5.5pt 0; text-align: left; orphans: 3; widows: 3; text-wrap: pretty; }
+
+    a.cite, a.xref { color: var(--accent); text-decoration: none; font-weight: 500; }
+    a.cite:hover, a.xref:hover { text-decoration: underline; }
+
+    /* Heading 1: nomor menggantung di kolom tepi, tanpa garis dan label */
+    h2.sec-h1 {
+      position: relative;
+      margin: 13pt 0 4.5pt var(--main-offset);
+      font-size: 11.8pt;
+      font-weight: 700;
+      line-height: 1.3;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    .sec-num {
+      position: absolute;
+      left: calc(-1 * var(--main-offset));
+      width: var(--rail-width);
+      text-align: right;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    h3.sec-h2 {
+      position: relative;
+      margin: 10pt 0 3.5pt var(--main-offset);
+      font-size: 10.2pt;
+      font-weight: 600;
+      line-height: 1.35;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    h3.sec-h2 .sec-num { color: var(--ink-3); font-weight: 600; }
+
+    h4.sec-h3 {
+      position: relative;
+      margin: 8pt 0 3pt var(--main-offset);
+      font-size: 9.5pt;
+      font-weight: 600;
+      font-style: italic;
+      line-height: 1.35;
+      color: var(--ink-2);
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    h4.sec-h3 .sec-num { color: var(--ink-3); font-weight: 500; font-style: normal; }
+
+    /* =========================================================================
+       7. PERSAMAAN DAN KOTAK INFORMASI
+       ========================================================================= */
+    .equation-block {
+      margin: 8pt 0 8pt var(--main-offset);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10pt;
+      break-inside: avoid;
+    }
+    .equation-block math { font-size: 11pt; margin: 0 auto; }
+    .equation-num { font-size: 9pt; font-weight: 600; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+
+    /* =========================================================================
+       8. TABEL (BOOKTABS) DAN GAMBAR, LEBAR PENUH 177 mm
+       ========================================================================= */
+    .full-span-block { margin: 9pt 0 10pt 0; break-inside: avoid; }
+
+    .table-caption { font-size: 8.4pt; line-height: 1.4; margin: 0 0 5pt 0; }
+    .table-caption strong, figure.sci-figure figcaption strong { color: var(--accent); font-weight: 700; }
+
+    table.booktabs {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8.2pt;
+      line-height: 1.35;
+      font-variant-numeric: tabular-nums lining-nums;
+      border-top: 1.2pt solid var(--ink);
+      border-bottom: 1.2pt solid var(--ink);
+    }
+    table.booktabs thead th {
+      font-weight: 600;
+      text-align: left;
+      padding: 4.5pt 6pt;
+      border-bottom: 0.7pt solid var(--ink);
+      vertical-align: bottom;
+    }
+    table.booktabs th.num, table.booktabs td.num { text-align: right; }
+    table.booktabs tbody td { padding: 3.3pt 6pt; border-bottom: 0.4pt solid var(--rule-soft); }
+    table.booktabs tbody tr:last-child td { border-bottom: none; }
+    table.booktabs tfoot td {
+      padding: 4.5pt 6pt;
+      font-weight: 600;
+      border-top: 0.7pt solid var(--ink);
+    }
+    .photo-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt; }
+    .photo-ph { position: relative; aspect-ratio: 16 / 10; background: #C9D0D9; border-radius: 2pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .photo-tag { position: absolute; top: 5pt; left: 5pt; width: 14pt; height: 14pt; border-radius: 50%; background: #FFFFFF; color: #1E293B; font: 700 8pt/14pt 'Source Sans 3', sans-serif; text-align: center; }
+    .scale-bar { position: absolute; right: 8pt; bottom: 6pt; display: flex; flex-direction: column; align-items: center; color: #FFFFFF; font: 600 7.5pt/1 'Source Sans 3', sans-serif; }
+    .scale-bar i { display: block; width: 36pt; height: 2pt; background: #FFFFFF; margin-bottom: 2pt; }
+    .photo-row + figcaption { margin-top: 6pt; }
+    table.booktabs sup { font-size: 0.75em; font-weight: 600; margin-left: 1pt; display: inline-block; min-width: 1.5em; text-align: left; }
+
+    .table-footnote { font-size: 7.6pt; line-height: 1.4; color: var(--ink-2); margin: 4.5pt 0 0 0 !important; }
+
+    figure.sci-figure { margin: 9pt 0 10pt 0; padding: 8pt 10pt 6pt 10pt; background: #FFFFFF; border: 0.6pt solid var(--rule-soft); border-radius: 3pt; break-inside: avoid; }
+    figure.sci-figure svg { width: 100%; height: auto; display: block; }
+    figure.sci-figure figcaption {
+      font-size: 8.2pt;
+      line-height: 1.42;
+      color: var(--ink-2);
+      margin-top: 5pt;
+      padding-top: 5pt;
+      border-top: 0.5pt solid var(--rule);
+    }
+
+    /* =========================================================================
+       9. PERNYATAAN DAN DAFTAR PUSTAKA
+       ========================================================================= */
+    h2.sec-h1.unnumbered { margin-top: 13pt; }
+
+    .declarations-grid {
+      margin: 5pt 0 10pt var(--main-offset);
+      padding: 8pt 12pt;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7pt 14pt;
+      font-size: 7.9pt;
+      line-height: 1.42;
+      break-inside: avoid;
+    }
+    .decl-item h4 {
+      font-size: 7.1pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin: 0 0 2pt 0;
+    }
+    .decl-item p { margin: 0 !important; color: var(--ink-2); }
+    .decl-item p strong { color: var(--ink); font-weight: 600; }
+    .decl-item.full { grid-column: 1 / -1; }
+
+    .references-list {
+      margin: 6pt 0 8pt var(--main-offset);
+      padding: 0;
+      list-style: none;
+      font-size: 8.2pt;
+      line-height: 1.42;
+    }
+    .references-list li { padding-left: 16pt; text-indent: -16pt; margin-bottom: 2.8pt; break-inside: avoid; }
+    .references-list .mono { font-size: 7.4pt; color: var(--accent); }
+
+    .screen-footer-note {
+      margin-top: 18pt;
+      padding-top: 8pt;
+      border-top: 0.5pt solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      gap: 12pt;
+      font-size: 7.5pt;
+      color: var(--ink-3);
+    }
+
+    /* =========================================================================
+       10. LAYAR KECIL
+       ========================================================================= */
+    @media screen and (max-width: 840px) {
+      .screen-toolbar { padding: 10px 14px; flex-direction: column; align-items: stretch; }
+      .btn-print { justify-content: center; }
+      .paper-sheet { width: auto; min-height: auto; margin: 12px; padding: 20px 18px; }
+      .masthead { flex-direction: column; }
+      .masthead-meta { text-align: left; }
+      .opening-grid { grid-template-columns: 1fr; row-gap: 14pt; }
+      .meta-sidebar { order: 2; padding-top: 10pt; border-top: 0.5pt solid var(--rule-soft); }
+
+      .prose-col, h2.sec-h1, h3.sec-h2, h4.sec-h3, .equation-block,
+      .declarations-grid, .references-list { margin-left: 0; }
+
+      .sec-num { position: static; display: inline-block; width: auto; margin-right: 6pt; text-align: left; }
+      .declarations-grid { grid-template-columns: 1fr; }
+      .table-scroll { overflow-x: auto; }
+      .table-scroll table { min-width: 560px; }
+      .screen-footer-note { flex-direction: column; }
+    }
+
+    /* =========================================================================
+       11. CETAK PDF A4 (kepala dan kaki halaman lewat margin box, Chrome 131+)
+       ========================================================================= */
+    @page {
+      size: A4 portrait;
+      margin: 21mm 17mm 20mm 16mm;
+
+      @top-left {
+        content: "Jurnal Contoh Riset Indonesia  ·  Vol. 14, No. 2 (2026)";
+        font-family: 'Source Sans 3', -apple-system, 'Segoe UI', Arial, sans-serif;
+        font-size: 7.4pt;
+        color: #64748B;
+        vertical-align: bottom;
+        padding-bottom: 8.5mm;
+        background: linear-gradient(#CBD5E1, #CBD5E1) left bottom 5mm / 100% 0.5pt no-repeat;
+      }
+      @top-center {
+        content: "";
+        padding-bottom: 8.5mm;
+        background: linear-gradient(#CBD5E1, #CBD5E1) left bottom 5mm / 100% 0.5pt no-repeat;
+      }
+      @top-right {
+        content: "Lestari dkk.";
+        font-family: 'Source Sans 3', -apple-system, 'Segoe UI', Arial, sans-serif;
+        font-size: 7.4pt;
+        font-style: italic;
+        color: #64748B;
+        vertical-align: bottom;
+        padding-bottom: 8.5mm;
+        background: linear-gradient(#CBD5E1, #CBD5E1) left bottom 5mm / 100% 0.5pt no-repeat;
+      }
+      @bottom-left {
+        content: "DOI: 10.00000/jcri.2026.14.2.003  ·  e-ISSN 0000-0001";
+        font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+        font-size: 6.8pt;
+        color: #64748B;
+        vertical-align: top;
+        padding-top: 8.5mm;
+        background: linear-gradient(#CBD5E1, #CBD5E1) left top 5mm / 100% 0.5pt no-repeat;
+      }
+      @bottom-center {
+        content: "";
+        padding-top: 8.5mm;
+        background: linear-gradient(#CBD5E1, #CBD5E1) left top 5mm / 100% 0.5pt no-repeat;
+      }
+      @bottom-right {
+        content: counter(page);
+        font-family: 'Source Sans 3', -apple-system, 'Segoe UI', Arial, sans-serif;
+        font-size: 7.4pt;
+        font-weight: 600;
+        color: #1E293B;
+        vertical-align: top;
+        padding-top: 8.5mm;
+        background: linear-gradient(#CBD5E1, #CBD5E1) left top 5mm / 100% 0.5pt no-repeat;
+      }
+    }
+
+    @page :first {
+      margin-top: 15mm;
+      @top-left { content: none; background: none; }
+      @top-center { content: none; background: none; }
+      @top-right { content: none; background: none; }
+    }
+
+    /* Penomoran halaman bersambung antarartikel dalam satu nomor: artikel ini mulai di halaman 17 */
+    html { counter-reset: page 16; }
+
+    /* Superskrip dan subskrip tidak mengubah tinggi baris sehingga jarak antarbaris tetap seragam */
+    sup, sub { font-size: 0.75em; line-height: 0; position: relative; vertical-align: baseline; }
+    sup { top: -0.42em; }
+    sub { top: 0.22em; }
+
+    @media print {
+      body { background: #FFFFFF !important; }
+      .screen-toolbar, .screen-footer-note { display: none !important; }
+      .paper-sheet { width: 100%; min-height: auto; margin: 0; padding: 0; box-shadow: none; border-radius: 0; }
+      a.cite, a.xref { color: var(--accent) !important; text-decoration: none !important; }
+    }
+
+    /* =========================================================================
+       12. TOOLTIP RUJUKAN (LAYAR SAJA)
+       Arahkan tetikus atau fokus papan ketik ke sitasi untuk melihat rujukan lengkap.
+       ========================================================================= */
+    .ref-tip {
+      position: absolute;
+      z-index: 200;
+      max-width: 380px;
+      padding: 8px 11px;
+      background: #FFFFFF;
+      color: var(--ink);
+      border: 1px solid var(--rule);
+      border-radius: 5px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      line-height: 1.45;
+      text-align: left;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.12s ease, visibility 0.12s ease;
+    }
+    .ref-tip.show { opacity: 1; visibility: visible; }
+    .ref-tip .mono { display: inline-block; margin-top: 2px; font-size: 11px; color: var(--accent); word-break: break-all; }
+    @media print { .ref-tip { display: none !important; } }
+
+  </style>
+</head>
+<body>
+
+  <!-- Bilah alat pratinjau -->
+  <header class="screen-toolbar" role="banner">
+    <div class="toolbar-info">
+      <span class="toolbar-badge">Pratinjau A4 · 210 × 297 mm</span>
+      <span class="toolbar-hint">Untuk PDF terbaik di Chrome: Margins <strong>Default</strong>, aktifkan <strong>Background graphics</strong>, matikan <strong>Headers and footers</strong> bawaan peramban.</span>
+    </div>
+    <button type="button" class="btn-print" id="printButton">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="6 9 6 2 18 2 18 9"></polyline>
+        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+        <rect x="6" y="14" width="12" height="8"></rect>
+      </svg>
+      Cetak / Simpan PDF
+    </button>
+  </header>
+
+  <main class="paper-sheet" role="main">
+
+    <div class="top-bar" aria-hidden="true"></div>
+
+    <!-- Masthead -->
+    <header class="masthead">
+      <div class="journal-brand">
+        <svg class="journal-mark" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Jurnal Contoh Riset Indonesia">
+          <rect width="40" height="40" rx="6" fill="#0F4C81"/>
+          <text x="20" y="25" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" letter-spacing="0.5">JCRI</text>
+        </svg>
+        <div>
+          <div class="journal-name">Jurnal Contoh Riset Indonesia</div>
+          <div class="journal-sub">e-ISSN 0000-0001 · p-ISSN 0000-0002 · Terbit Berkala Daring</div>
+        </div>
+      </div>
+      <div class="masthead-meta">
+        <div>Volume 14, Nomor 2, Desember 2026</div>
+        <div class="mono">https://doi.org/10.00000/jcri.2026.14.2.003</div>
+      </div>
+    </header>
+
+    <!-- Label jenis artikel di atas judul -->
+    <div class="kicker-row">
+      <span class="article-type">Laporan Kasus</span>
+      <span class="oa-flag">
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="5.5" width="7" height="5.5" rx="1"/><path d="M6.5 5.5V3.6a2.1 2.1 0 0 1 4.2 0V4.5"/></svg>
+        Akses Terbuka
+      </span>
+    </div>
+
+    <!-- Judul, penulis, afiliasi -->
+    <section class="title-block">
+      <h1 class="article-title">Otitis eksterna akibat infestasi <i>Otodectes cynotis</i> pada kucing domestik muda: laporan kasus</h1>
+
+      <p class="authors-list">
+        <span class="author-item">Nadia Lestari<sup>1</sup></span>,
+        <span class="author-item">Hendra Wijaksono<sup>2</sup></span>, dan
+        <span class="author-item">Maya Kusumawati<sup>1,2,*</sup></span>
+      </p>
+
+      <ol class="affiliations">
+        <li><sup>1</sup>Program Pendidikan Profesi Dokter Hewan, Fakultas Kedokteran, Universitas Contoh, Kota A, Indonesia</li>
+        <li><sup>2</sup>Rumah Sakit Hewan Pendidikan Contoh, Kota A, Indonesia</li>
+      </ol>
+    </section>
+
+    <!-- Metadata kiri + abstrak kanan -->
+    <section class="opening-grid">
+      <aside class="meta-sidebar" aria-label="Metadata artikel">
+        <div>
+          <div class="meta-group-title">Riwayat Naskah</div>
+          <dl class="meta-history">
+            <dt>Diterima</dt><dd>12 Okt 2026</dd>
+            <dt>Direvisi</dt><dd>02 Nov 2026</dd>
+            <dt>Disetujui</dt><dd>23 Nov 2026</dd>
+            <dt>Terbit</dt><dd>15 Des 2026</dd>
+          </dl>
+        </div>
+
+        <div>
+          <div class="meta-group-title">Korespondensi</div>
+          <p class="meta-text">
+            <strong>*Maya Kusumawati</strong><br>
+            Universitas Contoh<br>
+            <span class="meta-email">m.kusumawati@contoh.ac.id</span>
+          </p>
+        </div>
+
+        <div>
+          <div class="meta-group-title">Cara Mengutip</div>
+          <p class="meta-text">
+            Lestari, N., Wijaksono, H., &amp; Kusumawati, M. (2026). Otitis eksterna akibat infestasi <i>Otodectes cynotis</i> pada kucing domestik muda: laporan kasus. <i>Jurnal Contoh Riset Indonesia</i>, 14(2), 17–23. <span class="meta-email">https://doi.org/10.00000/jcri.2026.14.2.003</span>
+          </p>
+        </div>
+
+        <div class="license-note">
+          <p class="meta-text"><strong>CC BY 4.0.</strong> Akses terbuka di bawah lisensi Creative Commons Atribusi 4.0 Internasional.</p>
+          <p class="meta-text fiction-note" style="margin-top:4pt">Naskah fiktif untuk contoh pembelajaran. Nama, data, lembaga, dan rujukan tidak nyata dan tidak untuk dikutip sebagai sumber ilmiah.</p>
+        </div>
+      </aside>
+
+      <div class="abstract-box">
+        <div>
+          <h2 class="abstract-label">Abstrak</h2>
+          <p class="abs">
+            <span class="ri">Latar belakang.</span> Otitis eksterna akibat tungau telinga <i>Otodectes cynotis</i> sering ditemukan pada kucing, terutama kucing muda yang berasal dari jalanan.
+            <span class="ri">Penyajian kasus.</span> Seekor kucing domestik jantan berumur delapan bulan dengan bobot badan 2,9 kg dibawa ke rumah sakit hewan dengan keluhan menggaruk telinga dan menggeleng-gelengkan kepala selama dua minggu. Pemeriksaan menemukan kotoran telinga cokelat kehitaman pada kedua telinga, dan pemeriksaan mikroskopis <i>swab</i> telinga menemukan tungau <i>O. cynotis</i> dewasa, nimfa, dan telur. Satu dari dua kucing lain yang serumah membawa tungau tanpa tanda klinis.
+            <span class="ri">Penanganan dan hasil.</span> Liang telinga dibersihkan, dan selamectin topikal (dosis minimum 6 mg/kg) diberikan pada hari ke-0 dan hari ke-30 kepada ketiga kucing. Pruritus tidak lagi teramati dan <i>swab</i> telinga negatif sejak hari ke-14 sampai hari ke-60.
+            <span class="ri">Kesimpulan.</span> Otoskopi dan pemeriksaan mikroskopis <i>swab</i> telinga memungkinkan diagnosis otodektosis di klinik. Hewan serumah perlu diperiksa dan diobati bersamaan, termasuk hewan yang tidak bergejala, untuk mencegah kekambuhan.
+          </p>
+          <p class="keywords-line"><strong>Kata kunci:</strong> otodektosis; <i>Otodectes cynotis</i>; otitis eksterna; kucing; selamectin.</p>
+        </div>
+
+        <div class="abs-en" lang="en">
+          <h2 class="abstract-label">Abstract</h2>
+          <p class="abs">
+            <span class="ri">Background.</span> Otitis externa caused by the ear mite <i>Otodectes cynotis</i> is common in cats, especially young cats originating from the street.
+            <span class="ri">Case presentation.</span> An eight-month-old male domestic cat weighing 2.9 kg was presented to an animal hospital with a two-week history of ear scratching and head shaking. Examination revealed dark brown ear debris in both ears, and microscopic examination of ear swabs revealed adult <i>O. cynotis</i> mites, nymphs, and eggs. One of the two other cats in the household was an asymptomatic carrier.
+            <span class="ri">Management and outcome.</span> The ear canals were cleaned, and topical selamectin (minimum dose 6 mg/kg) was given to all three cats on day 0 and day 30. Pruritus was no longer observed and ear swabs were negative from day 14 to day 60.
+            <span class="ri">Conclusion.</span> Otoscopy and microscopic examination of ear swabs allow the diagnosis of otodectic mange in the clinic. All in-contact animals, including asymptomatic ones, should be examined and treated at the same time to prevent recurrence.
+          </p>
+          <p class="keywords-line"><strong>Keywords:</strong> otodectic mange; <i>Otodectes cynotis</i>; otitis externa; cat; selamectin.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Isi artikel -->
+    <article class="article-body">
+
+      <h2 class="sec-h1" id="sec-1"><span class="sec-num">1</span>Pendahuluan</h2>
+
+      <div class="prose-col">
+        <p>
+          Otodektosis adalah infestasi tungau <i>Otodectes cynotis</i> pada liang telinga luar kucing, anjing, dan beberapa karnivora lain, dan menjadi penyebab otitis eksterna yang sering ditemukan pada kucing, terutama kucing muda dan kucing yang berasal dari jalanan atau penampungan (<a class="cite" href="#ref-14">Ramadhan &amp; Pertiwi, 2022</a>; <a class="cite" href="#ref-15">Sitorus &amp; Nainggolan, 2020</a>). Tungau ini menyelesaikan seluruh siklus hidupnya di tubuh inang dalam waktu sekitar tiga minggu (<a class="cite" href="#ref-17">Tobing &amp; Nababan, 2017</a>) dan menular melalui kontak langsung antarhewan (<a class="cite" href="#ref-4">Gunawan &amp; Setiabudi, 2021</a>).
+        </p>
+        <p>
+          Infestasi ini menimbulkan pruritus (gatal), kebiasaan menggeleng-gelengkan kepala, dan kotoran telinga berwarna cokelat kehitaman. Garukan yang berulang dapat melukai kulit telinga dan membuka jalan bagi infeksi sekunder (<a class="cite" href="#ref-7">Kurniasih &amp; Haryanto, 2022</a>). Pada kasus yang tidak ditangani, komplikasi seperti hematoma aural dan otitis media dapat terjadi (<a class="cite" href="#ref-8">Munthe &amp; Aritonang, 2023</a>).
+        </p>
+        <p>
+          Penanganan otodektosis tampak sederhana, tetapi dua hal sering menentukan hasilnya. Hal pertama ialah diagnosis. Kotoran telinga dan rasa gatal pada otitis akibat tungau serupa dengan otitis akibat ragi, bakteri, atau alergi sehingga diagnosis yang bertumpu pada tanda klinis mudah keliru (<a class="cite" href="#ref-7">Kurniasih &amp; Haryanto, 2022</a>; <a class="cite" href="#ref-3">Girsang &amp; Saragi, 2023</a>). Hal kedua ialah penularan di rumah dengan banyak hewan. Kucing lain di rumah yang sama dapat membawa tungau tanpa tanda klinis (<a class="cite" href="#ref-13">Rajagukguk &amp; Silalahi, 2024</a>) sehingga penularan mudah berulang bila pengobatan terbatas pada hewan yang bergejala (<a class="cite" href="#ref-6">Hutagalung, 2021</a>; <a class="cite" href="#ref-11">Prasetyo dkk., 2025</a>).
+        </p>
+        <p>
+          Kasus ini dilaporkan karena memperlihatkan kedua hal tersebut dalam satu rumah tangga dengan tiga kucing. Dalam laporan ini diuraikan alur diagnosis di klinik, pemeriksaan kucing lain yang serumah, penanganan, dan tindak lanjut selama 60 hari, sebagai contoh praktik di klinik hewan kecil. Laporan disusun mengikuti pedoman CARE (<a class="cite" href="#ref-5">Hidayati &amp; Nugraha, 2020</a>).
+        </p>
+      </div>
+
+      <h2 class="sec-h1" id="sec-2"><span class="sec-num">2</span>Penyajian Kasus</h2>
+
+      <h3 class="sec-h2"><span class="sec-num">2.1</span>Sinyalemen dan anamnesis</h3>
+      <div class="prose-col">
+        <p>
+          Seekor kucing domestik berambut pendek (<i>Felis catus</i>) berwarna abu-abu, jantan, belum dikebiri, berumur delapan bulan, dengan bobot badan 2,9 kg dibawa pemiliknya ke Rumah Sakit Hewan Pendidikan Contoh pada Oktober 2026. Kucing diadopsi dari jalanan tiga minggu sebelumnya, dipelihara di dalam rumah bersama dua kucing lain, dan belum pernah divaksin atau diberi obat cacing maupun obat ektoparasit. Pemilik mengeluhkan kucing sering menggaruk kedua telinga dan menggeleng-gelengkan kepala sejak dua minggu. Pemilik belum memberi obat apa pun untuk keluhan ini. Nafsu makan dan minum normal, dan tidak ada riwayat muntah atau diare. Dua kucing lain di rumah tersebut, yang selanjutnya disebut kucing kontak 1 (betina steril, dua tahun) dan kucing kontak 2 (jantan dikebiri, tiga tahun), tidak menunjukkan tanda klinis. Ketiga kucing tidur di tempat yang sama dan sering saling menjilat. Garis waktu kasus disajikan pada <a class="xref" href="#tab-2">Tabel 2</a>.
+        </p>
+      </div>
+
+      <h3 class="sec-h2"><span class="sec-num">2.2</span>Pemeriksaan klinis dan penunjang</h3>
+      <div class="prose-col">
+        <p>
+          Kucing tampak aktif dan waspada dengan kondisi tubuh 4 dari 9. Seluruh tanda vital berada dalam kisaran normal (<a class="xref" href="#tab-1">Tabel 1</a>). Kedua daun telinga berisi kotoran kering berwarna cokelat kehitaman seperti ampas kopi, dengan ekskoriasi di pangkal daun telinga akibat garukan (<a class="xref" href="#fig-1">Gambar 1A</a>). Palpasi dasar telinga memicu refleks menggaruk dengan kaki belakang. Pemeriksaan otoskopi dilakukan mengikuti pedoman Sulistyo dkk. (<a class="cite" href="#ref-16">2023</a>) dan menunjukkan liang telinga yang sedikit kemerahan dengan eksudat serta membran timpani yang utuh pada kedua telinga.
+        </p>
+        <p>
+          Kotoran telinga diambil dengan kapas lidi, dioleskan pada kaca objek dengan setetes minyak mineral, dan diperiksa di bawah mikroskop dengan perbesaran 40× dan 100×. Seluruh tungau pada sediaan dihitung. Pada kedua telinga ditemukan tungau <i>O. cynotis</i> dewasa, nimfa, dan telur (<a class="xref" href="#fig-1">Gambar 1B</a>), dengan jumlah 14 tungau pada telinga kanan dan 10 pada telinga kiri. Sitologi telinga dengan pewarnaan Diff-Quik tidak menemukan ragi atau bakteri dalam jumlah berlebih (<a class="cite" href="#ref-3">Girsang &amp; Saragi, 2023</a>).
+        </p>
+        <p>
+          Pada hari yang sama, kedua kucing kontak diperiksa dengan cara serupa. Kedua kucing tidak menunjukkan kelainan pada daun maupun liang telinga. Pemeriksaan <i>swab</i> menemukan dua tungau dewasa pada telinga kanan kucing kontak 1, sedangkan sediaan dari kucing kontak 2 negatif.
+        </p>
+      </div>
+
+      <!-- Gambar 1: tempat foto. Ganti elemen div.photo-ph dengan <img src="..." alt="..."> bila foto asli tersedia. -->
+      <figure class="sci-figure" id="fig-1">
+        <div class="photo-row">
+          <div class="photo-ph" role="img" aria-label="Foto telinga kanan kucing pada hari ke-0"><span class="photo-tag">A</span></div>
+          <div class="photo-ph" role="img" aria-label="Foto mikroskopis tungau Otodectes cynotis dewasa"><span class="photo-tag">B</span><span class="scale-bar"><i></i>100 µm</span></div>
+        </div>
+        <figcaption>
+          <strong>Gambar 1.</strong> Temuan pada hari ke-0. <strong>(A)</strong> Telinga kanan dengan kotoran kering cokelat kehitaman seperti ampas kopi dan ekskoriasi di pangkal daun telinga. <strong>(B)</strong> Tungau <i>O. cynotis</i> dewasa pada sediaan <i>swab</i> dengan minyak mineral, perbesaran 100×. Foto fiktif.
+        </figcaption>
+      </figure>
+      <h3 class="sec-h2"><span class="sec-num">2.3</span>Diagnosis dan prognosis</h3>
+      <div class="prose-col">
+        <p>
+          Berdasarkan anamnesis dan tanda klinis, diagnosis banding mencakup otitis eksterna akibat tungau telinga, otitis eksterna akibat ragi atau bakteri, otitis yang berkaitan dengan alergi, dan dermatitis akibat tungau lain (<a class="cite" href="#ref-7">Kurniasih &amp; Haryanto, 2022</a>). Temuan tungau <i>O. cynotis</i> pada <i>swab</i> kedua telinga dan sitologi tanpa ragi atau bakteri berlebih mengarahkan diagnosis pada otitis eksterna bilateral akibat infestasi <i>O. cynotis</i>. Kucing kontak 1 didiagnosis sebagai pembawa <i>O. cynotis</i> tanpa tanda klinis. Prognosis ditetapkan baik (fausta) karena membran timpani utuh dan tidak ada infeksi sekunder.
+        </p>
+      </div>
+
+      <!-- Tabel 1 -->
+      <div class="full-span-block" id="tab-1">
+        <p class="table-caption"><strong>Tabel 1.</strong> Hasil pemeriksaan fisik kucing pada hari ke-0.</p>
+        <div class="table-scroll">
+          <table class="booktabs">
+            <thead>
+              <tr><th>Parameter</th><th>Hasil</th><th>Nilai rujukan</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Kondisi tubuh (skala 1 sampai 9)</td><td>4</td><td>4 sampai 5</td></tr>
+              <tr><td>Suhu rektal</td><td>38,6 °C</td><td>38,1 sampai 39,2 °C</td></tr>
+              <tr><td>Frekuensi jantung</td><td>172 kali/menit</td><td>140 sampai 220 kali/menit</td></tr>
+              <tr><td>Frekuensi napas</td><td>28 kali/menit</td><td>20 sampai 30 kali/menit</td></tr>
+              <tr><td>Waktu pengisian kapiler</td><td>&lt; 2 detik</td><td>&lt; 2 detik</td></tr>
+              <tr><td>Membran mukosa</td><td>Merah muda, lembap</td><td>Merah muda, lembap</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-footnote">Nilai rujukan untuk kucing mengikuti Sulistyo dkk. (2023). Data fiktif.</p>
+      </div>
+      <h3 class="sec-h2"><span class="sec-num">2.4</span>Penanganan dan tindak lanjut</h3>
+      <div class="prose-col">
+        <p>
+          Pada hari ke-0, liang telinga dibersihkan dengan larutan pembersih telinga komersial tanpa antibiotik (berbahan asam salisilat dan propilen glikol) dan kapas untuk melunakkan dan mengangkat kotoran, setelah otoskopi memastikan membran timpani utuh. Satu pipet selamectin topikal untuk kucing berbobot 2,6 sampai 7,5 kg (45 mg selamectin; setara 15,5 mg/kg, di atas dosis minimum 6 mg/kg) dioleskan pada kulit tengkuk dan diulang pada hari ke-30 sesuai formularium (<a class="cite" href="#ref-10">Perhimpunan Dokter Hewan Contoh, 2022</a>; <a class="cite" href="#ref-1">Anwar dkk., 2024</a>). Antibiotik dan antijamur tidak diberikan karena sitologi tidak menunjukkan infeksi sekunder. Kedua kucing kontak diberi selamectin dengan dosis sesuai bobot badan pada hari ke-0 dan hari ke-30. Pemilik diminta mencuci alas tidur kucing dengan air panas dan membersihkan karpet serta tempat tidur dengan penyedot debu dua kali seminggu selama empat minggu (<a class="cite" href="#ref-11">Prasetyo dkk., 2025</a>). Pemilik juga dianjurkan melengkapi vaksinasi dan pemberian obat cacing setelah kucing sembuh.
+        </p>
+        <p>
+          Kucing diperiksa ulang pada hari ke-7, 14, 30, dan 60 (<a class="xref" href="#tab-2">Tabel 2</a>; <a class="xref" href="#fig-2">Gambar 2</a>). Skor pruritus ditetapkan oleh dokter hewan pemeriksa (HW) berdasarkan pengamatan selama pemeriksaan dan keterangan pemilik tentang frekuensi menggaruk dalam 24 jam terakhir. Pada hari ke-7, skor pruritus turun dari 3 menjadi 1 dan jumlah tungau menurun menjadi 3 pada telinga kanan dan 1 pada telinga kiri. Pada hari ke-14, kucing tidak lagi menggaruk telinga, liang telinga tampak bersih, dan <i>swab</i> kedua telinga negatif. Hasil negatif bertahan pada hari ke-30 dan ke-60, dan ekskoriasi sembuh. <i>Swab</i> telinga kedua kucing kontak negatif pada hari ke-14 dan ke-30. Tidak ditemukan efek samping pada ketiga kucing selama pengobatan. Menurut keterangan pemilik, anjuran pembersihan lingkungan dijalankan sesuai jadwal.
+        </p>
+      </div>
+
+      <h3 class="sec-h2"><span class="sec-num">2.5</span>Perspektif pemilik</h3>
+      <div class="prose-col">
+        <p>
+          Pada pemeriksaan hari ke-60, pemilik menyampaikan bahwa kucing tampak lebih tenang, tidak lagi menggeleng-gelengkan kepala, dan tidur lebih nyenyak. Pemilik mengaku semula tidak menyangka kedua kucing lain perlu diobati karena keduanya tampak sehat. Penjelasan tentang kucing pembawa tanpa gejala membuat pemilik bersedia mengobati ketiga kucing dan menjalankan pembersihan lingkungan.
+        </p>
+      </div>
+
+      <!-- Tabel 2 -->
+      <div class="full-span-block" id="tab-2">
+        <p class="table-caption"><strong>Tabel 2.</strong> Garis waktu kasus, perkembangan klinis, dan hasil <i>swab</i> telinga.</p>
+        <div class="table-scroll">
+          <table class="booktabs">
+            <thead>
+              <tr><th>Hari</th><th>Skor pruritus</th><th>Temuan klinis</th><th>Tungau (kanan/kiri)</th><th>Tindakan</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>−21</td><td>–</td><td>Diadopsi dari jalanan, belum pernah diberi obat ektoparasit</td><td>–</td><td>–</td></tr>
+              <tr><td>−14</td><td>–</td><td>Mulai menggaruk telinga dan menggeleng-gelengkan kepala</td><td>–</td><td>–</td></tr>
+              <tr><td>0</td><td>3</td><td>Kotoran cokelat kehitaman, ekskoriasi; kucing kontak 1 pembawa (2/0), kucing kontak 2 negatif</td><td>14/10</td><td>Pembersihan telinga, selamectin dosis pertama untuk ketiga kucing</td></tr>
+              <tr><td>7</td><td>1</td><td>Kotoran berkurang, ekskoriasi mengering</td><td>3/1</td><td>Pembersihan telinga</td></tr>
+              <tr><td>14</td><td>0</td><td>Liang telinga bersih, tidak menggaruk; <i>swab</i> kedua kucing kontak negatif</td><td>0/0</td><td>–</td></tr>
+              <tr><td>30</td><td>0</td><td>Tidak ada keluhan; <i>swab</i> kedua kucing kontak negatif</td><td>0/0</td><td>Selamectin dosis kedua untuk ketiga kucing</td></tr>
+              <tr><td>60</td><td>0</td><td>Tidak ada kekambuhan</td><td>0/0</td><td>–</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-footnote">Hari dihitung dari kunjungan pertama ke rumah sakit hewan (hari ke-0). Skor pruritus ditetapkan dokter hewan dari pengamatan dan keterangan pemilik: 0, tidak ada; 1, ringan (menggaruk sesekali); 2, sedang; 3, berat (menggaruk hampir terus-menerus). Jumlah tungau dihitung seluruhnya pada satu sediaan <i>swab</i> untuk tiap telinga. Data fiktif.</p>
+      </div>
+      <!-- Gambar 2 -->
+      <figure class="sci-figure" id="fig-2">
+<svg viewBox="0 0 680 186" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Grafik dua panel: skor pruritus dan jumlah tungau per sediaan swab telinga pada hari ke-0, 7, 14, 30, dan 60">
+<defs><style>.pt{font:700 11.5px 'Source Sans 3',sans-serif;fill:#1E293B}.al{font:600 10.5px 'Source Sans 3',sans-serif;fill:#475569}.tk{font:400 10px 'Source Sans 3',sans-serif;fill:#475569}.lb{font:400 10.5px 'Source Sans 3',sans-serif;fill:#1E293B}.gr{stroke:#E2E8F0;stroke-width:.75}.ax{stroke:#94A3B8;stroke-width:1}</style></defs>
+<text x="12" y="16" class="pt">A. Skor pruritus</text>
+<line x1="62" y1="140.0" x2="322" y2="140.0" class="gr"/><text x="56" y="143.5" text-anchor="end" class="tk">0</text>
+<line x1="62" y1="106.7" x2="322" y2="106.7" class="gr"/><text x="56" y="110.2" text-anchor="end" class="tk">1</text>
+<line x1="62" y1="73.3" x2="322" y2="73.3" class="gr"/><text x="56" y="76.8" text-anchor="end" class="tk">2</text>
+<line x1="62" y1="40.0" x2="322" y2="40.0" class="gr"/><text x="56" y="43.5" text-anchor="end" class="tk">3</text>
+<line x1="62" y1="40" x2="62" y2="140" class="ax"/><line x1="62" y1="140" x2="322" y2="140" class="ax"/>
+<line x1="62.0" y1="140" x2="62.0" y2="144" class="ax"/><text x="62.0" y="156" text-anchor="middle" class="tk">0</text>
+<line x1="92.3" y1="140" x2="92.3" y2="144" class="ax"/><text x="92.3" y="156" text-anchor="middle" class="tk">7</text>
+<line x1="122.7" y1="140" x2="122.7" y2="144" class="ax"/><text x="122.7" y="156" text-anchor="middle" class="tk">14</text>
+<line x1="192.0" y1="140" x2="192.0" y2="144" class="ax"/><text x="192.0" y="156" text-anchor="middle" class="tk">30</text>
+<line x1="322.0" y1="140" x2="322.0" y2="144" class="ax"/><text x="322.0" y="156" text-anchor="middle" class="tk">60</text>
+<text x="192.0" y="173" text-anchor="middle" class="al">Hari pengamatan</text>
+<text x="16" y="90" text-anchor="middle" transform="rotate(-90 16 90)" class="al">Skor pruritus (0 sampai 3)</text>
+<line x1="62.0" y1="36" x2="62.0" y2="140" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="192.0" y1="36" x2="192.0" y2="140" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="65.0" y="31" text-anchor="start" class="lb">Selamectin</text>
+<text x="192.0" y="31" text-anchor="middle" class="lb">Selamectin</text>
+<polyline points="62.0,40.0 92.3,106.7 122.7,140.0 192.0,140.0 322.0,140.0" fill="none" stroke="#0072B2" stroke-width="1.8"/>
+<circle cx="62.0" cy="40.0" r="4" fill="#0072B2" stroke="#FFFFFF" stroke-width="1"/>
+<circle cx="92.3" cy="106.7" r="4" fill="#0072B2" stroke="#FFFFFF" stroke-width="1"/>
+<circle cx="122.7" cy="140.0" r="4" fill="#0072B2" stroke="#FFFFFF" stroke-width="1"/>
+<circle cx="192.0" cy="140.0" r="4" fill="#0072B2" stroke="#FFFFFF" stroke-width="1"/>
+<circle cx="322.0" cy="140.0" r="4" fill="#0072B2" stroke="#FFFFFF" stroke-width="1"/>
+<text x="358" y="16" class="pt">B. Jumlah tungau pada swab telinga</text>
+<line x1="418" y1="140.0" x2="664" y2="140.0" class="gr"/><text x="412" y="143.5" text-anchor="end" class="tk">0</text>
+<line x1="418" y1="115.0" x2="664" y2="115.0" class="gr"/><text x="412" y="118.5" text-anchor="end" class="tk">4</text>
+<line x1="418" y1="90.0" x2="664" y2="90.0" class="gr"/><text x="412" y="93.5" text-anchor="end" class="tk">8</text>
+<line x1="418" y1="65.0" x2="664" y2="65.0" class="gr"/><text x="412" y="68.5" text-anchor="end" class="tk">12</text>
+<line x1="418" y1="40.0" x2="664" y2="40.0" class="gr"/><text x="412" y="43.5" text-anchor="end" class="tk">16</text>
+<line x1="418" y1="40" x2="418" y2="140" class="ax"/><line x1="418" y1="140" x2="664" y2="140" class="ax"/>
+<line x1="418.0" y1="140" x2="418.0" y2="144" class="ax"/><text x="418.0" y="156" text-anchor="middle" class="tk">0</text>
+<line x1="446.7" y1="140" x2="446.7" y2="144" class="ax"/><text x="446.7" y="156" text-anchor="middle" class="tk">7</text>
+<line x1="475.4" y1="140" x2="475.4" y2="144" class="ax"/><text x="475.4" y="156" text-anchor="middle" class="tk">14</text>
+<line x1="541.0" y1="140" x2="541.0" y2="144" class="ax"/><text x="541.0" y="156" text-anchor="middle" class="tk">30</text>
+<line x1="664.0" y1="140" x2="664.0" y2="144" class="ax"/><text x="664.0" y="156" text-anchor="middle" class="tk">60</text>
+<text x="541.0" y="173" text-anchor="middle" class="al">Hari pengamatan</text>
+<text x="366" y="90" text-anchor="middle" transform="rotate(-90 366 90)" class="al">Tungau per sediaan</text>
+<line x1="418.0" y1="36" x2="418.0" y2="140" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3 3"/>
+<line x1="541.0" y1="36" x2="541.0" y2="140" stroke="#94A3B8" stroke-width="1" stroke-dasharray="3 3"/>
+<polyline points="418.0,52.5 446.7,121.2 475.4,140.0 541.0,140.0 664.0,140.0" fill="none" stroke="#0072B2" stroke-width="1.8"/>
+<polyline points="418.0,77.5 446.7,133.8 475.4,140.0 541.0,140.0 664.0,140.0" fill="none" stroke="#C77700" stroke-width="1.8" stroke-dasharray="5 3"/>
+<circle cx="418.0" cy="52.5" r="4" fill="#0072B2" stroke="#FFFFFF" stroke-width="1"/>
+<circle cx="446.7" cy="121.2" r="4" fill="#0072B2" stroke="#FFFFFF" stroke-width="1"/>
+<circle cx="475.4" cy="140.0" r="4" fill="#0072B2" stroke="#FFFFFF" stroke-width="1"/>
+<circle cx="541.0" cy="140.0" r="4" fill="#0072B2" stroke="#FFFFFF" stroke-width="1"/>
+<circle cx="664.0" cy="140.0" r="4" fill="#0072B2" stroke="#FFFFFF" stroke-width="1"/>
+<rect x="414.2" y="73.7" width="7.6" height="7.6" fill="#C77700" stroke="#FFFFFF" stroke-width="1"/>
+<rect x="442.9" y="129.9" width="7.6" height="7.6" fill="#C77700" stroke="#FFFFFF" stroke-width="1"/>
+<rect x="471.6" y="136.2" width="7.6" height="7.6" fill="#C77700" stroke="#FFFFFF" stroke-width="1"/>
+<rect x="537.2" y="136.2" width="7.6" height="7.6" fill="#C77700" stroke="#FFFFFF" stroke-width="1"/>
+<rect x="660.2" y="136.2" width="7.6" height="7.6" fill="#C77700" stroke="#FFFFFF" stroke-width="1"/>
+<line x1="520" y1="36" x2="540" y2="36" stroke="#0072B2" stroke-width="1.8"/><circle cx="530" cy="36" r="4" fill="#0072B2"/><text x="546" y="39.5" class="lb">Telinga kanan</text>
+<line x1="520" y1="52" x2="540" y2="52" stroke="#C77700" stroke-width="1.8" stroke-dasharray="5 3"/><rect x="526.2" y="48.2" width="7.6" height="7.6" fill="#C77700"/><text x="546" y="55.5" class="lb">Telinga kiri</text>
+</svg>
+        <figcaption>
+          <strong>Gambar 2.</strong> Perkembangan kasus selama 60 hari. <strong>(A)</strong> Skor pruritus. <strong>(B)</strong> Jumlah tungau <i>O. cynotis</i> pada <i>swab</i> telinga kanan dan kiri. Garis putus-putus vertikal menandai pemberian selamectin (hari ke-0 dan hari ke-30). Data fiktif.
+        </figcaption>
+      </figure>
+      <h2 class="sec-h1" id="sec-3"><span class="sec-num">3</span>Pembahasan</h2>
+
+      <div class="prose-col">
+        <p>
+          Tanda klinis berupa pruritus, kebiasaan menggeleng, dan kotoran cokelat kehitaman seperti ampas kopi pada kasus ini khas untuk otodektosis, dan identifikasi tungau memastikan diagnosisnya (<a class="cite" href="#ref-4">Gunawan &amp; Setiabudi, 2021</a>). Respons yang tuntas terhadap pengobatan antitungau juga mendukung diagnosis ini. Pemeriksaan <i>swab</i> dengan minyak mineral mudah dan murah sehingga dapat dilakukan di klinik tanpa peralatan khusus.
+        </p>
+        <p>
+          Sitologi telinga pada kasus ini tidak menemukan ragi atau bakteri dalam jumlah berlebih sehingga infeksi sekunder dapat disingkirkan dan antibiotik serta antijamur tidak diperlukan. Pemeriksaan sitologi membantu membedakan otitis akibat tungau dari otitis akibat ragi dan bakteri (<a class="cite" href="#ref-3">Girsang &amp; Saragi, 2023</a>), sedangkan otoskopi memastikan membran timpani utuh sebelum pembersih telinga dipakai (<a class="cite" href="#ref-12">Purnomo &amp; Sembiring, 2019</a>; <a class="cite" href="#ref-16">Sulistyo dkk., 2023</a>).
+        </p>
+        <p>
+          Beberapa faktor pada kasus ini sesuai dengan yang dilaporkan sebelumnya: kucing berumur muda, berasal dari jalanan, belum pernah mendapat obat ektoparasit, dan berkontak dengan kucing lain (<a class="cite" href="#ref-14">Ramadhan &amp; Pertiwi, 2022</a>). Temuan tungau pada kucing kontak 1 yang tidak bergejala sesuai dengan laporan bahwa kucing serumah dapat menjadi pembawa tanpa tanda klinis (<a class="cite" href="#ref-13">Rajagukguk &amp; Silalahi, 2024</a>). Seandainya pengobatan terbatas pada kucing yang bergejala, kucing kontak 1 dapat menulari kembali kucing yang sudah sembuh. Temuan ini mendukung anjuran untuk memeriksa dan mengobati seluruh hewan serumah secara bersamaan (<a class="cite" href="#ref-11">Prasetyo dkk., 2025</a>). Urutan penularan di antara ketiga kucing tidak dapat dipastikan, tetapi riwayat adopsi dari jalanan tiga minggu sebelumnya mengarah pada kucing kasus sebagai sumber awal.
+        </p>
+        <p>
+          Selamectin topikal menghilangkan tungau dalam 14 hari, sejalan dengan laporan efikasi sebelumnya (<a class="cite" href="#ref-1">Anwar dkk., 2024</a>). Obat ini diserap melalui kulit tengkuk sehingga tidak perlu dimasukkan ke liang telinga yang sedang meradang. Tidak ditemukan efek samping pada ketiga kucing, sejalan dengan laporan keamanan selamectin topikal pada kucing muda (<a class="cite" href="#ref-2">Ginting dkk., 2022</a>). Sediaan dalam pipet berdosis tetap menghasilkan dosis 15,5 mg/kg pada kucing ini, masih dalam rentang yang dianjurkan untuk kucing berbobot 2,6 sampai 7,5 kg (<a class="cite" href="#ref-10">Perhimpunan Dokter Hewan Contoh, 2022</a>).
+        </p>
+        <p>
+          Selamectin tidak membunuh telur tungau. Siklus hidup tungau berlangsung sekitar tiga minggu (<a class="cite" href="#ref-17">Tobing &amp; Nababan, 2017</a>) sehingga dosis kedua pada hari ke-30, sesuai interval dalam formularium, membantu memastikan tungau yang menetas setelah dosis pertama ikut terbasmi. Pembersihan telinga mengangkat kotoran dan tungau secara fisik (<a class="cite" href="#ref-12">Purnomo &amp; Sembiring, 2019</a>), sedangkan pencucian alas tidur dan penyedotan debu mengurangi telur dan tungau di lingkungan (<a class="cite" href="#ref-11">Prasetyo dkk., 2025</a>).
+        </p>
+        <p>
+          Kasus ini memberi tiga pesan praktis bagi klinik. Otoskopi dan pemeriksaan <i>swab</i> sebaiknya dilakukan pada setiap kucing dengan keluhan telinga. Hewan serumah perlu diperiksa dan diobati bersamaan, termasuk hewan yang tidak bergejala. Pemilik perlu diberi penjelasan tentang kebersihan lingkungan dan alasan pengulangan dosis supaya kekambuhan dapat dicegah.
+        </p>
+        <p>
+          Kekuatan laporan ini terletak pada konfirmasi diagnosis secara mikroskopis, pemeriksaan seluruh kucing serumah, dan tindak lanjut parasitologis sampai hari ke-60. Laporan ini juga memiliki keterbatasan. Kasus ini melibatkan satu hewan tanpa kelompok pembanding sehingga hasilnya tidak dapat dipakai untuk menilai efikasi terapi secara umum. Pemeriksaan satu sediaan <i>swab</i> per telinga dapat melewatkan infestasi ringan sehingga hasil negatif pada kucing kontak 2 tidak sepenuhnya menyingkirkan infestasi. Skor pruritus bersifat subjektif, kultur bakteri maupun jamur tidak dilakukan, dan masa pengamatan terbatas pada 60 hari. Pemeriksaan hematologi serta uji FeLV dan FIV juga tidak dilakukan atas pertimbangan biaya dari pemilik, padahal pemeriksaan tersebut dianjurkan pada kucing yang berasal dari jalanan (<a class="cite" href="#ref-9">Napitupulu &amp; Gultom, 2021</a>).
+        </p>
+      </div>
+
+      <h2 class="sec-h1" id="sec-4"><span class="sec-num">4</span>Kesimpulan</h2>
+      <div class="prose-col">
+        <p>
+          Otodektosis perlu dipertimbangkan pada kucing dengan pruritus telinga dan kotoran cokelat kehitaman, terutama kucing muda yang baru diadopsi dari jalanan. Otoskopi dan pemeriksaan mikroskopis <i>swab</i> telinga memungkinkan penegakan diagnosis di klinik. Pemeriksaan kucing serumah menemukan satu pembawa tanpa gejala. Pembersihan telinga, selamectin topikal, dan pengobatan seluruh hewan serumah menghasilkan kesembuhan klinis dan parasitologis tanpa kekambuhan sampai hari ke-60.
+        </p>
+      </div>
+
+      <h2 class="sec-h1 unnumbered" id="sec-decl">Pernyataan</h2>
+
+      <section class="declarations-grid" aria-label="Pernyataan penulis">
+        <div class="decl-item full">
+          <h4>Kontribusi penulis (CRediT)</h4>
+          <p><strong>NL:</strong> investigasi, kurasi data, visualisasi, penulisan draf awal. <strong>HW:</strong> supervisi klinis, validasi, sumber daya. <strong>MK:</strong> konseptualisasi, supervisi, penulisan (tinjauan dan penyuntingan).</p>
+        </div>
+        <div class="decl-item">
+          <h4>Pendanaan</h4>
+          <p>Laporan ini tidak menerima pendanaan khusus dari lembaga mana pun.</p>
+        </div>
+        <div class="decl-item">
+          <h4>Konflik kepentingan</h4>
+          <p>Para penulis menyatakan tidak memiliki konflik kepentingan finansial maupun nonfinansial.</p>
+        </div>
+        <div class="decl-item">
+          <h4>Persetujuan pemilik dan etik</h4>
+          <p>Seluruh tindakan merupakan bagian dari pelayanan klinis rutin. Pemilik hewan memberikan persetujuan tertulis untuk tindakan medis dan untuk publikasi laporan ini.</p>
+        </div>
+        <div class="decl-item">
+          <h4>Ketersediaan data</h4>
+          <p>Seluruh data kasus disajikan dalam artikel ini.</p>
+        </div>
+        <div class="decl-item">
+          <h4>Penggunaan kecerdasan buatan generatif</h4>
+          <p>Kecerdasan buatan generatif digunakan untuk merapikan tata bahasa. Seluruh isi naskah telah diperiksa dan menjadi tanggung jawab penulis.</p>
+        </div>
+        <div class="decl-item">
+          <h4>Ucapan terima kasih</h4>
+          <p>Penulis berterima kasih kepada pemilik kucing dan seluruh staf Rumah Sakit Hewan Pendidikan Contoh atas bantuannya.</p>
+        </div>
+      </section>
+
+      <h2 class="sec-h1 unnumbered" id="sec-ref">Daftar Pustaka</h2>
+
+      <ol class="references-list">
+        <li id="ref-1">Anwar, F., Susanti, R., &amp; Pohan, A. (2024). Efikasi selamectin topikal terhadap infestasi <em>Otodectes cynotis</em> pada kucing. <em>Jurnal Farmakologi Veteriner Contoh</em>, 7(2), 55–67. <span class="mono">https://doi.org/10.00000/jfvc.2024.072.055</span></li>
+        <li id="ref-2">Ginting, W., Surbakti, E., &amp; Marbun, H. (2022). Keamanan dan efikasi selamectin topikal pada kucing muda. <em>Jurnal Farmakologi Veteriner Contoh</em>, 5(2), 71–83. <span class="mono">https://doi.org/10.00000/jfvc.2022.052.071</span></li>
+        <li id="ref-3">Girsang, P., &amp; Saragi, D. (2023). Sitologi telinga untuk membedakan otitis eksterna akibat tungau, ragi, dan bakteri pada kucing. <em>Jurnal Diagnostik Veteriner Contoh</em>, 4(2), 61–74. <span class="mono">https://doi.org/10.00000/jdvc.2023.042.061</span></li>
+        <li id="ref-4">Gunawan, D., &amp; Setiabudi, R. (2021). Otodektosis pada kucing dan anjing: biologi tungau, tanda klinis, dan penularan. <em>Jurnal Kedokteran Hewan Kecil Contoh</em>, 6(1), 9–21. <span class="mono">https://doi.org/10.00000/jkhk.2021.061.009</span></li>
+        <li id="ref-5">Hidayati, N., &amp; Nugraha, A. (2020). Penerapan pedoman CARE dalam pelaporan kasus klinis veteriner. <em>Jurnal Epidemiologi Veteriner Contoh</em>, 5(2), 30–41. <span class="mono">https://doi.org/10.00000/jevc.2020.052.030</span></li>
+        <li id="ref-6">Hutagalung, B. (2021). Pengendalian penyakit menular di penampungan dan rumah tangga multihewan. Dalam D. Sinurat &amp; P. Lubis (Ed.), <em>Kedokteran penampungan hewan</em> (hlm. 88–115). Penerbit Contoh.</li>
+        <li id="ref-7">Kurniasih, E., &amp; Haryanto, B. (2022). Diagnosis banding otitis eksterna pada kucing: tungau, bakteri, dan jamur. <em>Jurnal Kedokteran Hewan Kecil Contoh</em>, 7(2), 88–101. <span class="mono">https://doi.org/10.00000/jkhk.2022.072.088</span></li>
+        <li id="ref-8">Munthe, L., &amp; Aritonang, B. (2023). Komplikasi infestasi tungau telinga yang tidak ditangani: hematoma aural dan otitis media. <em>Jurnal Kedokteran Hewan Kecil Contoh</em>, 8(2), 102–115. <span class="mono">https://doi.org/10.00000/jkhk.2023.082.102</span></li>
+        <li id="ref-9">Napitupulu, R., &amp; Gultom, S. (2021). Prevalensi infeksi FeLV dan FIV pada kucing jalanan dan implikasinya bagi pemeriksaan penunjang. <em>Jurnal Penyakit Menular Hewan Contoh</em>, 3(1), 9–22. <span class="mono">https://doi.org/10.00000/jpmh.2021.031.009</span></li>
+        <li id="ref-10">Perhimpunan Dokter Hewan Contoh. (2022). <em>Formularium obat hewan kecil</em> (edisi ke-4). Perhimpunan Dokter Hewan Contoh.</li>
+        <li id="ref-11">Prasetyo, H., Wulandari, T., &amp; Siahaan, M. (2025). Pengendalian infestasi tungau telinga pada rumah tangga dengan banyak hewan peliharaan. <em>Jurnal Kesehatan Hewan Kesayangan Contoh</em>, 3(1), 14–26. <span class="mono">https://doi.org/10.00000/jkhk.2025.031.014</span></li>
+        <li id="ref-12">Purnomo, A., &amp; Sembiring, T. (2019). Penyakit telinga pada anjing dan kucing. Dalam H. Siahaan (Ed.), <em>Dermatologi dan otologi hewan kecil</em> (hlm. 301–338). Penerbit Contoh.</li>
+        <li id="ref-13">Rajagukguk, T., &amp; Silalahi, N. (2024). Kucing pembawa tungau telinga tanpa gejala klinis di penampungan: prevalensi dan implikasinya. <em>Jurnal Parasitologi Veteriner Contoh</em>, 10(1), 22–35. <span class="mono">https://doi.org/10.00000/jpvc.2024.101.022</span></li>
+        <li id="ref-14">Ramadhan, I., &amp; Pertiwi, S. (2022). Prevalensi tungau telinga pada kucing domestik yang dibawa ke klinik hewan. <em>Jurnal Parasitologi Veteriner Contoh</em>, 9(1), 40–52. <span class="mono">https://doi.org/10.00000/jpvc.2022.091.040</span></li>
+        <li id="ref-15">Sitorus, J., &amp; Nainggolan, M. (2020). Otitis eksterna sekunder akibat infestasi tungau telinga pada kucing: kajian retrospektif di klinik hewan. <em>Jurnal Kedokteran Hewan Kecil Contoh</em>, 5(2), 44–57. <span class="mono">https://doi.org/10.00000/jkhk.2020.052.044</span></li>
+        <li id="ref-16">Sulistyo, A., Maharani, D., &amp; Tampubolon, R. (2023). Pedoman pemeriksaan klinis dan otoskopi pada hewan kecil. <em>Jurnal Kedokteran Hewan Kecil Contoh</em>, 8(1), 1–15. <span class="mono">https://doi.org/10.00000/jkhk.2023.081.001</span></li>
+        <li id="ref-17">Tobing, R., &amp; Nababan, S. (2017). <em>Parasitologi veteriner hewan kecil: arthropoda dan protozoa</em> (edisi ke-2). Penerbit Contoh.</li>
+      </ol>
+
+      <footer class="screen-footer-note">
+        <span>Jurnal Contoh Riset Indonesia · Vol. 14, No. 2 (2026)</span>
+        <span>Nomor halaman dan kepala halaman muncul otomatis saat dicetak ke PDF. Penomoran bersambung antarartikel dalam nomor ini (artikel ini mulai di halaman 17).</span>
+      </footer>
+    </article>
+
+  </main>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('printButton');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var go = function () { window.print(); };
+        if (document.fonts && document.fonts.ready) { document.fonts.ready.then(go); } else { go(); }
+      });
+    })();
+  </script>
+  <script>
+    /* Tooltip rujukan: menampilkan entri daftar pustaka saat sitasi disorot. Tautan internal tetap berfungsi. */
+    (function () {
+      var tip = document.createElement('div');
+      tip.className = 'ref-tip';
+      tip.id = 'refTip';
+      tip.setAttribute('role', 'tooltip');
+      document.body.appendChild(tip);
+      var showTimer = null, hideTimer = null, current = null;
+
+      function place(el) {
+        var r = el.getBoundingClientRect();
+        var sx = window.pageXOffset, sy = window.pageYOffset;
+        var w = tip.offsetWidth, h = tip.offsetHeight, gap = 8;
+        var left = r.left + sx + r.width / 2 - w / 2;
+        left = Math.max(sx + 8, Math.min(left, sx + document.documentElement.clientWidth - w - 8));
+        var top = r.top + sy - h - gap;
+        if (r.top - h - gap < 60) { top = r.bottom + sy + gap; }
+        tip.style.left = left + 'px';
+        tip.style.top = top + 'px';
+      }
+      function show(el) {
+        var id = (el.getAttribute('href') || '').slice(1);
+        var ref = id && document.getElementById(id);
+        if (!ref) return;
+        clearTimeout(hideTimer);
+        tip.innerHTML = ref.innerHTML;
+        current = el;
+        el.setAttribute('aria-describedby', 'refTip');
+        place(el);
+        tip.classList.add('show');
+      }
+      function hide() {
+        tip.classList.remove('show');
+        if (current) { current.removeAttribute('aria-describedby'); current = null; }
+      }
+      function scheduleHide() { clearTimeout(showTimer); hideTimer = setTimeout(hide, 150); }
+
+      document.querySelectorAll('a.cite[href^="#ref-"]').forEach(function (el) {
+        el.addEventListener('mouseenter', function () { clearTimeout(hideTimer); showTimer = setTimeout(function () { show(el); }, 120); });
+        el.addEventListener('mouseleave', scheduleHide);
+        el.addEventListener('focus', function () { show(el); });
+        el.addEventListener('blur', scheduleHide);
+        el.addEventListener('click', hide);
+      });
+      tip.addEventListener('mouseenter', function () { clearTimeout(hideTimer); });
+      tip.addEventListener('mouseleave', scheduleHide);
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
+      window.addEventListener('scroll', function () { if (current) place(current); }, { passive: true });
+    })();
+  </script>
+</body>
+
+</html>

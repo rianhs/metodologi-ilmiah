@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pengaruh suplementasi probiotik terhadap pertambahan bobot badan mencit jantan · Jurnal Contoh Riset Indonesia</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================================================================
+       1. TOKEN DESAIN
+       Satu keluarga huruf sans (Source Sans 3). Font mono hanya untuk DOI/URL,
+       surel, dan nomor identitas (sertifikat etik, repositori data).
+       ========================================================================= */
+    :root {
+      --font-sans: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+
+      --ink: #1E293B;
+      --ink-2: #475569;
+      --ink-3: #64748B;
+      --accent: #0F4C81;
+      --tint: #F1F5F9;
+      --rule: #CBD5E1;
+      --rule-soft: #E2E8F0;
+      --desk: #E8ECF1;
+
+      /* Grid: area cetak A4 = 210 - 16 - 17 = 177 mm */
+      --rail-width: 40mm;
+      --rail-gap: 7mm;
+      --main-offset: 47mm;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      margin: 0;
+      background: var(--desk);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 9.5pt;
+      line-height: 1.46;
+      font-variant-numeric: lining-nums;
+      print-color-adjust: exact;
+      -webkit-print-color-adjust: exact;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+      font-size: 0.86em;
+      letter-spacing: 0;
+    }
+
+    /* =========================================================================
+       2. BILAH ALAT (LAYAR SAJA)
+       ========================================================================= */
+    .screen-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--rule);
+      padding: 10px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .toolbar-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-badge {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--tint);
+      border-radius: 4px;
+      padding: 3px 8px;
+    }
+
+    .toolbar-hint {
+      font-size: 12.5px;
+      color: var(--ink-2);
+    }
+
+    .btn-print {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+      background: var(--accent);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 16px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+    .btn-print:hover { background: #0A3761; }
+    .btn-print:focus-visible { outline: 3px solid #93B4D6; outline-offset: 2px; }
+
+    /* =========================================================================
+       3. KANVAS A4 DI LAYAR
+       ========================================================================= */
+    .paper-sheet {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 24px auto 48px auto;
+      padding: 15mm 17mm 20mm 16mm;
+      background: #FFFFFF;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.10), 0 2px 6px rgba(15, 23, 42, 0.06);
+      border-radius: 2px;
+    }
+
+    /* =========================================================================
+       4. MASTHEAD, LABEL JENIS ARTIKEL, JUDUL
+       ========================================================================= */
+    .top-bar {
+      height: 2.5pt;
+      background: var(--accent);
+      margin-bottom: 9pt;
+    }
+
+    .masthead {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12pt;
+      padding-bottom: 9pt;
+      border-bottom: 0.75pt solid var(--rule);
+    }
+
+    .journal-brand { display: flex; align-items: center; gap: 9pt; }
+    .journal-mark { width: 28pt; height: 28pt; flex-shrink: 0; }
+    .journal-name { font-size: 10.5pt; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
+    .journal-sub { font-size: 7.8pt; color: var(--ink-2); margin-top: 2pt; }
+
+    .masthead-meta {
+      text-align: right;
+      font-size: 7.8pt;
+      color: var(--ink-2);
+      line-height: 1.45;
+    }
+    .masthead-meta .mono { font-size: 7.2pt; color: var(--accent); }
+
+    /* Label jenis artikel: teks, bukan pil */
+    .kicker-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 12pt 0 5pt 0;
+    }
+
+    .article-type {
+      font-size: 8.4pt;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .oa-flag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4pt;
+      font-size: 7.8pt;
+      font-weight: 600;
+      color: var(--ink-2);
+    }
+    .oa-flag svg { width: 9pt; height: 9pt; }
+
+    .title-block { margin-bottom: 13pt; }
+
+    .article-title {
+      font-size: 17.5pt;
+      font-weight: 700;
+      line-height: 1.24;
+      letter-spacing: -0.015em;
+      margin: 0 0 8pt 0;
+    }
+
+    .authors-list {
+      font-size: 9.8pt;
+      font-weight: 600;
+      line-height: 1.45;
+      margin: 0 0 5pt 0;
+    }
+    .author-item { display: inline; white-space: nowrap; }
+    .author-item sup { font-size: 6.8pt; font-weight: 600; color: var(--accent); margin-left: 1pt; }
+
+    .affiliations {
+      font-size: 7.9pt;
+      line-height: 1.42;
+      color: var(--ink-2);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .affiliations li { margin-bottom: 1.5pt; }
+    .affiliations sup { font-weight: 600; color: var(--accent); margin-right: 2.5pt; }
+
+    /* =========================================================================
+       5. BLOK PEMBUKA: METADATA KIRI + ABSTRAK KANAN
+       ========================================================================= */
+    .opening-grid {
+      display: grid;
+      grid-template-columns: var(--rail-width) 1fr;
+      column-gap: var(--rail-gap);
+      padding-top: 11pt;
+      padding-bottom: 12pt;
+      border-top: 1pt solid var(--ink);
+      margin-bottom: 4pt;
+      break-inside: avoid;
+    }
+
+    .meta-sidebar {
+      font-size: 7.6pt;
+      line-height: 1.42;
+      color: var(--ink-2);
+      display: flex;
+      flex-direction: column;
+      gap: 9pt;
+    }
+
+    .meta-group-title {
+      font-size: 6.9pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--accent);
+      margin: 0 0 2.5pt 0;
+    }
+
+    .meta-history { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 1.5pt 6pt; }
+    .meta-history dt { color: var(--ink-3); }
+    .meta-history dd { margin: 0; font-weight: 500; color: var(--ink); }
+    .meta-text { margin: 0; }
+    .meta-email { font-family: var(--font-mono); font-size: 6.6pt; color: var(--accent); word-break: break-all; }
+
+    .license-note { padding-top: 6pt; border-top: 0.5pt solid var(--rule-soft); }
+    .license-note strong { color: var(--ink); }
+    .fiction-note { color: var(--ink); font-weight: 500; }
+
+    /* Kotak abstrak: dua bahasa dalam satu kotak */
+    .abstract-box, .declarations-grid {
+      background: var(--tint);
+      border-radius: 4px;
+    }
+
+    .abstract-box {
+      padding: 10pt 12pt;
+      display: flex;
+      flex-direction: column;
+      gap: 9pt;
+    }
+    .abstract-box .abs-en { border-top: 0.75pt solid var(--rule); padding-top: 9pt; }
+
+    .abstract-label {
+      font-size: 7.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin: 0 0 4pt 0;
+    }
+
+    .abstract-box p.abs {
+      font-size: 8.4pt;
+      line-height: 1.48;
+      margin: 0 0 5pt 0;
+    }
+    .abstract-box .ri { font-weight: 700; color: var(--ink); }
+
+    .keywords-line { font-size: 7.8pt; line-height: 1.4; color: var(--ink-2); margin: 0; }
+    .keywords-line strong { color: var(--ink); font-weight: 600; }
+
+    /* =========================================================================
+       6. ALUR ISI: KOLOM TEPI 40 mm + KOLOM ISI 130 mm
+       ========================================================================= */
+    .article-body { position: relative; }
+    .prose-col { margin-left: var(--main-offset); }
+
+    .article-body p { margin: 0 0 5.5pt 0; text-align: left; orphans: 3; widows: 3; text-wrap: pretty; }
+
+    a.cite, a.xref { color: var(--accent); text-decoration: none; font-weight: 500; }
+    a.cite:hover, a.xref:hover { text-decoration: underline; }
+
+    /* Heading 1: nomor menggantung di kolom tepi, tanpa garis dan label */
+    h2.sec-h1 {
+      position: relative;
+      margin: 13pt 0 4.5pt var(--main-offset);
+      font-size: 11.8pt;
+      font-weight: 700;
+      line-height: 1.3;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    .sec-num {
+      position: absolute;
+      left: calc(-1 * var(--main-offset));
+      width: var(--rail-width);
+      text-align: right;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    h3.sec-h2 {
+      position: relative;
+      margin: 10pt 0 3.5pt var(--main-offset);
+      font-size: 10.2pt;
+      font-weight: 600;
+      line-height: 1.35;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    h3.sec-h2 .sec-num { color: var(--ink-3); font-weight: 600; }
+
+    h4.sec-h3 {
+      position: relative;
+      margin: 8pt 0 3pt var(--main-offset);
+      font-size: 9.5pt;
+      font-weight: 600;
+      font-style: italic;
+      line-height: 1.35;
+      color: var(--ink-2);
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+    h4.sec-h3 .sec-num { color: var(--ink-3); font-weight: 500; font-style: normal; }
+
+    /* =========================================================================
+       7. PERSAMAAN DAN KOTAK INFORMASI
+       ========================================================================= */
+    .equation-block {
+      margin: 8pt 0 8pt var(--main-offset);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10pt;
+      break-inside: avoid;
+    }
+    .equation-block math { font-size: 11pt; margin: 0 auto; }
+    .equation-num { font-size: 9pt; font-weight: 600; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+
+    /* =========================================================================
+       8. TABEL (BOOKTABS) DAN GAMBAR, LEBAR PENUH 177 mm
+       ========================================================================= */
+    .full-span-block { margin: 9pt 0 10pt 0; break-inside: avoid; }
+
+    .table-caption { font-size: 8.4pt; line-height: 1.4; margin: 0 0 5pt 0; }
+    .table-caption strong, figure.sci-figure figcaption strong { color: var(--accent); font-weight: 700; }
+
+    table.booktabs {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8.2pt;
+      line-height: 1.35;
+      font-variant-numeric: tabular-nums lining-nums;
+      border-top: 1.2pt solid var(--ink);
+      border-bottom: 1.2pt solid var(--ink);
+    }
+    table.booktabs thead th {
+      font-weight: 600;
+      text-align: left;
+      padding: 4.5pt 6pt;
+      border-bottom: 0.7pt solid var(--ink);
+      vertical-align: bottom;
+    }
+    table.booktabs th.num, table.booktabs td.num { text-align: right; }
+    table.booktabs tbody td { padding: 3.3pt 6pt; border-bottom: 0.4pt solid var(--rule-soft); }
+    table.booktabs tbody tr:last-child td { border-bottom: none; }
+    table.booktabs tfoot td {
+      padding: 4.5pt 6pt;
+      font-weight: 600;
+      border-top: 0.7pt solid var(--ink);
+    }
+    table.booktabs sup { font-size: 0.75em; font-weight: 600; margin-left: 1pt; display: inline-block; min-width: 1.5em; text-align: left; }
+
+    .table-footnote { font-size: 7.6pt; line-height: 1.4; color: var(--ink-2); margin: 4.5pt 0 0 0 !important; }
+
+    figure.sci-figure { margin: 9pt 0 10pt 0; padding: 8pt 10pt 6pt 10pt; background: #FFFFFF; border: 0.6pt solid var(--rule-soft); border-radius: 3pt; break-inside: avoid; }
+    figure.sci-figure svg { width: 100%; height: auto; display: block; }
+    figure.sci-figure figcaption {
+      font-size: 8.2pt;
+      line-height: 1.42;
+      color: var(--ink-2);
+      margin-top: 5pt;
+      padding-top: 5pt;
+      border-top: 0.5pt solid var(--rule);
+    }
+
+    /* =========================================================================
+       9. PERNYATAAN DAN DAFTAR PUSTAKA
+       ========================================================================= */
+    h2.sec-h1.unnumbered { margin-top: 13pt; }
+
+    .declarations-grid {
+      margin: 5pt 0 10pt var(--main-offset);
+      padding: 8pt 12pt;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7pt 14pt;
+      font-size: 7.9pt;
+      line-height: 1.42;
+      break-inside: avoid;
+    }
+    .decl-item h4 {
+      font-size: 7.1pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin: 0 0 2pt 0;
+    }
+    .decl-item p { margin: 0 !important; color: var(--ink-2); }
+    .decl-item p strong { color: var(--ink); font-weight: 600; }
+    .decl-item.full { grid-column: 1 / -1; }
+
+    .references-list {
+      margin: 6pt 0 8pt var(--main-offset);
+      padding: 0;
+      list-style: none;
+      font-size: 8.2pt;
+      line-height: 1.42;
+    }
+    .references-list li { padding-left: 16pt; text-indent: -16pt; margin-bottom: 2.8pt; break-inside: avoid; }
+    .references-list .mono { font-size: 7.4pt; color: var(--accent); }
+
+    .screen-footer-note {
+      margin-top: 18pt;
+      padding-top: 8pt;
+      border-top: 0.5pt solid var(--rule);
+      display: flex;
+      justify-content: space-between;
+      gap: 12pt;
+      font-size: 7.5pt;
+      color: var(--ink-3);
+    }
+
+    /* =========================================================================
+       10. LAYAR KECIL
+       ========================================================================= */
+    @media screen and (max-width: 840px) {
+      .screen-toolbar { padding: 10px 14px; flex-direction: column; align-items: stretch; }
+      .btn-print { justify-content: center; }
+      .paper-sheet { width: auto; min-height: auto; margin: 12px; padding: 20px 18px; }
+      .masthead { flex-direction: column; }
+      .masthead-meta { text-align: left; }
+      .opening-grid { grid-template-columns: 1fr; row-gap: 14pt; }
+      .meta-sidebar { order: 2; padding-top: 10pt; border-top: 0.5pt solid var(--rule-soft); }
+
+      .prose-col, h2.sec-h1, h3.sec-h2, h4.sec-h3, .equation-block,
+      .declarations-grid, .references-list { margin-left: 0; }
+
+      .sec-num { position: static; display: inline-block; width: auto; margin-right: 6pt; text-align: left; }
+      .declarations-grid { grid-template-columns: 1fr; }
+      .table-scroll { overflow-x: auto; }
+      .table-scroll table { min-width: 560px; }
+      .screen-footer-note { flex-direction: column; }
+    }
+
+    /* =========================================================================
+       11. CETAK PDF A4 (kepala dan kaki halaman lewat margin box, Chrome 131+)
+       ========================================================================= */
+    @page {
+      size: A4 portrait;
+      margin: 21mm 17mm 20mm 16mm;
+
+      @top-left {
+        content: "Jurnal Contoh Riset Indonesia  ·  Vol. 14, No. 2 (2026)";
+        font-family: 'Source Sans 3', -apple-system, 'Segoe UI', Arial, sans-serif;
+        font-size: 7.4pt;
+        color: #64748B;
+        vertical-align: bottom;
+        padding-bottom: 8.5mm;
+        background: linear-gradient(#CBD5E1, #CBD5E1) left bottom 5mm / 100% 0.5pt no-repeat;
+      }
+      @top-center {
+        content: "";
+        padding-bottom: 8.5mm;
+        background: linear-gradient(#CBD5E1, #CBD5E1) left bottom 5mm / 100% 0.5pt no-repeat;
+      }
+      @top-right {
+        content: "Pratama & Rahmawati";
+        font-family: 'Source Sans 3', -apple-system, 'Segoe UI', Arial, sans-serif;
+        font-size: 7.4pt;
+        font-style: italic;
+        color: #64748B;
+        vertical-align: bottom;
+        padding-bottom: 8.5mm;
+        background: linear-gradient(#CBD5E1, #CBD5E1) left bottom 5mm / 100% 0.5pt no-repeat;
+      }
+      @bottom-left {
+        content: "DOI: 10.00000/jcri.2026.14.2.001  ·  e-ISSN 0000-0001";
+        font-family: 'IBM Plex Mono', ui-monospace, Consolas, monospace;
+        font-size: 6.8pt;
+        color: #64748B;
+        vertical-align: top;
+        padding-top: 8.5mm;
+        background: linear-gradient(#CBD5E1, #CBD5E1) left top 5mm / 100% 0.5pt no-repeat;
+      }
+      @bottom-center {
+        content: "";
+        padding-top: 8.5mm;
+        background: linear-gradient(#CBD5E1, #CBD5E1) left top 5mm / 100% 0.5pt no-repeat;
+      }
+      @bottom-right {
+        content: counter(page);
+        font-family: 'Source Sans 3', -apple-system, 'Segoe UI', Arial, sans-serif;
+        font-size: 7.4pt;
+        font-weight: 600;
+        color: #1E293B;
+        vertical-align: top;
+        padding-top: 8.5mm;
+        background: linear-gradient(#CBD5E1, #CBD5E1) left top 5mm / 100% 0.5pt no-repeat;
+      }
+    }
+
+    @page :first {
+      margin-top: 15mm;
+      @top-left { content: none; background: none; }
+      @top-center { content: none; background: none; }
+      @top-right { content: none; background: none; }
+    }
+
+    /* Penomoran halaman bersambung antarartikel dalam satu nomor: artikel ini mulai di halaman 1 */
+    html { counter-reset: page 0; }
+
+    /* Superskrip dan subskrip tidak mengubah tinggi baris sehingga jarak antarbaris tetap seragam */
+    sup, sub { font-size: 0.75em; line-height: 0; position: relative; vertical-align: baseline; }
+    sup { top: -0.42em; }
+    sub { top: 0.22em; }
+
+    @media print {
+      body { background: #FFFFFF !important; }
+      .screen-toolbar, .screen-footer-note { display: none !important; }
+      .paper-sheet { width: 100%; min-height: auto; margin: 0; padding: 0; box-shadow: none; border-radius: 0; }
+      a.cite, a.xref { color: var(--accent) !important; text-decoration: none !important; }
+    }
+
+    /* =========================================================================
+       12. TOOLTIP RUJUKAN (LAYAR SAJA)
+       Arahkan tetikus atau fokus papan ketik ke sitasi untuk melihat rujukan lengkap.
+       ========================================================================= */
+    .ref-tip {
+      position: absolute;
+      z-index: 200;
+      max-width: 380px;
+      padding: 8px 11px;
+      background: #FFFFFF;
+      color: var(--ink);
+      border: 1px solid var(--rule);
+      border-radius: 5px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.14);
+      font-family: var(--font-sans);
+      font-size: 12.5px;
+      line-height: 1.45;
+      text-align: left;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.12s ease, visibility 0.12s ease;
+    }
+    .ref-tip.show { opacity: 1; visibility: visible; }
+    .ref-tip .mono { display: inline-block; margin-top: 2px; font-size: 11px; color: var(--accent); word-break: break-all; }
+    @media print { .ref-tip { display: none !important; } }
+
+  </style>
+</head>
+<body>
+
+  <!-- Bilah alat pratinjau -->
+  <header class="screen-toolbar" role="banner">
+    <div class="toolbar-info">
+      <span class="toolbar-badge">Pratinjau A4 · 210 × 297 mm</span>
+      <span class="toolbar-hint">Untuk PDF terbaik di Chrome: Margins <strong>Default</strong>, aktifkan <strong>Background graphics</strong>, matikan <strong>Headers and footers</strong> bawaan peramban.</span>
+    </div>
+    <button type="button" class="btn-print" id="printButton">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="6 9 6 2 18 2 18 9"></polyline>
+        <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+        <rect x="6" y="14" width="12" height="8"></rect>
+      </svg>
+      Cetak / Simpan PDF
+    </button>
+  </header>
+
+  <main class="paper-sheet" role="main">
+
+    <div class="top-bar" aria-hidden="true"></div>
+
+    <!-- Masthead -->
+    <header class="masthead">
+      <div class="journal-brand">
+        <svg class="journal-mark" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logo Jurnal Contoh Riset Indonesia">
+          <rect width="40" height="40" rx="6" fill="#0F4C81"/>
+          <text x="20" y="25" text-anchor="middle" font-family="'Source Sans 3', Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" letter-spacing="0.5">JCRI</text>
+        </svg>
+        <div>
+          <div class="journal-name">Jurnal Contoh Riset Indonesia</div>
+          <div class="journal-sub">e-ISSN 0000-0001 · p-ISSN 0000-0002 · Terbit Berkala Daring</div>
+        </div>
+      </div>
+      <div class="masthead-meta">
+        <div>Volume 14, Nomor 2, Desember 2026</div>
+        <div class="mono">https://doi.org/10.00000/jcri.2026.14.2.001</div>
+      </div>
+    </header>
+
+    <!-- Label jenis artikel di atas judul -->
+    <div class="kicker-row">
+      <span class="article-type">Artikel Penelitian</span>
+      <span class="oa-flag">
+        <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true"><rect x="1.5" y="5.5" width="7" height="5.5" rx="1"/><path d="M6.5 5.5V3.6a2.1 2.1 0 0 1 4.2 0V4.5"/></svg>
+        Akses Terbuka
+      </span>
+    </div>
+
+    <!-- Judul, penulis, afiliasi -->
+    <section class="title-block">
+      <h1 class="article-title">Pengaruh suplementasi probiotik <i>Lactiplantibacillus plantarum</i> terhadap pertambahan bobot badan mencit jantan (<i>Mus musculus</i>)</h1>
+
+      <p class="authors-list">
+        <span class="author-item">Andi Pratama</span> dan
+        <span class="author-item">Siti Rahmawati<sup>*</sup></span>
+      </p>
+
+      <ol class="affiliations">
+        <li>Program Studi Kedokteran Hewan, Fakultas Kedokteran, Universitas Contoh, Kota A, Indonesia</li>
+      </ol>
+    </section>
+
+    <!-- Metadata kiri + abstrak kanan -->
+    <section class="opening-grid">
+      <aside class="meta-sidebar" aria-label="Metadata artikel">
+        <div>
+          <div class="meta-group-title">Riwayat Naskah</div>
+          <dl class="meta-history">
+            <dt>Diterima</dt><dd>14 Ags 2026</dd>
+            <dt>Direvisi</dt><dd>22 Okt 2026</dd>
+            <dt>Disetujui</dt><dd>09 Nov 2026</dd>
+            <dt>Terbit</dt><dd>15 Des 2026</dd>
+          </dl>
+        </div>
+
+        <div>
+          <div class="meta-group-title">Korespondensi</div>
+          <p class="meta-text">
+            <strong>*Siti Rahmawati</strong><br>
+            Universitas Contoh<br>
+            <span class="meta-email">s.rahmawati@contoh.ac.id</span>
+          </p>
+        </div>
+
+        <div>
+          <div class="meta-group-title">Cara Mengutip</div>
+          <p class="meta-text">
+            Pratama, A., &amp; Rahmawati, S. (2026). Pengaruh suplementasi probiotik <i>Lactiplantibacillus plantarum</i> terhadap pertambahan bobot badan mencit jantan (<i>Mus musculus</i>). <i>Jurnal Contoh Riset Indonesia</i>, 14(2), 1–8. <span class="meta-email">https://doi.org/10.00000/jcri.2026.14.2.001</span>
+          </p>
+        </div>
+
+        <div class="license-note">
+          <p class="meta-text"><strong>CC BY 4.0.</strong> Akses terbuka di bawah lisensi Creative Commons Atribusi 4.0 Internasional.</p>
+          <p class="meta-text fiction-note" style="margin-top:4pt">Naskah fiktif untuk contoh pembelajaran. Nama, data, lembaga, dan rujukan tidak nyata dan tidak untuk dikutip sebagai sumber ilmiah.</p>
+        </div>
+      </aside>
+
+      <div class="abstract-box">
+        <div>
+          <h2 class="abstract-label">Abstrak</h2>
+          <p class="abs">
+            <span class="ri">Latar belakang.</span> Probiotik telah banyak diteliti, tetapi hubungan antara dosis <i>Lactiplantibacillus plantarum</i> dan respons pertambahan bobot badan (PBB) pada hewan percobaan belum banyak dirinci.
+            <span class="ri">Tujuan.</span> Penelitian ini menguji pengaruh tiga tingkat dosis probiotik <i>L. plantarum</i> terhadap PBB mencit jantan.
+            <span class="ri">Metode.</span> Penelitian eksperimental ini memakai rancangan acak lengkap. Sebanyak 24 mencit jantan galur DDY berumur delapan minggu dibagi secara acak ke dalam empat kelompok (<i>n</i> = 6): kontrol (akuades) dan tiga dosis probiotik (1×10<sup>8</sup>, 1×10<sup>9</sup>, dan 1×10<sup>10</sup> CFU/mL; 0,2 mL per hari) yang diberikan melalui sonde oral selama 28 hari. Petugas penimbang dan analis data tidak mengetahui kelompok perlakuan. Data dianalisis dengan analisis varians (anova) satu arah dan uji lanjut Tukey (α = 0,05).
+            <span class="ri">Hasil.</span> Seluruh mencit dapat diamati sampai akhir penelitian. Rerata PBB kelompok kontrol 7,05 g, sedangkan kelompok dosis tertinggi mencapai 9,37 g (selisih 2,32 g; interval kepercayaan [IK] 95% 1,00 hingga 3,63 g; <i>p</i> &lt; 0,001). Kelompok dosis menengah juga berbeda dari kontrol (<i>p</i> = 0,028), sedangkan kelompok dosis terendah tidak (<i>p</i> = 0,847). Konsumsi pakan tidak berbeda antarkelompok (<i>p</i> = 0,316).
+            <span class="ri">Kesimpulan.</span> Suplementasi probiotik pada dosis 1×10<sup>9</sup> CFU/mL atau lebih meningkatkan PBB mencit jantan, dengan respons yang meningkat seiring dosis. Temuan ini perlu ditafsirkan dengan mempertimbangkan jumlah ulangan yang kecil dan penggunaan satu jenis kelamin.
+          </p>
+          <p class="keywords-line"><strong>Kata kunci:</strong> probiotik; <i>Lactiplantibacillus plantarum</i>; mencit; pertambahan bobot badan; rancangan acak lengkap.</p>
+        </div>
+
+        <div class="abs-en" lang="en">
+          <h2 class="abstract-label">Abstract</h2>
+          <p class="abs">
+            <span class="ri">Background.</span> Probiotics have been widely studied, but the relationship between the dose of <i>Lactiplantibacillus plantarum</i> and body weight gain (BWG) in laboratory animals has not been described in detail.
+            <span class="ri">Objective.</span> To evaluate the effect of three dose levels of <i>L. plantarum</i> on BWG in male mice.
+            <span class="ri">Methods.</span> In a completely randomized experimental design, 24 eight-week-old male DDY mice were randomly allocated to four groups (<i>n</i> = 6): control (distilled water) and three probiotic doses (1×10<sup>8</sup>, 1×10<sup>9</sup>, and 1×10<sup>10</sup> CFU/mL; 0.2 mL daily) given by oral gavage for 28 days. Outcome assessors and the data analyst were blinded to group allocation. Data were analyzed by one-way ANOVA with Tukey's post hoc test (α = 0.05).
+            <span class="ri">Results.</span> All animals completed the study. Mean BWG was 7.05 g in controls and 9.37 g in the highest-dose group (difference 2.32 g; 95% confidence interval [CI] 1.00 to 3.63 g; <i>p</i> &lt; 0.001). The medium dose also differed from control (<i>p</i> = 0.028), whereas the lowest dose did not (<i>p</i> = 0.847). Feed intake did not differ among groups (<i>p</i> = 0.316).
+            <span class="ri">Conclusion.</span> Supplementation at 1×10<sup>9</sup> CFU/mL or higher increased BWG in male mice, with a dose-dependent pattern. The findings should be interpreted in light of the small group size and the use of a single sex.
+          </p>
+          <p class="keywords-line"><strong>Keywords:</strong> probiotic; <i>Lactiplantibacillus plantarum</i>; mice; body weight gain; completely randomized design.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Isi artikel -->
+    <article class="article-body">
+
+      <h2 class="sec-h1" id="sec-1"><span class="sec-num">1</span>Pendahuluan</h2>
+
+      <div class="prose-col">
+        <p>
+          Probiotik merupakan mikroorganisme hidup yang memberikan manfaat kesehatan bagi inang apabila diberikan dalam jumlah yang memadai (<a class="cite" href="#ref-3">Hakim dkk., 2022</a>). Pada hewan, probiotik banyak diteliti sebagai aditif untuk memperbaiki laju pertumbuhan dan efisiensi pakan (<a class="cite" href="#ref-4">Hardianto &amp; Wulandari, 2020</a>). Efek tersebut dikaitkan dengan peran mikrobiota usus dalam pencernaan dan penyerapan nutrien sehingga perubahan komposisinya dapat tercermin pada bobot badan (<a class="cite" href="#ref-9">Nugraha, 2022</a>).
+        </p>
+        <p>
+          Bakteri asam laktat termasuk kelompok probiotik yang paling banyak dipakai, dan <i>Lactiplantibacillus plantarum</i> adalah salah satu spesiesnya. Spesies ini tahan terhadap asam lambung dan garam empedu (<a class="cite" href="#ref-2">Gunawan &amp; Sitompul, 2021</a>) serta menghasilkan metabolit fermentasi, misalnya asam laktat, yang memengaruhi lingkungan usus (<a class="cite" href="#ref-14">Tambunan dkk., 2023</a>). Pada mencit, pemberian probiotik bakteri asam laktat dilaporkan meningkatkan bobot badan dan efisiensi pakan (<a class="cite" href="#ref-5">Kusuma &amp; Wibowo, 2023</a>; <a class="cite" href="#ref-12">Santoso dkk., 2024</a>).
+        </p>
+        <p>
+          Meskipun demikian, hubungan antara dosis <i>L. plantarum</i> dan pertambahan bobot badan (PBB) belum banyak dirinci. Penelitian pada mencit umumnya memakai satu tingkat dosis, dan sebagian memakai campuran beberapa spesies sehingga efek tiap spesies tidak dapat dipisahkan (<a class="cite" href="#ref-10">Pane dkk., 2023</a>). Pada ayam pedaging, bakteri asam laktat yang diberikan dengan dosis berjenjang menghasilkan respons yang berbeda antardosis (<a class="cite" href="#ref-1">Fauzi dkk., 2022</a>). Pengujian beberapa tingkat dosis diperlukan untuk menemukan dosis efektif terendah, karena dosis yang terlalu rendah mungkin tidak berpengaruh, sedangkan dosis yang terlalu tinggi menambah biaya dan beban perlakuan.
+        </p>
+        <p>
+          Mencit lazim dipakai sebagai model awal untuk pertanyaan seperti ini karena siklus hidupnya pendek, biaya pemeliharaannya rendah, dan kondisi lingkungannya mudah dikendalikan (<a class="cite" href="#ref-13">Siregar &amp; Tambunan, 2019</a>). Informasi dosis dari model mencit dapat menjadi dasar pemilihan dosis pada penelitian lanjutan dengan hewan sasaran.
+        </p>
+        <p>
+          Penelitian ini bertujuan menguji pengaruh tiga tingkat dosis probiotik <i>L. plantarum</i> terhadap PBB mencit jantan selama 28 hari. Hipotesis penelitian ini ialah bahwa PBB mencit meningkat seiring kenaikan dosis probiotik.
+        </p>
+      </div>
+
+      <h2 class="sec-h1" id="sec-2"><span class="sec-num">2</span>Materi dan Metode</h2>
+
+      <h3 class="sec-h2"><span class="sec-num">2.1</span>Rancangan dan etika penelitian</h3>
+      <div class="prose-col">
+        <p>
+          Penelitian ini merupakan studi eksperimental <i>in vivo</i> dengan rancangan acak lengkap (RAL) satu faktor, yaitu dosis probiotik pada empat taraf. Penelitian dilaksanakan di Laboratorium Hewan Percobaan Rumah Sakit Hewan, Universitas Contoh, Kota A, pada Februari hingga Maret 2026. Unit percobaan adalah satu ekor mencit yang dipelihara dalam kandang individual. Protokol penelitian disetujui Komisi Etik Hewan Universitas Contoh (nomor <span class="mono">000/KEH/2026</span>) dan didaftarkan sebelum penelitian dimulai pada registri protokol praklinis (<span class="mono">PCTE0000000</span>). Pelaporan mengikuti pedoman ARRIVE 2.0 (<a class="cite" href="#ref-8">Mahendra &amp; Putri, 2021</a>). Prinsip 3R (<i>replacement</i>, <i>reduction</i>, <i>refinement</i>) diterapkan dengan menetapkan jumlah hewan melalui analisis daya, memberi pengayaan lingkungan di setiap kandang, dan melatih penyonde sebelum penelitian. Kondisi umum mencit diperiksa setiap hari. Mencit dikeluarkan dari percobaan dan dieutanasia apabila bobot badannya turun lebih dari 20% dari bobot awal atau menunjukkan tanda kesakitan berat (<i>humane endpoint</i>).
+        </p>
+      </div>
+
+      <h3 class="sec-h2"><span class="sec-num">2.2</span>Hewan percobaan dan pemeliharaan</h3>
+      <div class="prose-col">
+        <p>
+          Penelitian ini memakai mencit jantan galur DDY berumur delapan minggu dengan bobot badan 22 sampai 28 g yang diperoleh dari Unit Hewan Percobaan, Pusat Studi Biomedis, Institut Riset Contoh, Kota B. Mencit jantan dipilih agar variasi bobot badan akibat siklus estrus dapat dihindari. Mencit diaklimatisasi selama tujuh hari di laboratorium penelitian. Kriteria eksklusi ditetapkan sebelum penelitian, yaitu tanda klinis sakit selama aklimatisasi atau bobot badan di luar kisaran 22 sampai 28 g pada hari ke-0.
+        </p>
+        <p>
+          Setiap mencit dipelihara dalam kandang polikarbonat individual (30 × 20 × 13 cm) beralas sekam steril yang diganti dua kali seminggu, dengan pipa tempat bersembunyi dan bahan sarang sebagai pengayaan. Ruang pemeliharaan bersuhu 22 ± 2 °C dengan kelembapan relatif 50 sampai 70% dan siklus terang-gelap 12:12 jam (lampu menyala pukul 06.00). Mencit diberi pakan pelet komersial untuk mencit (protein kasar 20%) dan air minum secara <i>ad libitum</i>. Pada akhir pengamatan, mencit dieutanasia oleh dokter hewan sesuai pedoman eutanasia hewan percobaan (<a class="cite" href="#ref-11">Perhimpunan Dokter Hewan Contoh, 2020</a>), karena menurut kebijakan institusi mencit yang telah menerima perlakuan tidak dapat dikembalikan ke koloni pembiakan.
+        </p>
+      </div>
+
+      <h4 class="sec-h3"><span class="sec-num">2.2.1</span>Besar sampel, pengacakan, dan penyamaran</h4>
+      <div class="prose-col">
+        <p>
+          Besar sampel ditentukan dengan analisis daya untuk anova satu arah dengan empat kelompok, memakai fungsi <span class="mono">FTestAnovaPower</span> pada pustaka statsmodels versi 0.14 (Python versi 3.13). Simpangan baku PBB sebesar 1,0 g diambil dari data acuan pemeliharaan 28 hari pada mencit jantan galur DDY (<a class="cite" href="#ref-15">Wijaya dkk., 2025</a>). Selisih terkecil yang dianggap bermakna secara biologis ditetapkan sebesar 2,0 g antara kelompok kontrol dan dosis tertinggi, atau sekitar 29% dari PBB normal, dengan respons bertingkat pada dua dosis lainnya. Pola rerata yang diharapkan pada kelompok K, P1, P2, dan P3 (7,0; 7,4; 8,2; dan 9,0 g) setara dengan ukuran efek Cohen <i>f</i> = 0,77. Dengan α = 0,05, enam ekor per kelompok memberi daya uji 0,83 sehingga total hewan yang digunakan adalah 24 ekor.
+        </p>
+        <p>
+          Pada hari ke-0, mencit diberi nomor identitas lalu dialokasikan ke empat kelompok dengan pengacakan sederhana memakai bilangan acak yang dibangkitkan komputer. Daftar alokasi disimpan oleh SR dan tidak dibuka bagi petugas lain. Letak kandang di rak dan urutan perlakuan setiap pagi juga diacak untuk mengurangi pengaruh posisi dan waktu. SR menyiapkan suspensi dan akuades dalam tabung berlabel kode yang serupa sehingga petugas penyonde, petugas penimbang, dan analis data (AP) tidak mengetahui kelompok perlakuan sampai analisis selesai.
+        </p>
+      </div>
+
+      <h3 class="sec-h2"><span class="sec-num">2.3</span>Perlakuan dan pengukuran</h3>
+      <div class="prose-col">
+        <p>
+          Probiotik yang dipakai ialah <i>L. plantarum</i> galur LP-C01, isolat asal dadih yang disimpan di koleksi kultur Laboratorium Mikrobiologi Universitas Contoh dan telah diidentifikasi dengan sekuensing gen 16S rRNA. Setiap hari, kultur ditumbuhkan dalam kaldu MRS pada suhu 37 °C selama 18 jam, disentrifugasi (4.000 × <i>g</i>, 10 menit), dicuci dua kali, lalu disuspensikan dalam akuades steril. Kepadatan suspensi diatur dengan pengukuran kekeruhan (OD<sub>600</sub>) dan diencerkan sepuluh kali bertingkat untuk memperoleh ketiga dosis. Jumlah sel hidup setiap pembuatan suspensi dipastikan dengan hitung lempeng pada agar MRS yang diinkubasi secara anaerob pada suhu 37 °C selama 48 jam (<a class="cite" href="#ref-6">Lestari dkk., 2024</a>). Rerata hasil hitung lempeng selama penelitian tercantum dalam data repositori. Suspensi diberikan melalui sonde oral berujung bola (ukuran 20 G) sebanyak 0,2 mL setiap pagi pukul 08.00 sampai 09.00 selama 28 hari di ruang pemeliharaan. Kelompok kontrol (K) menerima akuades steril, sedangkan kelompok P1, P2, dan P3 masing-masing menerima suspensi probiotik 1×10<sup>8</sup>, 1×10<sup>9</sup>, dan 1×10<sup>10</sup> CFU/mL. Akuades dipakai sebagai kontrol agar semua kelompok menjalani penyondean dengan volume yang sama.
+        </p>
+        <p>
+          Bobot badan ditimbang sebelum pemberian perlakuan pada hari ke-0, 7, 14, 21, dan 28 dengan timbangan digital berketelitian 0,1 g. Luaran utama ialah PBB, yang dihitung untuk setiap mencit menurut Persamaan <a class="xref" href="#eq-1">1</a>.
+        </p>
+      </div>
+
+      <div class="equation-block" id="eq-1">
+        <math display="block" aria-label="Rumus pertambahan bobot badan">
+          <mrow>
+            <mtext>PBB</mtext><mo>=</mo><msub><mi>B</mi><mn>28</mn></msub><mo>−</mo><msub><mi>B</mi><mn>0</mn></msub>
+          </mrow>
+        </math>
+        <div class="equation-num">(1)</div>
+      </div>
+
+      <div class="prose-col">
+        <p>
+          Dalam persamaan tersebut, <i>B</i><sub>28</sub> dan <i>B</i><sub>0</sub> ialah bobot badan (g) pada hari ke-28 dan hari ke-0. PBB dipilih sebagai luaran utama karena sudah memperhitungkan perbedaan bobot awal antarindividu (<a class="cite" href="#ref-16">Yulianti &amp; Hartanto, 2024</a>). Luaran pendukung ialah bobot akhir dan konsumsi pakan. Konsumsi pakan dihitung dari selisih pakan yang diberikan dan sisa pakan yang ditimbang setiap tujuh hari, lalu dibagi jumlah hari pengamatan (g/ekor/hari).
+        </p>
+      </div>
+
+      <h3 class="sec-h2"><span class="sec-num">2.4</span>Analisis data</h3>
+      <div class="prose-col">
+        <p>
+          Hipotesis nol yang diuji ialah bahwa rerata PBB sama pada keempat kelompok, dengan hipotesis alternatif bahwa sedikitnya satu kelompok berbeda. Perbedaan antarkelompok diuji dengan analisis varians (anova) satu arah, dilanjutkan dengan uji Tukey HSD apabila <i>p</i> &lt; 0,05. Kenormalan residual diuji dengan uji Shapiro-Wilk dan homogenitas varians dengan uji Levene. Apabila asumsi tidak terpenuhi, rencana analisis menetapkan uji Kruskal-Wallis sebagai pengganti. Luaran pendukung dianalisis dengan cara yang sama. Hasil disajikan sebagai rerata ± simpangan baku, selisih rerata beserta interval kepercayaan (IK) 95%, dan eta kuadrat (η²) sebagai ukuran efek. Seluruh analisis dilakukan dengan Python versi 3.13 (pustaka SciPy versi 1.16 dan statsmodels versi 0.14) pada taraf nyata α = 0,05. Skrip analisis dan data tiap mencit tersedia di repositori yang tercantum pada bagian Pernyataan.
+        </p>
+      </div>
+
+      <h2 class="sec-h1" id="sec-3"><span class="sec-num">3</span>Hasil</h2>
+
+      <h3 class="sec-h2"><span class="sec-num">3.1</span>Kelangsungan hewan dan kondisi awal</h3>
+      <div class="prose-col">
+        <p>
+          Tidak ada mencit yang dikeluarkan selama aklimatisasi. Seluruh 24 mencit (enam ekor per kelompok) dapat diamati sampai hari ke-28 dan seluruhnya dianalisis. Tidak ada mencit yang mati, mencapai batas penghentian percobaan, atau mengalami cedera akibat penyondean. Bobot awal seragam antarkelompok (<i>p</i> = 0,961; <a class="xref" href="#tab-1">Tabel 1</a>). Asumsi anova terpenuhi, dengan <i>p</i> = 0,509 pada uji Shapiro-Wilk terhadap residual dan <i>p</i> = 0,555 pada uji Levene.
+        </p>
+      </div>
+
+      <!-- Tabel 1 -->
+      <div class="full-span-block" id="tab-1">
+        <p class="table-caption"><strong>Tabel 1.</strong> Bobot badan, pertambahan bobot badan (PBB), dan konsumsi pakan mencit jantan menurut kelompok perlakuan selama 28 hari (<em>n</em> = 6 per kelompok).</p>
+        <div class="table-scroll">
+          <table class="booktabs">
+            <thead>
+              <tr>
+                <th>Kelompok</th>
+                <th class="num">Bobot awal (g)</th>
+                <th class="num">Bobot akhir (g)</th>
+                <th class="num">PBB (g)</th>
+                <th class="num">Konsumsi pakan (g/ekor/hari)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>K · Kontrol (akuades)</td><td class="num">24,95 ± 1,65</td><td class="num">32,00 ± 2,05</td><td class="num">7,05 ± 0,65<sup>a</sup></td><td class="num">4,79 ± 0,14</td></tr>
+              <tr><td>P1 · 1×10<sup>8</sup> CFU/mL</td><td class="num">25,23 ± 1,14</td><td class="num">32,67 ± 1,75</td><td class="num">7,43 ± 0,99<sup>ab</sup></td><td class="num">4,58 ± 0,54</td></tr>
+              <tr><td>P2 · 1×10<sup>9</sup> CFU/mL</td><td class="num">24,85 ± 1,21</td><td class="num">33,35 ± 1,32</td><td class="num">8,50 ± 0,58<sup>bc</sup></td><td class="num">4,95 ± 0,34</td></tr>
+              <tr><td>P3 · 1×10<sup>10</sup> CFU/mL</td><td class="num">24,85 ± 1,62</td><td class="num">34,22 ± 1,86</td><td class="num">9,37 ± 0,96<sup>c</sup></td><td class="num">4,69 ± 0,22</td></tr>
+            </tbody>
+            <tfoot>
+              <tr><td>Nilai <em>p</em> (anova)</td><td class="num">0,961</td><td class="num">0,192</td><td class="num">&lt;0,001</td><td class="num">0,316</td></tr>
+            </tfoot>
+          </table>
+        </div>
+        <p class="table-footnote">Data berupa rerata ± simpangan baku. Nilai <em>p</em> berasal dari anova satu arah. Huruf berbeda pada kolom PBB menunjukkan perbedaan nyata (uji Tukey HSD, <em>p</em> &lt; 0,05). K, kontrol (akuades); P1, P2, dan P3, probiotik 1×10<sup>8</sup>, 1×10<sup>9</sup>, dan 1×10<sup>10</sup> CFU/mL. Data fiktif.</p>
+      </div>
+
+      <h3 class="sec-h2"><span class="sec-num">3.2</span>Pertambahan bobot badan dan konsumsi pakan</h3>
+      <div class="prose-col">
+        <p>
+          Pertambahan bobot badan berbeda nyata antarkelompok (<i>F</i>(3, 20) = 9,97; <i>p</i> &lt; 0,001; η² = 0,60). Kelompok P3 memperoleh PBB 2,32 g lebih tinggi daripada kontrol (IK 95% 1,00 hingga 3,63 g; <i>p</i> &lt; 0,001), atau sekitar 33% lebih tinggi. Kelompok P2 juga lebih tinggi daripada kontrol (selisih 1,45 g; <i>p</i> = 0,028), sedangkan kelompok P1 tidak berbeda dari kontrol (<i>p</i> = 0,847). Kelompok P2 dan P3 tidak berbeda satu sama lain (<i>p</i> = 0,284). Hasil uji lanjut Tukey dirangkum pada <a class="xref" href="#tab-2">Tabel 2</a>.
+        </p>
+        <p>
+          Bobot akhir tidak berbeda nyata antarkelompok (<i>p</i> = 0,192). Konsumsi pakan juga tidak berbeda nyata antarkelompok (<i>p</i> = 0,316). Lintasan bobot badan mingguan disajikan pada <a class="xref" href="#fig-1">Gambar 1B</a>: keempat kelompok mulai dari bobot yang sama, lalu selisih rerata antara kelompok P3 dan kontrol membesar dari minggu ke minggu.
+        </p>
+      </div>
+
+      <!-- Tabel 2 -->
+      <div class="full-span-block" id="tab-2">
+        <p class="table-caption"><strong>Tabel 2.</strong> Perbandingan berpasangan PBB antarkelompok (uji Tukey HSD).</p>
+        <div class="table-scroll">
+          <table class="booktabs">
+            <thead>
+              <tr>
+                <th>Pembanding</th>
+                <th class="num">Selisih rerata (g)</th>
+                <th class="num">IK 95% (g)</th>
+                <th class="num">Nilai <em>p</em> terkoreksi</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>P1 − K</td><td class="num">0,38</td><td class="num">−0,93 hingga 1,70</td><td class="num">0,847</td></tr>
+              <tr><td>P2 − K</td><td class="num">1,45</td><td class="num">0,13 hingga 2,77</td><td class="num">0,028</td></tr>
+              <tr><td>P3 − K</td><td class="num">2,32</td><td class="num">1,00 hingga 3,63</td><td class="num">&lt;0,001</td></tr>
+              <tr><td>P2 − P1</td><td class="num">1,07</td><td class="num">−0,25 hingga 2,38</td><td class="num">0,140</td></tr>
+              <tr><td>P3 − P1</td><td class="num">1,93</td><td class="num">0,62 hingga 3,25</td><td class="num">0,003</td></tr>
+              <tr><td>P3 − P2</td><td class="num">0,87</td><td class="num">−0,45 hingga 2,18</td><td class="num">0,284</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-footnote">Selisih dihitung sebagai kelompok pertama dikurangi kelompok kedua. Data fiktif.</p>
+      </div>
+
+      <!-- Gambar 1 -->
+      <figure class="sci-figure" id="fig-1">
+<svg viewBox="0 0 680 242" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Grafik dua panel: pertambahan bobot badan mencit per kelompok dan rerata bobot badan mingguan selama 28 hari">
+<defs><style>.pt{font:700 11.5px 'Source Sans 3',sans-serif;fill:#1E293B}.al{font:600 10.5px 'Source Sans 3',sans-serif;fill:#475569}.tk{font:400 10px 'Source Sans 3',sans-serif;fill:#475569}.lg{font:400 10.5px 'Source Sans 3',sans-serif;fill:#1E293B}.lt{font:700 11.5px 'Source Sans 3',sans-serif;fill:#1E293B}.gr{stroke:#E2E8F0;stroke-width:.75}.ax{stroke:#94A3B8;stroke-width:1}</style></defs>
+<text x="12" y="16" class="pt">A. Pertambahan bobot badan hari ke-28</text>
+<g transform="translate(0,-20)">
+<line x1="52" y1="165.0" x2="322" y2="165.0" class="gr"/>
+<line x1="52" y1="130.0" x2="322" y2="130.0" class="gr"/>
+<line x1="52" y1="95.0" x2="322" y2="95.0" class="gr"/>
+<line x1="52" y1="60.0" x2="322" y2="60.0" class="gr"/>
+<line x1="52" y1="200" x2="322" y2="200" class="ax"/><line x1="52" y1="60" x2="52" y2="200" class="ax"/>
+<text x="46" y="203.5" text-anchor="end" class="tk">0</text>
+<text x="46" y="168.5" text-anchor="end" class="tk">3</text>
+<text x="46" y="133.5" text-anchor="end" class="tk">6</text>
+<text x="46" y="98.5" text-anchor="end" class="tk">9</text>
+<text x="46" y="63.5" text-anchor="end" class="tk">12</text>
+<text x="14" y="120" text-anchor="middle" transform="rotate(-90 14 120)" class="al">PBB (g)</text>
+<rect x="66.8" y="117.7" width="38" height="82.3" fill="#64748B" fill-opacity="0.2" stroke="#64748B" stroke-width="1.2"/>
+<circle cx="73.8" cy="123.0" r="2.4" fill="#64748B"/>
+<circle cx="78.8" cy="110.2" r="2.4" fill="#64748B"/>
+<circle cx="83.8" cy="116.0" r="2.4" fill="#64748B"/>
+<circle cx="87.8" cy="126.5" r="2.4" fill="#64748B"/>
+<circle cx="92.8" cy="107.8" r="2.4" fill="#64748B"/>
+<circle cx="97.8" cy="123.0" r="2.4" fill="#64748B"/>
+<g stroke="#0F172A" stroke-width="1.3"><line x1="85.8" y1="125.8" x2="85.8" y2="109.7"/><line x1="80.8" y1="125.8" x2="90.8" y2="125.8"/><line x1="80.8" y1="109.7" x2="90.8" y2="109.7"/></g>
+<text x="85.8" y="102.8" text-anchor="middle" class="lt">a</text>
+<text x="85.8" y="215" text-anchor="middle" class="tk">K</text>
+<rect x="134.2" y="113.3" width="38" height="86.7" fill="#C77700" fill-opacity="0.2" stroke="#C77700" stroke-width="1.2"/>
+<circle cx="141.2" cy="121.8" r="2.4" fill="#C77700"/>
+<circle cx="146.2" cy="125.3" r="2.4" fill="#C77700"/>
+<circle cx="151.2" cy="119.5" r="2.4" fill="#C77700"/>
+<circle cx="155.2" cy="100.8" r="2.4" fill="#C77700"/>
+<circle cx="160.2" cy="114.8" r="2.4" fill="#C77700"/>
+<circle cx="165.2" cy="97.3" r="2.4" fill="#C77700"/>
+<g stroke="#0F172A" stroke-width="1.3"><line x1="153.2" y1="125.4" x2="153.2" y2="101.1"/><line x1="148.2" y1="125.4" x2="158.2" y2="125.4"/><line x1="148.2" y1="101.1" x2="158.2" y2="101.1"/></g>
+<text x="153.2" y="92.3" text-anchor="middle" class="lt">ab</text>
+<text x="153.2" y="215" text-anchor="middle" class="tk">P1</text>
+<rect x="201.8" y="100.8" width="38" height="99.2" fill="#0072B2" fill-opacity="0.2" stroke="#0072B2" stroke-width="1.2"/>
+<circle cx="208.8" cy="97.3" r="2.4" fill="#0072B2"/>
+<circle cx="213.8" cy="97.3" r="2.4" fill="#0072B2"/>
+<circle cx="218.8" cy="105.5" r="2.4" fill="#0072B2"/>
+<circle cx="222.8" cy="110.2" r="2.4" fill="#0072B2"/>
+<circle cx="227.8" cy="91.5" r="2.4" fill="#0072B2"/>
+<circle cx="232.8" cy="103.2" r="2.4" fill="#0072B2"/>
+<g stroke="#0F172A" stroke-width="1.3"><line x1="220.8" y1="107.9" x2="220.8" y2="93.8"/><line x1="215.8" y1="107.9" x2="225.8" y2="107.9"/><line x1="215.8" y1="93.8" x2="225.8" y2="93.8"/></g>
+<text x="220.8" y="86.5" text-anchor="middle" class="lt">bc</text>
+<text x="220.8" y="215" text-anchor="middle" class="tk">P2</text>
+<rect x="269.2" y="90.7" width="38" height="109.3" fill="#00795A" fill-opacity="0.2" stroke="#00795A" stroke-width="1.2"/>
+<circle cx="276.2" cy="84.5" r="2.4" fill="#00795A"/>
+<circle cx="281.2" cy="97.3" r="2.4" fill="#00795A"/>
+<circle cx="286.2" cy="106.7" r="2.4" fill="#00795A"/>
+<circle cx="290.2" cy="75.2" r="2.4" fill="#00795A"/>
+<circle cx="295.2" cy="85.7" r="2.4" fill="#00795A"/>
+<circle cx="300.2" cy="95.0" r="2.4" fill="#00795A"/>
+<g stroke="#0F172A" stroke-width="1.3"><line x1="288.2" y1="102.4" x2="288.2" y2="79.0"/><line x1="283.2" y1="102.4" x2="293.2" y2="102.4"/><line x1="283.2" y1="79.0" x2="293.2" y2="79.0"/></g>
+<text x="288.2" y="70.2" text-anchor="middle" class="lt">c</text>
+<text x="288.2" y="215" text-anchor="middle" class="tk">P3</text>
+<text x="187" y="230" text-anchor="middle" class="al">Kelompok perlakuan</text>
+</g>
+<text x="358" y="16" class="pt">B. Rerata bobot badan mingguan</text>
+<g transform="translate(0,-20)">
+<line x1="398" y1="153.3" x2="664" y2="153.3" class="gr"/>
+<line x1="398" y1="106.7" x2="664" y2="106.7" class="gr"/>
+<line x1="398" y1="60.0" x2="664" y2="60.0" class="gr"/>
+<line x1="398" y1="200" x2="664" y2="200" class="ax"/><line x1="398" y1="60" x2="398" y2="200" class="ax"/>
+<text x="392" y="203.5" text-anchor="end" class="tk">24</text>
+<text x="392" y="156.8" text-anchor="end" class="tk">28</text>
+<text x="392" y="110.2" text-anchor="end" class="tk">32</text>
+<text x="392" y="63.5" text-anchor="end" class="tk">36</text>
+<text x="364" y="120" text-anchor="middle" transform="rotate(-90 364 120)" class="al">Bobot badan (g)</text>
+<polyline points="418,188.9 476,165.6 534,147.1 592,125.7 650,106.7" fill="none" stroke="#64748B" stroke-width="1.8" stroke-dasharray="5 3"/>
+<polyline points="418,185.6 476,160.7 534,139.5 592,118.3 650,98.9" fill="none" stroke="#C77700" stroke-width="1.8"/>
+<polyline points="418,190.1 476,160.7 534,139.7 592,115.8 650,90.9" fill="none" stroke="#0072B2" stroke-width="1.8"/>
+<polyline points="418,190.1 476,157.2 534,132.7 592,107.6 650,80.8" fill="none" stroke="#00795A" stroke-width="1.8"/>
+<circle cx="418.0" cy="188.9" r="3.7" fill="#64748B" stroke="#FFFFFF" stroke-width="1"/>
+<circle cx="476.0" cy="165.6" r="3.7" fill="#64748B" stroke="#FFFFFF" stroke-width="1"/>
+<circle cx="534.0" cy="147.1" r="3.7" fill="#64748B" stroke="#FFFFFF" stroke-width="1"/>
+<circle cx="592.0" cy="125.7" r="3.7" fill="#64748B" stroke="#FFFFFF" stroke-width="1"/>
+<circle cx="650.0" cy="106.7" r="3.7" fill="#64748B" stroke="#FFFFFF" stroke-width="1"/>
+<rect x="414.3" y="181.9" width="7.4" height="7.4" fill="#C77700" stroke="#FFFFFF" stroke-width="1"/>
+<rect x="472.3" y="157.0" width="7.4" height="7.4" fill="#C77700" stroke="#FFFFFF" stroke-width="1"/>
+<rect x="530.3" y="135.8" width="7.4" height="7.4" fill="#C77700" stroke="#FFFFFF" stroke-width="1"/>
+<rect x="588.3" y="114.6" width="7.4" height="7.4" fill="#C77700" stroke="#FFFFFF" stroke-width="1"/>
+<rect x="646.3" y="95.2" width="7.4" height="7.4" fill="#C77700" stroke="#FFFFFF" stroke-width="1"/>
+<polygon points="418.0,185.8 422.5,193.8 413.5,193.8" fill="#0072B2" stroke="#FFFFFF" stroke-width="1"/>
+<polygon points="476.0,156.4 480.5,164.4 471.5,164.4" fill="#0072B2" stroke="#FFFFFF" stroke-width="1"/>
+<polygon points="534.0,135.4 538.5,143.4 529.5,143.4" fill="#0072B2" stroke="#FFFFFF" stroke-width="1"/>
+<polygon points="592.0,111.5 596.5,119.5 587.5,119.5" fill="#0072B2" stroke="#FFFFFF" stroke-width="1"/>
+<polygon points="650.0,86.6 654.5,94.6 645.5,94.6" fill="#0072B2" stroke="#FFFFFF" stroke-width="1"/>
+<polygon points="418.0,185.4 422.7,190.1 418.0,194.8 413.3,190.1" fill="#00795A" stroke="#FFFFFF" stroke-width="1"/>
+<polygon points="476.0,152.5 480.7,157.2 476.0,161.9 471.3,157.2" fill="#00795A" stroke="#FFFFFF" stroke-width="1"/>
+<polygon points="534.0,128.0 538.7,132.7 534.0,137.4 529.3,132.7" fill="#00795A" stroke="#FFFFFF" stroke-width="1"/>
+<polygon points="592.0,102.9 596.7,107.6 592.0,112.3 587.3,107.6" fill="#00795A" stroke="#FFFFFF" stroke-width="1"/>
+<polygon points="650.0,76.1 654.7,80.8 650.0,85.5 645.3,80.8" fill="#00795A" stroke="#FFFFFF" stroke-width="1"/>
+<text x="418" y="215" text-anchor="middle" class="tk">0</text>
+<text x="476" y="215" text-anchor="middle" class="tk">7</text>
+<text x="534" y="215" text-anchor="middle" class="tk">14</text>
+<text x="592" y="215" text-anchor="middle" class="tk">21</text>
+<text x="650" y="215" text-anchor="middle" class="tk">28</text>
+<text x="531" y="230" text-anchor="middle" class="al">Hari pengamatan</text>
+</g>
+<line x1="12" y1="218" x2="668" y2="218" stroke="#E2E8F0" stroke-width=".75"/>
+<line x1="22" y1="231" x2="44" y2="231" stroke="#64748B" stroke-width="1.8" stroke-dasharray="5 3"/>
+<circle cx="33.0" cy="231.0" r="3.7" fill="#64748B" stroke="#FFFFFF" stroke-width="1"/>
+<text x="50" y="234.5" class="lg">K (akuades)</text>
+<line x1="150" y1="231" x2="172" y2="231" stroke="#C77700" stroke-width="1.8"/>
+<rect x="157.3" y="227.3" width="7.4" height="7.4" fill="#C77700" stroke="#FFFFFF" stroke-width="1"/>
+<text x="178" y="234.5" class="lg">P1 (1×10<tspan dy="-3.5" font-size="7.5">8</tspan><tspan dy="3.5"> </tspan> CFU/mL)</text>
+<line x1="300" y1="231" x2="322" y2="231" stroke="#0072B2" stroke-width="1.8"/>
+<polygon points="311.0,226.7 315.5,234.7 306.5,234.7" fill="#0072B2" stroke="#FFFFFF" stroke-width="1"/>
+<text x="328" y="234.5" class="lg">P2 (1×10<tspan dy="-3.5" font-size="7.5">9</tspan><tspan dy="3.5"> </tspan> CFU/mL)</text>
+<line x1="462" y1="231" x2="484" y2="231" stroke="#00795A" stroke-width="1.8"/>
+<polygon points="473.0,226.3 477.7,231.0 473.0,235.7 468.3,231.0" fill="#00795A" stroke="#FFFFFF" stroke-width="1"/>
+<text x="490" y="234.5" class="lg">P3 (1×10<tspan dy="-3.5" font-size="7.5">10</tspan><tspan dy="3.5"> </tspan> CFU/mL)</text>
+</svg>
+        <figcaption>
+          <strong>Gambar 1.</strong> Pertambahan bobot badan dan lintasan bobot badan mencit jantan selama 28 hari. <strong>(A)</strong> Pertambahan bobot badan hari ke-28: batang menunjukkan rerata, garis vertikal IK 95%, titik data individu, dan huruf berbeda perbedaan nyata (Tukey HSD, <em>p</em> &lt; 0,05). <strong>(B)</strong> Rerata bobot badan pada hari ke-0, 7, 14, 21, dan 28. Data fiktif.
+        </figcaption>
+      </figure>
+
+      <h2 class="sec-h1" id="sec-4"><span class="sec-num">4</span>Pembahasan</h2>
+
+      <div class="prose-col">
+        <p>
+          Pertambahan bobot badan mencit meningkat seiring dosis probiotik, dengan respons nyata pertama pada dosis 1×10<sup>9</sup> CFU/mL. Kelompok P3 memperoleh PBB sekitar 33% lebih tinggi daripada kontrol, sedangkan kelompok P1 tidak berbeda dari kontrol. Pola ini sejalan dengan laporan <a class="cite" href="#ref-12">Santoso dkk. (2024)</a> dan <a class="cite" href="#ref-5">Kusuma &amp; Wibowo (2023)</a> pada mencit yang diberi probiotik bakteri asam laktat. Selisih antara P2 dan P3 tidak nyata sehingga data ini belum cukup untuk menyatakan bahwa kenaikan dosis dari 1×10<sup>9</sup> ke 1×10<sup>10</sup> CFU/mL memberi tambahan manfaat. Respons yang terus meningkat dan respons yang mendatar pada dosis tertinggi sama-sama sesuai dengan data ini.
+        </p>
+        <p>
+          Tidak adanya respons pada dosis terendah dapat berkaitan dengan jumlah sel hidup yang mencapai usus. Bakteri yang diberikan melalui mulut harus melewati asam lambung dan garam empedu sehingga sebagian tidak bertahan (<a class="cite" href="#ref-2">Gunawan &amp; Sitompul, 2021</a>), dan dosis yang lebih tinggi kemungkinan menaikkan jumlah sel yang mencapai usus (<a class="cite" href="#ref-4">Hardianto &amp; Wulandari, 2020</a>). Hubungan bertingkat serupa dilaporkan pada ayam pedaging yang diberi bakteri asam laktat dengan dosis berjenjang (<a class="cite" href="#ref-1">Fauzi dkk., 2022</a>), meskipun spesies dan jenis bakterinya berbeda.
+        </p>
+        <p>
+          Konsumsi pakan tidak berbeda antarkelompok sehingga mencit pada kelompok P2 dan P3 memperoleh bobot lebih besar dari jumlah pakan yang setara. Peningkatan PBB lebih mungkin berkaitan dengan pemanfaatan pakan yang lebih efisien daripada dengan jumlah pakan yang dikonsumsi. Salah satu jalur yang diduga ialah metabolit fermentasi bakteri asam laktat, misalnya asam laktat dan asetat, yang dapat memengaruhi lingkungan usus dan penyerapan nutrien (<a class="cite" href="#ref-14">Tambunan dkk., 2023</a>; <a class="cite" href="#ref-9">Nugraha, 2022</a>). Dugaan ini perlu diuji lebih lanjut karena morfologi usus dan komposisi mikrobiota tidak diukur dalam penelitian ini.
+        </p>
+        <p>
+          Pertambahan bobot badan berbeda nyata antarkelompok, sedangkan bobot akhir tidak. Perbedaan ini kemungkinan muncul karena bobot akhir masih membawa variasi bobot awal antarindividu. Simpangan baku bobot akhir (1,32 sampai 2,05 g) lebih besar daripada simpangan baku PBB (0,58 sampai 0,99 g), sehingga selisih rerata antarkelompok lebih sulit terdeteksi pada bobot akhir. Hal ini sejalan dengan laporan bahwa perbandingan bobot akhir dapat menyamarkan efek perlakuan bila bobot awal bervariasi (<a class="cite" href="#ref-16">Yulianti &amp; Hartanto, 2024</a>), dan mendukung penetapan PBB sebagai luaran utama sejak tahap perencanaan. Rerata PBB kelompok kontrol (7,05 g) berada dalam kisaran data acuan pemeliharaan 28 hari pada mencit jantan galur DDY (<a class="cite" href="#ref-15">Wijaya dkk., 2025</a>), sehingga kelompok kontrol layak dipakai sebagai pembanding.
+        </p>
+        <p>
+          Semua kelompok menerima volume cairan yang sama melalui sonde oral, termasuk kelompok kontrol yang menerima akuades. Dengan cara ini, stres akibat penyondean, yang dapat memengaruhi bobot badan dan konsumsi pakan mencit (<a class="cite" href="#ref-7">Lubis &amp; Hasibuan, 2022</a>), dialami semua kelompok dan tidak menjadi pembeda antarkelompok. Pengacakan letak kandang dan penyamaran kelompok bagi penyonde, penimbang, dan analis data juga mengurangi bias seleksi dan bias pengukuran.
+        </p>
+        <p>
+          Hasil ini menempatkan 1×10<sup>9</sup> CFU/mL sebagai dosis kandidat untuk penelitian lanjutan, dengan 1×10<sup>10</sup> CFU/mL sebagai pembanding. Hasil pada mencit belum dapat dipindahkan langsung ke spesies ternak karena fisiologi pencernaan, lama pemeliharaan, dan sasaran produksinya berbeda.
+        </p>
+        <p>
+          Penelitian ini memiliki beberapa keterbatasan. Penelitian menggunakan satu jenis kelamin dan satu galur mencit sehingga hasilnya belum dapat digeneralisasi ke mencit betina atau galur lain. Efek probiotik juga bersifat spesifik galur bakteri, sehingga hasil ini berlaku untuk <i>L. plantarum</i> LP-C01 dan belum tentu berlaku untuk galur <i>L. plantarum</i> lain. Analisis daya dirancang untuk mendeteksi selisih yang cukup besar, sehingga enam ekor per kelompok belum memadai untuk mendeteksi selisih kecil, misalnya antara P2 dan P3. Pemeliharaan dalam kandang individual memudahkan pengukuran konsumsi pakan, tetapi berbeda dari kondisi pemeliharaan berkelompok. Lama pengamatan 28 hari tidak memungkinkan penilaian efek jangka panjang, dan mikrobiota usus serta morfologi vili tidak diukur.
+        </p>
+      </div>
+
+      <h2 class="sec-h1" id="sec-5"><span class="sec-num">5</span>Kesimpulan</h2>
+      <div class="prose-col">
+        <p>
+          Suplementasi probiotik <i>L. plantarum</i> pada dosis 1×10<sup>9</sup> CFU/mL atau lebih meningkatkan PBB mencit jantan dibandingkan dengan kontrol selama 28 hari tanpa mengubah konsumsi pakan, sedangkan dosis 1×10<sup>8</sup> CFU/mL tidak. Penelitian lanjutan sebaiknya menggunakan mencit jantan dan betina, jumlah ulangan yang lebih besar, serta pengukuran mikrobiota usus.
+        </p>
+      </div>
+
+      <h2 class="sec-h1 unnumbered" id="sec-decl">Pernyataan</h2>
+
+      <section class="declarations-grid" aria-label="Pernyataan penulis">
+        <div class="decl-item full">
+          <h4>Kontribusi penulis (CRediT)</h4>
+          <p><strong>AP:</strong> investigasi, kurasi data, analisis formal, visualisasi, penulisan draf awal. <strong>SR:</strong> konseptualisasi, metodologi (termasuk pengacakan dan penyiapan perlakuan berkode), perolehan pendanaan, administrasi proyek, supervisi, penulisan (tinjauan dan penyuntingan).</p>
+        </div>
+        <div class="decl-item">
+          <h4>Pendanaan</h4>
+          <p>Penelitian ini didanai oleh Hibah Penelitian Internal Universitas Contoh nomor <span class="mono">000/HIBAH/2026</span>.</p>
+        </div>
+        <div class="decl-item">
+          <h4>Konflik kepentingan</h4>
+          <p>Para penulis menyatakan tidak memiliki konflik kepentingan finansial maupun nonfinansial.</p>
+        </div>
+        <div class="decl-item">
+          <h4>Persetujuan etik</h4>
+          <p>Protokol penelitian disetujui oleh Komisi Etik Hewan Universitas Contoh (nomor sertifikat <span class="mono">000/KEH/2026</span>) dan didaftarkan pada registri protokol praklinis (<span class="mono">PCTE0000000</span>).</p>
+        </div>
+        <div class="decl-item">
+          <h4>Ketersediaan data</h4>
+          <p>Data individual dan skrip analisis tersedia di repositori <span class="mono">doi.org/10.00000/jcri.data.2026.001</span>.</p>
+        </div>
+        <div class="decl-item">
+          <h4>Penggunaan kecerdasan buatan generatif</h4>
+          <p>Kecerdasan buatan generatif digunakan untuk merapikan tata bahasa. Seluruh isi naskah telah diperiksa dan menjadi tanggung jawab penulis.</p>
+        </div>
+        <div class="decl-item">
+          <h4>Ucapan terima kasih</h4>
+          <p>Penulis berterima kasih kepada teknisi Laboratorium Hewan Percobaan Rumah Sakit Hewan atas bantuan perawatan hewan dan penimbangan.</p>
+        </div>
+      </section>
+
+      <h2 class="sec-h1 unnumbered" id="sec-ref">Daftar Pustaka</h2>
+
+      <ol class="references-list">
+        <li id="ref-1">Fauzi, A., Maharani, L., &amp; Tanjung, H. (2022). Dosis berjenjang bakteri asam laktat pada ayam pedaging: respons pertumbuhan dan konversi pakan. <em>Jurnal Nutrisi Hewan Contoh</em>, 10(1), 1–14. <span class="mono">https://doi.org/10.00000/jnhc.2022.101.001</span></li>
+        <li id="ref-2">Gunawan, R., &amp; Sitompul, E. (2021). Ketahanan <i>Lactiplantibacillus plantarum</i> terhadap asam lambung dan garam empedu. <em>Teknologi Pangan dan Pakan Contoh</em>, 3(1), 21–34. <span class="mono">https://doi.org/10.00000/tppc.2021.031.021</span></li>
+        <li id="ref-3">Hakim, L., Suryadi, E., &amp; Wulandari, R. (2022). Mikrobiota usus dan pertumbuhan hewan percobaan: tinjauan model mencit. <em>Jurnal Biomedik Veteriner Contoh</em>, 9(1), 12–27. <span class="mono">https://doi.org/10.00000/jbvc.2022.091.012</span></li>
+        <li id="ref-4">Hardianto, S., &amp; Wulandari, N. (2020). <em>Probiotik dan prebiotik dalam nutrisi hewan monogastrik</em> (edisi ke-2). Penerbit Contoh.</li>
+        <li id="ref-5">Kusuma, T., &amp; Wibowo, H. (2023). Efek suplementasi probiotik terhadap efisiensi pakan pada mencit lepas sapih. <em>Jurnal Nutrisi Hewan Contoh</em>, 11(2), 45–58. <span class="mono">https://doi.org/10.00000/jnhc.2023.112.045</span></li>
+        <li id="ref-6">Lestari, M. D., Fajar, S., &amp; Nugroho, B. (2024). Viabilitas bakteri asam laktat dalam suspensi oral selama penyimpanan dingin. <em>Teknologi Pangan dan Pakan Contoh</em>, 6(3), 101–113. <span class="mono">https://doi.org/10.00000/tppc.2024.063.101</span></li>
+        <li id="ref-7">Lubis, T., &amp; Hasibuan, P. (2022). Stres akibat penyondean oral dan pengaruhnya pada bobot badan serta konsumsi pakan mencit. <em>Etika Hewan Percobaan Contoh</em>, 5(1), 20–33. <span class="mono">https://doi.org/10.00000/ehpc.2022.051.020</span></li>
+        <li id="ref-8">Mahendra, D., &amp; Putri, A. N. (2021). Penerapan prinsip 3R dan pedoman ARRIVE 2.0 pada penelitian hewan percobaan di Indonesia. <em>Etika Hewan Percobaan Contoh</em>, 4(1), 1–14. <span class="mono">https://doi.org/10.00000/ehpc.2021.041.001</span></li>
+        <li id="ref-9">Nugraha, A. (2022). Mikrobiota saluran pencernaan dan pertumbuhan. Dalam R. Hidayat &amp; L. Purba (Ed.), <em>Fisiologi pencernaan hewan</em> (hlm. 112–140). Penerbit Contoh.</li>
+        <li id="ref-10">Pane, D., Sihombing, R., &amp; Nasution, K. (2023). Hubungan dosis dan respons probiotik pada hewan percobaan: tinjauan naratif. <em>Jurnal Biomedik Veteriner Contoh</em>, 10(2), 88–103. <span class="mono">https://doi.org/10.00000/jbvc.2023.102.088</span></li>
+        <li id="ref-11">Perhimpunan Dokter Hewan Contoh. (2020). <em>Pedoman eutanasia hewan percobaan</em> (edisi 2020). Perhimpunan Dokter Hewan Contoh.</li>
+        <li id="ref-12">Santoso, B., Gunawan, I., &amp; Hidayat, R. (2024). Pengaruh probiotik bakteri asam laktat terhadap bobot badan dan morfologi vili usus pada mencit. <em>Jurnal Fisiologi Hewan Contoh</em>, 12(4), 210–224. <span class="mono">https://doi.org/10.00000/jfhc.2024.124.210</span></li>
+        <li id="ref-13">Siregar, M., &amp; Tambunan, J. (2019). <em>Rancangan percobaan untuk penelitian biomedis dan veteriner</em> (edisi ke-2). Penerbit Contoh.</li>
+        <li id="ref-14">Tambunan, F., Rizal, M., &amp; Handayani, S. (2023). Metabolit fermentasi bakteri asam laktat dan perannya pada penyerapan nutrien di usus. <em>Jurnal Fisiologi Hewan Contoh</em>, 11(3), 150–165. <span class="mono">https://doi.org/10.00000/jfhc.2023.113.150</span></li>
+        <li id="ref-15">Wijaya, K., Lestari, P., &amp; Hakim, L. (2025). Konsumsi pakan dan pertambahan bobot badan mencit jantan galur DDY: data acuan pemeliharaan 28 hari. <em>Jurnal Hewan Laboratorium Contoh</em>, 7(1), 30–41. <span class="mono">https://doi.org/10.00000/jhlc.2025.071.030</span></li>
+        <li id="ref-16">Yulianti, E., &amp; Hartanto, B. (2024). Variasi bobot badan awal dan pengaruhnya pada interpretasi bobot akhir percobaan pertumbuhan mencit. <em>Metodologi Penelitian Veteriner Contoh</em>, 5(1), 14–27. <span class="mono">https://doi.org/10.00000/mpvc.2024.051.014</span></li>
+      </ol>
+
+      <footer class="screen-footer-note">
+        <span>Jurnal Contoh Riset Indonesia · Vol. 14, No. 2 (2026)</span>
+        <span>Nomor halaman dan kepala halaman muncul otomatis saat dicetak ke PDF. Penomoran bersambung antarartikel dalam nomor ini (artikel ini mulai di halaman 1).</span>
+      </footer>
+    </article>
+
+  </main>
+
+  <script>
+    (function () {
+      var btn = document.getElementById('printButton');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var go = function () { window.print(); };
+        if (document.fonts && document.fonts.ready) { document.fonts.ready.then(go); } else { go(); }
+      });
+    })();
+  </script>
+  <script>
+    /* Tooltip rujukan: menampilkan entri daftar pustaka saat sitasi disorot. Tautan internal tetap berfungsi. */
+    (function () {
+      var tip = document.createElement('div');
+      tip.className = 'ref-tip';
+      tip.id = 'refTip';
+      tip.setAttribute('role', 'tooltip');
+      document.body.appendChild(tip);
+      var showTimer = null, hideTimer = null, current = null;
+
+      function place(el) {
+        var r = el.getBoundingClientRect();
+        var sx = window.pageXOffset, sy = window.pageYOffset;
+        var w = tip.offsetWidth, h = tip.offsetHeight, gap = 8;
+        var left = r.left + sx + r.width / 2 - w / 2;
+        left = Math.max(sx + 8, Math.min(left, sx + document.documentElement.clientWidth - w - 8));
+        var top = r.top + sy - h - gap;
+        if (r.top - h - gap < 60) { top = r.bottom + sy + gap; }
+        tip.style.left = left + 'px';
+        tip.style.top = top + 'px';
+      }
+      function show(el) {
+        var id = (el.getAttribute('href') || '').slice(1);
+        var ref = id && document.getElementById(id);
+        if (!ref) return;
+        clearTimeout(hideTimer);
+        tip.innerHTML = ref.innerHTML;
+        current = el;
+        el.setAttribute('aria-describedby', 'refTip');
+        place(el);
+        tip.classList.add('show');
+      }
+      function hide() {
+        tip.classList.remove('show');
+        if (current) { current.removeAttribute('aria-describedby'); current = null; }
+      }
+      function scheduleHide() { clearTimeout(showTimer); hideTimer = setTimeout(hide, 150); }
+
+      document.querySelectorAll('a.cite[href^="#ref-"]').forEach(function (el) {
+        el.addEventListener('mouseenter', function () { clearTimeout(hideTimer); showTimer = setTimeout(function () { show(el); }, 120); });
+        el.addEventListener('mouseleave', scheduleHide);
+        el.addEventListener('focus', function () { show(el); });
+        el.addEventListener('blur', scheduleHide);
+        el.addEventListener('click', hide);
+      });
+      tip.addEventListener('mouseenter', function () { clearTimeout(hideTimer); });
+      tip.addEventListener('mouseleave', scheduleHide);
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
+      window.addEventListener('scroll', function () { if (current) place(current); }, { passive: true });
+    })();
+  </script>
+</body>
+
+</html>
